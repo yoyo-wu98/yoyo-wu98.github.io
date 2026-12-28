@@ -3,24 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>宇宙不是被“穷举”的，而是被“观测切片”反演的：特征矩阵、视角边界与 AI 递归自改进（RSI）的均值回归困境 · Yoyo Wu</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Fragment+Mono&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <meta name="author" content="Shuang (Yoyo) Wu · Bank of China">
+  <title>宇宙不是被“穷举”的，而是被“观测切片”反演的：特征矩阵、视角边界与 AI 递归自改进（RSI）的均值回归困境 · Shuang (Yoyo) Wu</title>
   <link rel="stylesheet" href="../styles.css">
   <script src="../theme.js"></script>
 </head>
 <body>
   <header class="bar">
-    <a class="brand" href="../">Yoyo Wu</a>
+    <a class="brand" href="../">Shuang (Yoyo) Wu</a>
     <nav>
       <a href="../#papers">论文</a>
       <a href="../#notes">全部随笔</a>
+      <button id="lang-toggle">EN</button>
       <button id="theme-toggle"></button>
     </nav>
   </header>
   <main class="note-shell">
-    <article class="note-article">
+    <p class="meta affiliation">吴双（Shuang (Yoyo) Wu） · 中国银行</p>
+    <article class="note-article" lang="zh-CN">
       <h1>宇宙不是被“穷举”的，而是被“观测切片”反演的：特征矩阵、视角边界与 AI 递归自改进（RSI）的均值回归困境</h1>
 <blockquote>
 <p><strong>写作声明（边界先行）</strong>：这是一篇<strong>思想与理论推演文章</strong>，不是一篇声称“已用 Lean 证明宇宙本质”的数学论文。本文源自一次关于宇宙底层逻辑、大模型泛化与递归自改进（RSI）的深夜对话；下文会明确区分<strong>严格的数学事实</strong>与<strong>启发式的物理/认知模型</strong>，不夸大、不神化。</p>
@@ -32,7 +32,7 @@
 <ul>
 <li><strong>所有代码、物理方程与神经网络，都只是底层规律在某个特定观测场景下的“局部切片”或“局部过拟合表示”</strong>；</li>
 <li>人类几千年科学史做的事情，本质上不是直接看见了全貌 $U$，而是先在局部场景里观测到一个有限维投影（一块“切片”），从切片里提取出稳定的不变量（就像特征值、守恒量、数学定理），再用这些不变量反推一个<strong>更大、能同时兼容更多观测切片的表示</strong>；</li>
-<li>大模型训练做的，在结构上极其相似：用极其庞大的多模态数据流，去反演一个足够大、能容纳足够多局部规律的高维表示。参数规模从 B 到 T 甚至更大时，模型之所以展现出更强的泛化能力，是因为<strong>表示空间的维度越高，能无冲突容纳的局部切片就越多</strong>。从这个角度看，世界模型（World Model）和多模态大模型走到终点，确实可能是殊途同归——它们都在逼近同一个外部环境生成算子的有效压缩。</li>
+<li>大模型训练做的，在结构上极其相似：用极其庞大的多模态数据流，去反演一个足够大、能容纳足够多局部规律的高维表示。参数规模从 B 到 T 甚至更大时，模型之所以展现出更强的泛化能力，是因为<strong>表示空间的维度越高，能无冲突容纳的局部切片就越多</strong>。从这个角度看，世界模型（World Model）和多模态大模型走到终点，确实可能是殊途同归，它们都在逼近同一个外部环境生成算子的有效压缩。</li>
 </ul>
 <p>但这个直觉紧接着引出了一个令人脊背发凉的推论：</p>
 <blockquote>
@@ -61,18 +61,18 @@
 <ol>
 <li><strong>视角决定不可约上限</strong>：</li>
 </ol>
-<p>只要某个规律落在观测核 $\mathcal{N}$ 内——它对当前所有传感器、实验装置、形式公理或奖励函数产生的投影完全为零——那么<strong>再强的算力、再多的自我反思，也绝对不可能从内部逻辑推导出这个盲区里的真实结构</strong>。人类历史上每一次真正的范式跃迁（望远镜、显微镜、对撞机、射电天文、单细胞测序），本质上都不是“在旧数据上算得更久”，而是<strong>改变了观测算子 $C \to C&#x27;$，把原本在核空间里的维度拉进了可观测空间</strong>。</p>
+<p>只要某个规律落在观测核 $\mathcal{N}$ 内，它对当前所有传感器、实验装置、形式公理或奖励函数产生的投影完全为零，那么<strong>再强的算力、再多的自我反思，也绝对不可能从内部逻辑推导出这个盲区里的真实结构</strong>。人类历史上每一次真正的范式跃迁（望远镜、显微镜、对撞机、射电天文、单细胞测序），本质上都不是“在旧数据上算得更久”，而是<strong>改变了观测算子 $C \to C&#x27;$，把原本在核空间里的维度拉进了可观测空间</strong>。</p>
 <hr>
 <h2>三、对 RSI（递归自改进）的冷静重估：什么时候会均值回归，什么时候才可能真突破？</h2>
 <p>把这个视角放回今天的 AI 争论里，很多针锋相对的观点瞬间就统一了：</p>
 <ul>
 <li><strong>悲观派为什么对了一半？</strong></li>
 </ul>
-<p>如果所谓的“AI 自我进化”只是<strong>纯软件闭环</strong>——模型自己出题、自己做题、自己当裁判（LLM-as-a-Judge）、用旧互联网语料反复蒸馏——那么它面对的就是经典的<strong>视角锁定 + 均值回归</strong>。在已有基准（SWE-bench、数学竞赛、固定编码规范）上它可以刷到接近满分、极其稳健，但它<strong>无法自发跨越自己观测核之外的认知边界</strong>。</p>
+<p>如果所谓的“AI 自我进化”只是<strong>纯软件闭环</strong>，模型自己出题、自己做题、自己当裁判（LLM-as-a-Judge）、用旧互联网语料反复蒸馏，那么它面对的就是经典的<strong>视角锁定 + 均值回归</strong>。在已有基准（SWE-bench、数学竞赛、固定编码规范）上它可以刷到接近满分、极其稳健，但它<strong>无法自发跨越自己观测核之外的认知边界</strong>。</p>
 <ul>
 <li><strong>乐观派为什么也对了一半？</strong></li>
 </ul>
-<p>RSI 并非物理上绝无可能，前提是它必须打破“闭环”——<strong>AI 必须拥有修改观测算子 $C$ 的物理与形式抓手</strong>：</p>
+<p>RSI 并非物理上绝无可能，前提是它必须打破“闭环”，<strong>AI 必须拥有修改观测算子 $C$ 的物理与形式抓手</strong>：</p>
 <ol>
 <li><strong>在形式世界（数学与代码）</strong>：拥有独立于自身概率分布的<strong>外部刚性验证器</strong>（如 Lean 证明内核、物理仿真器、真实编译器与基准测试环境），把“模型觉得对”替换成“外部世界强制反馈对不对”；</li>
 <li><strong>在物理世界</strong>：能够自主设计新实验、制造新仪器、接入新模态传感器，主动把外部未知维度拖进观测视野。</li>
@@ -84,10 +84,12 @@
 <blockquote>
 <p><strong>智能的终点，不是把已有切片拟合到 100.000% 的精度，而是不断把“看不见的核空间”变成“看得见的观测空间”。</strong></p>
 </blockquote>
-<p>停留在固定视角里的系统，无论参数是 T 还是 P，最终都只会收敛到自己视角的均值；只有能够持续发明新观测方式、主动向未知核空间发起探测的文明——无论是碳基、硅基还是人机共生——才拥有真正没有封顶的演化曲线。</p>
+<p>停留在固定视角里的系统，无论参数是 T 还是 P，最终都只会收敛到自己视角的均值；只有能够持续发明新观测方式、主动向未知核空间发起探测的文明，无论是碳基、硅基还是人机共生，才拥有真正没有封顶的演化曲线。</p>
     </article>
   </main>
   <script defer src="../assets/katex/katex.min.js"></script>
   <script defer src="../assets/katex/auto-render.min.js" onload="renderMathInElement(document.querySelector('article'), {output: 'mathml', delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+  <script src="../papers-data.js"></script>
+  <script src="../app.js"></script>
 </body>
 </html>

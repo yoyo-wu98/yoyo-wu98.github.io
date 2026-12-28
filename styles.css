@@ -1,4 +1,11 @@
+@font-face { font-family: "Bricolage Grotesque"; font-weight: 500; font-display: swap; src: url(assets/fonts/bricolagegrotesque500.ttf) format("truetype"); }
+@font-face { font-family: "Bricolage Grotesque"; font-weight: 600; font-display: swap; src: url(assets/fonts/bricolagegrotesque600.ttf) format("truetype"); }
+@font-face { font-family: "Fragment Mono"; font-weight: 400; font-display: swap; src: url(assets/fonts/fragmentmono400.ttf) format("truetype"); }
+@font-face { font-family: "Hanken Grotesk"; font-weight: 400; font-display: swap; src: url(assets/fonts/hankengrotesk400.ttf) format("truetype"); }
+@font-face { font-family: "Hanken Grotesk"; font-weight: 500; font-display: swap; src: url(assets/fonts/hankengrotesk500.ttf) format("truetype"); }
+@font-face { font-family: "Hanken Grotesk"; font-weight: 600; font-display: swap; src: url(assets/fonts/hankengrotesk600.ttf) format("truetype"); }
 :root {
+  --accent: #b8442a;
   --paper: #f8f7f4;
   --ink: #141517;
   --secondary: #5d6169;
@@ -10,6 +17,7 @@
   color-scheme: light;
 }
 :root[data-theme=dark] {
+  --accent: #e07a5f;
   --paper: #0a0b0d;
   --ink: #e9eaec;
   --secondary: #a9adb4;
@@ -25,10 +33,10 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 a, button { color: inherit; text-decoration: none; }
-button, summary { cursor: pointer; }
+button { cursor: pointer; }
 button { background: none; font: inherit; border: 0; padding: 0; }
 button, nav a { min-height: 42px; display: inline-flex; align-items: center; }
-:is(a, button, summary):hover { color: var(--secondary); }
+:is(a, button):hover { color: var(--secondary); }
 :focus-visible { outline: 1px solid; outline-offset: 5px; }
 .external::after { content: "↗"; margin-left: .32em; }
 .down::after { content: "↓"; margin-left: .6em; }
@@ -49,7 +57,7 @@ nav { font-size: 15px; font-weight: 500; }
   height: 13px;
   border: 1px solid;
   border-radius: 50%;
-  box-shadow: inset 6px 0 currentColor;
+  border-inline-start-width: 6px;
 }
 #ascii-canvas {
   position: fixed;
@@ -70,7 +78,7 @@ nav { font-size: 15px; font-weight: 500; }
 .intro { max-width: 36vw; }
 h1, h2, p, ol { margin: 0; }
 .intro h1 {
-  font: 500 clamp(76px, 8.3vw, 178px)/1 var(--display);
+  font: 500 clamp(58px, 6.6vw, 138px)/1 var(--display);
   letter-spacing: -.026em;
   margin-left: -.04em;
 }
@@ -85,7 +93,7 @@ h1, h2, p, ol { margin: 0; }
 }
 :lang(zh) .intro p { max-width: 16em; line-height: 1.7; }
 .actions { font-weight: 500; font-size: 16px; flex-wrap: wrap; row-gap: .6em; }
-.actions a, .collection { border-bottom: 1px solid; padding-bottom: 2px; }
+.actions a { border-bottom: 1px solid; padding-bottom: 2px; }
 .plate {
   position: absolute;
   bottom: 3.8vh;
@@ -112,7 +120,7 @@ h1, h2, p, ol { margin: 0; }
 .reading h2 + p { margin-top: 1em; }
 .reading ol { margin-top: 36px; padding: 0; list-style: none; border-bottom: 1px solid var(--line); }
 .reading li, footer { border-top: 1px solid var(--line); }
-summary, .essay {
+.essay {
   list-style: none;
   position: relative;
   display: block;
@@ -122,15 +130,11 @@ summary, .essay {
   font-weight: 500;
   line-height: 1.32;
 }
-summary::-webkit-details-marker { display: none; }
-summary::after, .essay::after { position: absolute; right: 0; top: 25px; content: "+"; font-weight: 400; }
-[open] summary::after { content: "−"; }
-.essay::after { content: "↗"; }
+.essay::after { position: absolute; right: 0; top: 25px; content: "↗"; font-weight: 400; }
 .num { position: absolute; top: 30px; left: 0; }
 .abstract, #note-list p { margin: 0 0 30px 3rem; }
 .abstract p { margin: 16px 0; }
 .verification, #note-list p { color: var(--secondary); font-size: .95em; }
-.collection { display: inline-block; margin-top: 2em; }
 footer { margin-top: 15vh; padding: 32px 0; font-size: 15px; }
 .note-shell { margin: 10vh auto; line-height: 1.95; }
 .note-shell h1 { font-size: clamp(26px, 3vw, 38px); line-height: 1.45; margin-bottom: 1.3em; }
@@ -143,7 +147,7 @@ math[display=block] { display: block math; overflow: auto hidden; padding: .6em 
 .note-shell math { font-size: 1.07em; }
 @media (max-width: 940px) {
   .intro { max-width: 41vw; }
-  .intro h1 { font-size: 9vw; }
+  .intro h1 { font-size: 7vw; }
   .actions { font-size: 15px; gap: 16px; }
   .plate, #figure { font-size: 12px; }
 }
@@ -156,18 +160,39 @@ math[display=block] { display: block math; overflow: auto hidden; padding: .6em 
   #theme-toggle::before { width: 10px; height: 10px; }
   .hero { height: max(720px, 100svh - var(--bar)); align-items: start; padding: 0; }
   .intro { max-width: 100%; margin-top: clamp(40px, 6svh, 70px); }
-  .intro h1 { font-size: clamp(58px, 16vw, 86px); }
+  .intro h1 { font-size: clamp(36px, 10.55vw, 72px); }
   .intro p { font-size: 17px; margin: 16px 0 20px; max-width: 25em; }
   .plate { justify-content: end; bottom: 2vh; }
   #formula { gap: 9px; max-width: 100%; font-size: clamp(9px, 2.52vw, 12px); }
   .hint { display: none; }
   .reading { font-size: 16px; }
   .abstract, #note-list p { margin-left: 0; }
-  summary, .essay { padding-left: 2rem; }
+  .essay { padding-left: 2rem; }
 }
 @media (max-width: 380px) {
   nav, #lang-toggle { font-size: 12px; }
   .plate, #figure { font-size: 10px; }
   .actions { font-size: 14px; }
   #theme-toggle::before { display: none; }
+}
+.brand { white-space: nowrap; }
+.intro h1 { text-wrap: balance; }
+.affiliation { margin-top: 20px; font-size: 15px; }
+.note-shell .affiliation { margin-bottom: 1.6rem; }
+#paper-list h3 { font: inherit; margin: 0; }
+.paper-title { padding-bottom: 12px; text-wrap: pretty; }
+.paper-title::after { content: "→"; transition: transform .2s; }
+.paper-title:hover::after { transform: translateX(4px); }
+.abstract .actions { font-size: 15px; gap: 12px 22px; margin-top: 22px; }
+.abstract .verification { font-size: 15px; }
+@media (max-width: 740px) {
+  .bar .brand { font-size: clamp(15px,4.25vw,20px); }
+  .bar nav { gap: 2.8vw; }
+  .bar nav .external { display: none; }
+  .affiliation { font-size: 13px; margin-top: 12px; }
+  .abstract .actions { font-size: 14px; gap: 12px 16px; }
+}
+@media (max-width: 360px) {
+  nav { gap: 2vw; }
+  .bar .brand { font-size: 14px; }
 }

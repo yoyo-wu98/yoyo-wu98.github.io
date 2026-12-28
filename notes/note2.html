@@ -3,24 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>欠拟合采样 + 过拟合后训练：为什么“稳健的大模型”天然会丧失探索性，以及测试时筛选的数学天花板 · Yoyo Wu</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Fragment+Mono&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <meta name="author" content="Shuang (Yoyo) Wu · Bank of China">
+  <title>欠拟合采样 + 过拟合后训练：为什么“稳健的大模型”天然会丧失探索性，以及测试时筛选的数学天花板 · Shuang (Yoyo) Wu</title>
   <link rel="stylesheet" href="../styles.css">
   <script src="../theme.js"></script>
 </head>
 <body>
   <header class="bar">
-    <a class="brand" href="../">Yoyo Wu</a>
+    <a class="brand" href="../">Shuang (Yoyo) Wu</a>
     <nav>
       <a href="../#papers">论文</a>
       <a href="../#notes">全部随笔</a>
+      <button id="lang-toggle">EN</button>
       <button id="theme-toggle"></button>
     </nav>
   </header>
   <main class="note-shell">
-    <article class="note-article">
+    <p class="meta affiliation">吴双（Shuang (Yoyo) Wu） · 中国银行</p>
+    <article class="note-article" lang="zh-CN">
       <h1>欠拟合采样 + 过拟合后训练：为什么“稳健的大模型”天然会丧失探索性，以及测试时筛选的数学天花板</h1>
 <blockquote>
 <p><strong>写作声明（边界先行）</strong>：本文把一个极具洞察力的工程直觉（“大模型是世界模型的局部过拟合，Top-$k$ 采样制造局部欠拟合，后训练重新过拟合以换取工程稳健性”）与我们已严格证明的概率/优化定理（Paper III 的 Best-of-$N$ 衰减与 SoS 障碍、Paper IV 的逻辑延迟刚性）以及高维自训练均值回归现象（如 <code>arXiv:2612.31822</code>）并置讨论。文中<strong>严格区分</strong>“已在数学上证得的定理”与“对工业训练范式的机制性解释”。</p>
@@ -39,7 +39,7 @@
 <ol>
 <li><strong>后训练（Post-training / 自我蒸馏 / 高分样本回流）做的则是反向操作：把探索出来的路径重新“过拟合”回稳健主干</strong>：</li>
 </ol>
-<p>工程上这非常有效——输出格式稳了、幻觉少了、基准分高了、方差大幅下降。但代价同样冷酷：<strong>稳健 $\neq$ 创新</strong>。后训练把分布熵压低，本质上是在高维函数空间里执行了一轮<strong>均值回归（Mean Reversion）</strong>：方差向已知高分区域坍缩，探索新奇解的尾部质量被系统性削掉。</p>
+<p>工程上这非常有效，输出格式稳了、幻觉少了、基准分高了、方差大幅下降。但代价同样冷酷：<strong>稳健 $\neq$ 创新</strong>。后训练把分布熵压低，本质上是在高维函数空间里执行了一轮<strong>均值回归（Mean Reversion）</strong>：方差向已知高分区域坍缩，探索新奇解的尾部质量被系统性削掉。</p>
 <hr>
 <h2>二、为什么说“稳健性 $\leftrightarrow$ 探索性”不是玄学，而是硬数学张力？</h2>
 <p>这一工程观察背后，至少有三层严格的数学结构在起作用：</p>
@@ -47,7 +47,7 @@
 <p>当一个高维函数（神经网络策略）不断在<strong>自身采样 + 筛选后的高分样本</strong>上进行迭代更新时，它面对的是经典的截断选择动力学：</p>
 <ul>
 <li>每一轮只保留高于阈值的轨迹，把这些轨迹重新拟合进参数空间，会让模型的输出分布迅速向<strong>已有支撑集内部的高密度中心</strong>收缩；</li>
-<li>近期关于高维自训练收敛与能力退化的实证与理论研究（包括 <code>arXiv:2612.31822</code> 所观察到的现象）看到的只是表层症状——更深层的本质是：<strong>在没有外部新观测分布注入的前提下，单靠筛选自身采样做自训练，必然沿着方差收缩方向均值回归</strong>。工程上看起来越来越“稳”、错误率越来越低，但遇到分布外（OOD）的新问题结构时，创造性解法的生成概率反而指数级塌缩。</li>
+<li>近期关于高维自训练收敛与能力退化的实证与理论研究（包括 <code>arXiv:2612.31822</code> 所观察到的现象）看到的只是表层症状，更深层的本质是：<strong>在没有外部新观测分布注入的前提下，单靠筛选自身采样做自训练，必然沿着方差收缩方向均值回归</strong>。工程上看起来越来越“稳”、错误率越来越低，但遇到分布外（OOD）的新问题结构时，创造性解法的生成概率反而指数级塌缩。</li>
 </ul>
 <h3>2. 测试时筛选（Best-of-$N$）的严格数学天花板（Paper III 的启示）</h3>
 <p>有人会问：“既然底座模型能通过 Top-50 欠拟合采样保持多样性，那我在推理时多采 $N$ 条，用奖励模型/验证器做 Best-of-$N$ 不就既稳健又有创造力了吗？”</p>
@@ -77,7 +77,7 @@
 <ol>
 <li><strong>在路由与 Best-of-$N$ 系统里引入“偏度 + 重尾 + 整槽成本”感知</strong>：</li>
 </ol>
-<p>停止使用静态固定 $N$ 与对称高斯假设的阈值校准——把实测分数偏度、尾部指数与集群整槽成本写进调度器，才能把有限的测试时算力真正花在刀刃上。</p>
+<p>停止使用静态固定 $N$ 与对称高斯假设的阈值校准，把实测分数偏度、尾部指数与集群整槽成本写进调度器，才能把有限的测试时算力真正花在刀刃上。</p>
 <hr>
 <h2>四、结语</h2>
 <p><strong>工程稳健性是把已知路径走得零失误，创新性是敢于走进低概率却可能通向新大陆的尾部区域。</strong></p>
@@ -86,5 +86,7 @@
   </main>
   <script defer src="../assets/katex/katex.min.js"></script>
   <script defer src="../assets/katex/auto-render.min.js" onload="renderMathInElement(document.querySelector('article'), {output: 'mathml', delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+  <script src="../papers-data.js"></script>
+  <script src="../app.js"></script>
 </body>
 </html>
