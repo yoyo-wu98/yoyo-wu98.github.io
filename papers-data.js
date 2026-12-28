@@ -21,6 +21,7 @@ window.SITE_DATA = {
       title_zh: "体积秩轮廓、方差包络与最优解相变",
       field: "High-Dimensional Probability · math.PR",
       pages: "53 pp.",
+      date: "2026-12-28",
       pdf: "assets/papers/volume_rank_profiles.pdf",
       repo: "https://github.com/yoyo-wu98/mathematical-monographs/tree/main/papers/01_volume_rank_profiles",
       abstract:
@@ -46,6 +47,7 @@ window.SITE_DATA = {
       title_zh: "固定步长梯度下降 Minimax 恢复：反序 Gram 锥、2 至 201 有限链与无条件窗口 [0.5317, 0.53691]",
       field: "Convex Optimization · math.OC",
       pages: "25 pp.",
+      date: "2026-12-28",
       pdf: "assets/papers/fixed_step_minimax_recovery.pdf",
       repo: "https://github.com/yoyo-wu98/mathematical-monographs/tree/main/papers/02_fixed_step_minimax_recovery",
       abstract:
@@ -71,6 +73,7 @@ window.SITE_DATA = {
       title_zh: "高斯选择何时停止：匹配权重与多项式证书",
       field: "Polynomial Optimization & Info Theory · math.OC / cs.IT",
       pages: "20 pp.",
+      date: "2026-12-28",
       pdf: "assets/papers/gaussian_selection_sos.pdf",
       repo: "https://github.com/yoyo-wu98/mathematical-monographs/tree/main/papers/03_gaussian_selection_sos",
       abstract:
@@ -96,6 +99,7 @@ window.SITE_DATA = {
       title_zh: "一步逻辑延迟下的非参数高斯刻画",
       field: "Mathematical Statistics · math.ST / math.PR",
       pages: "12 pp.",
+      date: "2026-12-28",
       pdf: "assets/papers/gaussian_logistic_deferral.pdf",
       repo: "https://github.com/yoyo-wu98/mathematical-monographs/tree/main/papers/04_gaussian_logistic_deferral",
       abstract:
@@ -121,6 +125,7 @@ window.SITE_DATA = {
       title_zh: "贝叶斯说服中的后验协方差：支撑界、谱下界与噪声旗标",
       field: "Information Design & Contextuality · econ.TH / cs.IT",
       pages: "12 pp.",
+      date: "2026-12-28",
       pdf: "assets/papers/posterior_covariance_persuasion.pdf",
       repo: "https://github.com/yoyo-wu98/mathematical-monographs/tree/main/papers/05_posterior_covariance_persuasion",
       abstract:
@@ -146,6 +151,7 @@ window.SITE_DATA = {
       title_zh: "仿射各向同性位置下的薄壳方差：多边形极小值与单纯形面截断",
       field: "Convex Geometry · math.MG / math.FA",
       pages: "21 pp.",
+      date: "2026-12-28",
       pdf: "assets/papers/affine_thin_shell_variance.pdf",
       repo: "https://github.com/yoyo-wu98/mathematical-monographs/tree/main/papers/06_affine_thin_shell_variance",
       abstract:
@@ -164,6 +170,7 @@ window.SITE_DATA = {
       summary: "Why closed-loop training returns to familiar observations, and how external checks can change what a model learns.",
       title: "特征矩阵、观测视角边界与 AI 递归自改进（RSI）的均值回归困境",
       href: "notes/note1.html",
+      date: "2026-12-28",
       desc: "从线性算子不变子空间与观测核出发，厘清为什么纯闭环自训练只能向已有视角均值回归，以及外部刚性验证器如何打破锁定。",
     },
     {
@@ -172,6 +179,7 @@ window.SITE_DATA = {
       summary: "The trade-off between robustness and exploration in top-k sampling, best-of-N selection, and cascaded routing.",
       title: "欠拟合采样 + 过拟合后训练：稳健性与探索性的硬数学张力",
       href: "notes/note2.html",
+      date: "2026-12-28",
       desc: "拆解 Top-k 采样、后训练方差坍缩、Best-of-N 边际天花板与偏斜分布下级联路由校准失效的共同几何根源。",
     },
     {
@@ -180,6 +188,7 @@ window.SITE_DATA = {
       summary: "What a 237-line program suggests about code priors, parameter count, computation, and data quality.",
       title: "237 行纯代码击败 AlexNet 背后：代码先验、参数量、算力与数据质量的“四元能力边界”",
       href: "notes/note3.html",
+      date: "2026-12-28",
       desc: "跳出单变量参数 Scaling 视角，提出面向“越来越小但越来越智能”模型的四元资源守恒框架与下一阶段实证路线。",
     },
   ],

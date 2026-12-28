@@ -87,7 +87,7 @@
     $(".brand").textContent = tr(author.name,"吴双");
     $("nav a").textContent = tr("Papers","论文");
     $("nav a + a").textContent = tr("Notes","随笔");
-    $("#index").textContent = tr("Paper ","论文 ")+paper.num+"   ·   "+paper.field.split(" · ")[1]+"   ·   "+tr(paper.pages,paper.pages.replace("pp.","页"));
+    $("#index").textContent = tr("Paper ","论文 ")+paper.num+"   ·   "+paper.field.split(" · ")[1]+"   ·   "+tr(paper.pages,paper.pages.replace("pp.","页"))+"   ·   "+paper.date;
     $("h1").textContent = read("short");
     $("#lead").textContent = read("summary");
     $("#byline").textContent = tr(author.en,author.zh);
@@ -225,7 +225,7 @@
         <button id="print-poster">${tr("Print / Save Poster","打印 / 导出海报")} ↗</button></div>
       <h2>${title}</h2>
       <div class="poster-meta"><span>${tr(SITE_DATA.author.en,SITE_DATA.author.zh)}</span>
-        <span class="meta">${paper.field.split(" · ")[1]} · ${tr(paper.pages,paper.pages.replace("pp.","页"))}</span></div>
+        <span class="meta">${paper.field.split(" · ")[1]} · ${tr(paper.pages,paper.pages.replace("pp.","页"))} · ${paper.date}</span></div>
       <div class="metrics">${tr(paper.check,paper.check_zh)}</div>
       <div class="poster-grid">
         <div><h3>01 / ${tr("Problem & setup","问题与设定")}</h3>

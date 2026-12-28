@@ -46,7 +46,7 @@
         <div class="home-copy">
           <h3><a class="essay paper-title" href="${url}"><span class="num">${paper.num}</span>${text("title")}</a></h3>
           <div class="abstract">
-            <div class="meta">${paper.field.split(" · ")[1]} · ${pages}</div>
+            <div class="meta">${paper.field.split(" · ")[1]} · ${pages} · ${paper.date}</div>
             <p>${text("summary")}</p>
             <p class="verification">${text("check")}</p>
             <div class="actions">
@@ -64,6 +64,7 @@
     essays.innerHTML = notes.map(n => `<li><article class="home-entry home-entry-note">
       <div class="home-copy">
         <a class="essay" href="${n.href}"><span class="num">${n.num}</span>${zh ? n.title : n.en}</a>
+        <div class="meta note-date">${n.date}</div>
         <p>${zh ? n.desc : n.summary}</p>
       </div>
       <a class="home-thumb" href="${n.href}" aria-label="${zh ? n.title : n.en}">

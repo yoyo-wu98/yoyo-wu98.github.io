@@ -133,6 +133,8 @@ h1, h2, p, ol { margin: 0; }
 .essay::after { position: absolute; right: 0; top: 25px; content: "↗"; font-weight: 400; }
 .num { position: absolute; top: 30px; left: 0; }
 .abstract, #note-list p { margin: 0 0 30px 3rem; }
+#note-list .essay { padding-bottom: 12px; }
+#note-list .note-date { margin: 0 0 12px 3rem; }
 .abstract p { margin: 16px 0; }
 .verification, #note-list p { color: var(--secondary); font-size: .95em; }
 footer { margin-top: 15vh; padding: 32px 0; font-size: 15px; }
@@ -166,7 +168,7 @@ math[display=block] { display: block math; overflow: auto hidden; padding: .6em 
   #formula { gap: 9px; max-width: 100%; font-size: clamp(9px, 2.52vw, 12px); }
   .hint { display: none; }
   .reading { font-size: 16px; }
-  .abstract, #note-list p { margin-left: 0; }
+  .abstract, #note-list p, #note-list .note-date { margin-left: 0; }
   .essay { padding-left: 2rem; }
 }
 @media (max-width: 380px) {
