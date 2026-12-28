@@ -7,8 +7,10 @@
   <title>欠拟合采样 + 过拟合后训练：为什么“稳健的大模型”天然会丧失探索性，以及测试时筛选的数学天花板 · Shuang (Yoyo) Wu</title>
   <link rel="stylesheet" href="../styles.css">
   <script src="../theme.js"></script>
+  <link rel="stylesheet" href="note-page.css">
 </head>
 <body>
+  <canvas id="note-bg-canvas" aria-hidden="true"></canvas>
   <header class="bar">
     <a class="brand" href="../">Shuang (Yoyo) Wu</a>
     <nav>
@@ -22,6 +24,10 @@
     <p class="meta affiliation">吴双（Shuang (Yoyo) Wu） · 中国银行</p>
     <article class="note-article" lang="zh-CN">
       <h1>欠拟合采样 + 过拟合后训练：为什么“稳健的大模型”天然会丧失探索性，以及测试时筛选的数学天花板</h1>
+<figure class="note-hero">
+  <canvas data-ascii-figure="note2-hero" aria-hidden="true"></canvas>
+  <figcaption>探索与收缩。宽尾保留更多候选，朱色尖峰标出后训练的方差收缩。</figcaption>
+</figure>
 <blockquote>
 <p><strong>写作声明（边界先行）</strong>：本文把一个极具洞察力的工程直觉（“大模型是世界模型的局部过拟合，Top-$k$ 采样制造局部欠拟合，后训练重新过拟合以换取工程稳健性”）与我们已严格证明的概率/优化定理（Paper III 的 Best-of-$N$ 衰减与 SoS 障碍、Paper IV 的逻辑延迟刚性）以及高维自训练均值回归现象（如 <code>arXiv:2612.31822</code>）并置讨论。文中<strong>严格区分</strong>“已在数学上证得的定理”与“对工业训练范式的机制性解释”。</p>
 </blockquote>
@@ -32,13 +38,17 @@
 <li><strong>预训练底座模型本身，就是对外部世界观测数据流的一种高维局部过拟合</strong>：</li>
 </ol>
 <p>它把海量文本/多模态观测分布压缩进参数流形，但对每一个具体问题，其真实条件分布往往集中在少数高概率主干（Mode）上。</p>
-<ol>
+<ol start="2">
 <li><strong>推理时的 Top-$k$ / Top-$p$ / Temperature 采样，是在人为注入“可控的局部欠拟合”</strong>：</li>
 </ol>
 <p>如果永远做贪心解码（Greedy / $T=0$），模型只会输出条件分布里最保守的众数；通过保留 Top-50 再随机抽样，相当于强行把模型从最高概率的局部极小值里抖出来，换取<strong>探索覆盖率（Coverage / Pass@$N$）</strong>。</p>
-<ol>
+<ol start="3">
 <li><strong>后训练（Post-training / 自我蒸馏 / 高分样本回流）做的则是反向操作：把探索出来的路径重新“过拟合”回稳健主干</strong>：</li>
 </ol>
+<figure class="note-fig">
+  <canvas data-ascii-figure="note2-fig1" aria-hidden="true"></canvas>
+  <figcaption>从局部拟合到 Top-k 扩展尾部，再到后训练集中概率质量。</figcaption>
+</figure>
 <p>工程上这非常有效，输出格式稳了、幻觉少了、基准分高了、方差大幅下降。但代价同样冷酷：<strong>稳健 $\neq$ 创新</strong>。后训练把分布熵压低，本质上是在高维函数空间里执行了一轮<strong>均值回归（Mean Reversion）</strong>：方差向已知高分区域坍缩，探索新奇解的尾部质量被系统性削掉。</p>
 <hr>
 <h2>二、为什么说“稳健性 $\leftrightarrow$ 探索性”不是玄学，而是硬数学张力？</h2>
@@ -63,6 +73,10 @@
 <li><strong>只有高斯分布</strong>才满足跨全部成本档位的一步逻辑延迟恒等式（我们证明了这一刻画甚至不需要预设对称性或有限方差）；</li>
 <li>一旦真实得分存在三阶偏度（$M_3 \ne 0$）或重尾（如 Student-$t$），仅在有限个验证阈值上校准“看起来没问题”的路由器（<code>p4:finite</code>），在换到更高风险或更严苛成本档位时必然产生系统性偏差（精确偏移项为 $\frac{16 M_3}{3 v^4} a^4$）。</li>
 </ul>
+<figure class="note-fig">
+  <canvas data-ascii-figure="note2-fig2" aria-hidden="true"></canvas>
+  <figcaption>左侧比较边际收益与整槽成本增量；右侧展示偏斜引起的四阶阈值差。</figcaption>
+</figure>
 <hr>
 <h2>三、对实际 AI 工程的 3 条可落地建议</h2>
 <p>既然“欠拟合采样换探索”与“过拟合后训练换稳健”之间存在刚性权衡，一线系统设计就不该指望靠单模型同时把两端拉满，而应当做<strong>结构解耦</strong>：</p>
@@ -70,11 +84,11 @@
 <li><strong>把“探索底座”与“稳健执行器”显式解耦</strong>：</li>
 </ol>
 <p>不要用同一个经过强 KL 惩罚/强 SFT 坍缩的权重既当“头脑风暴生成器”又当“最终定稿器”。保留高熵底座（或轻量 LoRA 切换的探索分支）负责生成候选拓扑结构，再由强后训练执行器与外部刚性验证器负责收敛与修补。</p>
-<ol>
+<ol start="2">
 <li><strong>用“外部真验证器”替代“内部自我打分”来打破均值回归</strong>：</li>
 </ol>
 <p>代码编译器、单元测试、形式证明内核（Lean）、物理/数值仿真器之所以比 LLM-as-a-Judge 更有价值，是因为它们引入了<strong>不在模型自身概率流形里的硬约束</strong>，强迫更新方向跳出均值回归吸引子。</p>
-<ol>
+<ol start="3">
 <li><strong>在路由与 Best-of-$N$ 系统里引入“偏度 + 重尾 + 整槽成本”感知</strong>：</li>
 </ol>
 <p>停止使用静态固定 $N$ 与对称高斯假设的阈值校准，把实测分数偏度、尾部指数与集群整槽成本写进调度器，才能把有限的测试时算力真正花在刀刃上。</p>
@@ -83,10 +97,12 @@
 <p><strong>工程稳健性是把已知路径走得零失误，创新性是敢于走进低概率却可能通向新大陆的尾部区域。</strong></p>
 <p>理解“预训练局部过拟合 $\to$ 采样欠拟合探索 $\to$ 后训练再过拟合稳健化”这一闭环，最大的价值不是否定后训练，而是让我们清醒地知道：<strong>当你把模型调得越来越“乖”、越来越“稳”的时候，你同时正在压缩它的探索尾部。真正的高级智能系统，必须懂得在什么时候锁紧方差，在什么时候主动打开熵。</strong></p>
     </article>
+    <footer><a rel="prev" href="note1.html"></a><a rel="next" href="note3.html"></a></footer>
   </main>
   <script defer src="../assets/katex/katex.min.js"></script>
   <script defer src="../assets/katex/auto-render.min.js" onload="renderMathInElement(document.querySelector('article'), {output: 'mathml', delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
   <script src="../papers-data.js"></script>
   <script src="../app.js"></script>
+  <script src="note-ascii.js"></script>
 </body>
 </html>

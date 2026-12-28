@@ -28,7 +28,8 @@
       <p id="lead">A fourth draw ties for one penalty and strictly helps for another. Both experiments have identical Gaussian scores.</p>
       <p class="meta" id="byline">Shuang (Yoyo) Wu · Bank of China</p>
     </header>
-    <figure aria-labelledby="figure-title">
+    <nav class="jump" aria-label="Sections"></nav>
+    <figure id="interactive" aria-labelledby="figure-title">
       <div class="switches"><h2 class="meta" id="figure-title"></h2><div id="views"></div></div>
       <div class="instrument">
         <canvas id="plot" aria-describedby="readout"></canvas>
@@ -40,12 +41,22 @@
       <figcaption></figcaption>
     </figure>
     <section class="findings"><h2></h2><ol></ol></section>
-    <section class="provenance"><h2></h2><div></div></section>
+    <section id="poster" class="poster-section"></section>
+    <section id="fulltext" class="fulltext-section">
+      <header class="reader-head"></header>
+      <article class="ft-body" lang="en"></article>
+      <div class="pdf-pane" hidden></div>
+    </section>
+    <section id="verification" class="provenance"><h2></h2><div></div></section>
     <footer></footer>
   </main>
   <script src="../papers-data.js"></script>
   <script src="paper-viz.js"></script>
-  <script src="paper-shell.js"></script>
+  <script defer src="../assets/katex/katex.min.js"></script>
+  <script defer src="../assets/katex/auto-render.min.js"></script>
+  <script defer src="posters-data.js"></script>
+  <script defer src="paper-shell.js"></script>
+  <script defer src="reader.js"></script>
   <script src="paper-ascii.js"></script>
   <script src="../ascii-field.js"></script>
 </body>

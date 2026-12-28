@@ -117,3 +117,171 @@
   document.fonts.ready.then(draw);
   new ResizeObserver(draw).observe(plot);
 })();
+
+(() => {
+  const $=q=>document.querySelector(q);
+  const id=+document.body.dataset.paper;
+  const paper=SITE_DATA.papers[id-1], data=POSTERS[id-1];
+  const poster=$("#poster"), web=$(".ft-body"), pane=$(".pdf-pane");
+  const pdf="../"+paper.pdf;
+  const zh=()=>document.documentElement.lang.startsWith("zh");
+  const text=pair=>pair[+zh()];
+  const tr=(en,cn)=>zh()?cn:en;
+  const jumps=[
+    ["interactive","Interactive Figure","交互可视化"],
+    ["poster","Research Poster","学术海报"],
+    ["fulltext","Full Paper","论文全文"],
+    ["verification","Verification & PDF","核验与 PDF"]
+  ];
+
+  // Decorative projections; quantitative values live in the table and plot.
+  function signature(print=false){
+    const canvas=$(".poster-diagram");
+    const w=canvas.clientWidth,h=canvas.clientHeight;
+    if(!w||!h) return;
+    const c=canvas.getContext("2d"), d=print?4:Math.max(2,devicePixelRatio);
+    canvas.width=w*d; canvas.height=h*d; c.scale(d,d);
+    const css=getComputedStyle(document.documentElement);
+    const ink=print?"#141517":css.getPropertyValue("--ink");
+    const red=print?"#b8442a":css.getPropertyValue("--accent");
+    const {sin,cos,PI,tanh,abs}=Math;
+    const seq=(n,fn)=>Array.from({length:n},(_,i)=>fn(i));
+    const pos=(x,y)=>[x*w,y*h];
+    function path(points,color=ink,alpha=1,size=1){
+      c.globalAlpha=alpha;c.strokeStyle=color;c.lineWidth=size;
+      c.beginPath();points.forEach(([x,y])=>c.lineTo(x,y));c.stroke();
+    }
+    function mark([x,y],color=ink,r=2){
+      c.globalAlpha=1;c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,2*PI);c.fill();
+    }
+    const curve=f=>seq(101,i=>pos(i/100,f(i/100)));
+    c.font='10px "Fragment Mono", monospace';
+    if(id===1){
+      const arc=(x,k)=>.87-.73*x-k*x*(1-x);
+      for(let i=0;i<52;i++) for(let j=-5;j<=5;j++){
+        const x=(i+.5)/52;
+        c.globalAlpha=.65-abs(j)*.06;c.fillStyle=ink;
+        c.fillText("·.:-+×*"[6-abs(j)],...pos(x,arc(x,j*.24)));
+      }
+      for(const k of [-1.45,1.45]) path(curve(x=>arc(x,k)),k>0?red:ink,1,1.4);
+    }else if(id===2){
+      for(let i=0;i<14;i++) for(let j=0;j<14;j++){
+        const a=abs(i-j);
+        c.fillStyle=i+j===13?red:ink;c.globalAlpha=.2+.8*Math.exp(-a/4);
+        c.fillText(i+j===13?"×":"*+:-·"[Math.min(4,a)],w*.09+i*h/16,(j+1.5)*h/16);
+      }
+      path([pos(.49,.5),pos(.93,.5)],red);
+      for(let i=0;i<30;i++) mark(pos(.49+i*.015,.5+.38*cos(i)*Math.exp(-i/9)),ink,1.6);
+    }else if(id===3){
+      // Projective symplectic incidence, over F3.
+      const unit=v=>v.map(a=>a*v.find(Boolean)%3).join("");
+      const points=[...new Set(seq(80,i=>unit([...(i+1).toString(3).padStart(4,"0")].map(Number))))];
+      const lines=new Set();
+      points.forEach((s,i)=>points.slice(i+1).forEach(t=>{
+        const x=[...s].map(Number),y=[...t].map(Number);
+        if((x[0]*y[1]-x[1]*y[0]+x[2]*y[3]-x[3]*y[2])%3) return;
+        lines.add([s,t,...[1,2].map(k=>unit(x.map((a,j)=>(a+k*y[j])%3)))].sort().join(","));
+      }));
+      const row=(i,y)=>pos((i+1)/41,y);
+      [...lines].forEach((l,i)=>l.split(",").forEach(s=>{
+        path([row(points.indexOf(s),.14),row(i,.86)],ink,.17,.65);
+      }));
+      [...lines][20].split(",").forEach(s=>path([row(points.indexOf(s),.14),row(20,.86)],red,1,1.5));
+      points.forEach((_,i)=>{mark(row(i,.14));mark(row(i,.86),i===20?red:ink);});
+    }else if(id===4){
+      for(let k=1;k<=15;k++) path(curve(x=>.5-.42*tanh((2*x-1)*k*.57)),k===5?red:ink,k===5?1:.38,k===5?2:.8);
+      mark(pos(.5,.5),red,3);
+    }else if(id===5){
+      const a=pos(.09,.88),b=pos(.52,.09),z=pos(.91,.88);
+      path([a,b,z,a]);
+      for(let k=1;k<10;k++){
+        const mid=pos(.09+.082*k,.88);
+        path([mid,b],ink,.22);
+        mark(mid,k%3?ink:red,k%3?1.5:4);
+      }
+      path([pos(.336,.88),pos(.582,.88)],red,1,2);
+    }else{
+      [3,4,5,6,7].forEach((n,k)=>{
+        const poly=f=>seq(n+1,i=>{
+          const a=2*PI*i/n-PI/2;
+          return [w*((k+.5)/5+.09*f*cos(a)),h*(.5+.333*f*sin(a))];
+        });
+        for(let j=1;j<=6;j++) path(poly(j/6),j===6?red:ink,j===6?1:.24,1.1);
+      });
+    }
+  }
+  const resize=new ResizeObserver(()=>signature());
+  function plate(){
+    const title=data.title?text(data.title):tr(paper.title,paper.title_zh);
+    const cmd=id===1?"verify_paper1.py":id===2?"certificates.py":`anc/verify_paper${id}.py`;
+    resize.disconnect();
+    poster.innerHTML=`
+      <div class="poster-top meta"><span>02 / ${tr("Research Poster","学术海报")} · ${tr("Paper","论文")} ${paper.num}</span>
+        <button id="print-poster">${tr("Print / Save Poster","打印 / 导出 Poster")} ↗</button></div>
+      <h2>${title}</h2>
+      <div class="poster-meta"><span>${tr(SITE_DATA.author.en,SITE_DATA.author.zh)}</span>
+        <span class="meta">${paper.field.split(" · ")[1]} · ${tr(paper.pages,paper.pages.replace("pp.","页"))}</span></div>
+      <div class="metrics">${tr(paper.check,paper.check_zh)}</div>
+      <div class="poster-grid">
+        <div><h3>01 / ${tr("Problem & setup","问题与设定")}</h3>
+          <p class="question">${text(data.question)}</p><p>${text(data.setup)}</p>
+          <h3>${tr("Open question","待研究问题")}</h3><p>${text(data.open)}</p></div>
+        <div><h3>02 / ${tr("Main results","核心结果")}</h3>
+          <canvas class="poster-diagram" role="img" aria-label="${text(data.diagram)}"></canvas>
+          ${data.results.map(([key,num,en,cn])=>`<p><a href="#ref-p${id}:${key}">`+
+            `${tr(key==="orientation"?"Prop.":"Thm.",key==="orientation"?"命题":"定理")} ${num} ↘</a> ${tr(en,cn)}</p>`).join("")}</div>
+        <div><h3>03 / ${tr("Proof & verification","证明与核验")}</h3><p>${text(data.proof)}</p>
+          <table>${data.rows.map(([k,v])=>`<tr><th>${k}</th><td>${v}</td></tr>`).join("")}</table>
+          ${data.qualifier?`<p>${text(data.qualifier)}</p>`:""}
+          <h3>${id<3?tr("In extracted kit","解压证书后运行"):tr("In paper directory","论文目录内运行")}</h3>
+          <code>python3 -B ${cmd}</code></div>
+      </div>`;
+    renderMathInElement(poster,{output:"mathml",strict:false,throwOnError:true,
+      delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],
+      errorCallback:(msg,error)=>{throw error;}});
+    poster.querySelectorAll("annotation").forEach(a=>a.remove());
+    $("#print-poster").onclick=()=>window.print();
+    resize.observe($(".poster-diagram"));
+    signature();
+  }
+  function controls(){
+    $(".reader-head").innerHTML=`<h2>03 / ${tr("Full Paper","论文全文")}</h2>
+      <div><button data-mode="web" aria-pressed="${!web.hidden}">${tr("Full Text (Web)","网页全文")}</button>
+      <button data-mode="pdf" aria-pressed="${web.hidden}">${tr("Original PDF","原版 PDF 预览")}</button>
+      <button id="proof-toggle" ${web.hidden?"hidden":""} aria-pressed="${web.classList.contains("compact")}">${tr("Toggle Proofs","展开/折叠证明")}</button>
+      <a href="${pdf}" download>${tr("Download PDF","下载 PDF")} ↗</a></div>`;
+    $(".reader-head").onclick=e=>{
+      if(e.target.dataset.mode) mode(e.target.dataset.mode==="pdf");
+      if(e.target.id==="proof-toggle"){
+        e.target.setAttribute("aria-pressed",web.classList.toggle("compact"));
+      }
+    };
+  }
+  function mode(isPDF){
+    web.hidden=isPDF; pane.hidden=!isPDF;
+    if(isPDF && !pane.firstChild) pane.innerHTML=`<a href="${pdf}" target="_blank" rel="noopener"></a>
+      <iframe title="PDF · ${paper.num}" src="${pdf}#view=FitH"></iframe>`;
+    if(pane.firstChild) pane.firstChild.textContent=tr("Open in new tab ↗","新标签页打开 ↗");
+    controls();
+  }
+  function render(){
+    $(".jump").innerHTML=jumps.map(([key,en,cn],i)=>`<a href="#${key}"><span>0${i+1}</span>${tr(en,cn)}</a>`).join("");
+    plate();mode(web.hidden);
+  }
+  function reveal(hash){
+    const target=document.getElementById(hash.slice(1));
+    if(!web.contains(target)) return;
+    if(web.hidden) mode(false);
+    if(target.closest(".proof")) { web.classList.remove("compact");controls(); }
+  }
+  document.addEventListener("click",e=>{
+    const link=e.target.closest('a[href^="#"]');
+    if(link) reveal(link.hash);
+  });
+  window.addEventListener("hashchange",()=>reveal(location.hash));
+  document.addEventListener("languagechange",render);
+  document.addEventListener("themechange",()=>signature());
+  window.addEventListener("beforeprint",()=>signature(true));
+  window.addEventListener("afterprint",()=>signature());
+  render();
+})();

@@ -1,0 +1,28 @@
+#note-bg-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+}
+.note-shell { width: min(760px, 100% - 2 * var(--edge)); margin-block: 6vh; }
+.note-shell h1 { font: 600 clamp(24px, 2.6vw, 36px)/1.4 var(--display); text-wrap: pretty; margin-bottom: 30px; }
+.note-shell h2, .note-shell h3 { text-wrap: pretty; }
+.note-shell figure { margin: 34px 0; border-block: 1px solid var(--line); }
+.note-shell canvas { display: block; width: 100%; height: clamp(200px, 25vh, 260px); }
+.note-hero canvas { height: clamp(220px, 28vh, 300px); }
+.note-shell figcaption { font-size: 14px; line-height: 1.7; color: var(--secondary); padding: 10px 0 16px; }
+.note-shell { counter-reset: diagram; }
+.note-fig { counter-increment: diagram; }
+.note-fig figcaption::before { content: "FIG. 0" counter(diagram); color: var(--accent); font: 12px var(--mono); margin-right: 14px; }
+.note-shell footer { margin-top: 70px; gap: 2em; align-items: start; }
+.note-shell footer a { max-width: 46%; line-height: 1.6; }
+.note-shell footer a + a { text-align: right; }
+.note-shell footer span { display: block; margin-bottom: 8px; }
+@media (max-width: 600px) {
+  .note-shell { font-size: 16px; }
+  .note-shell :is(ol, ul) { padding-inline-start: 1.4em; }
+  .note-shell figure { margin-block: 24px; }
+  .note-shell math:not([display=block]) { max-width: 100%; overflow: auto hidden; }
+}
