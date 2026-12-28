@@ -1,98 +1,59 @@
 (() => {
-  const data = window.SITE_DATA;
-  if (!data) return;
+  const { papers, notes } = window.SITE_DATA;
+  const labels = {
+    en: {
+      papers: "Papers", notes: "Notes", technical: "Technical notes", language: "Essays in Chinese",
+      intro: "Independent mathematical research in high‑dimensional probability, convex geometry, and minimax optimization.",
+      read: "View papers", book: "Collected papers (PDF)", edition: "Collected papers · 130 pages · PDF",
+      archive: "Research archive", back: "Back to top ↑", source: "GitHub Source & Verifier",
+      hint: "Scroll to vary p",
+    },
+    zh: {
+      papers: "论文", notes: "随笔", technical: "技术随笔", language: "中文原文",
+      intro: "独立数学研究，聚焦高维概率、凸几何与极小极大优化。",
+      read: "浏览论文", book: "论文合集 (PDF)", edition: "论文合集 · 130 页 · PDF",
+      archive: "研究与核验代码仓库", back: "返回顶部 ↑", source: "GitHub 源码与核验脚本",
+      hint: "滚动页面改变 p",
+    },
+  };
+  const toggle = document.getElementById("lang-toggle");
+  const list = document.getElementById("paper-list");
+  const essays = document.getElementById("note-list");
+  let zh = false;
+  try { zh = localStorage.getItem("language") === "zh"; } catch {}
 
-  const paperList = document.getElementById("paper-list");
-  const noteList = document.getElementById("note-list");
-  const langToggle = document.getElementById("lang-toggle");
-  let lang = "en";
-  const openSet = new Set(["01"]);
-
-  function renderPapers() {
-    if (!paperList) return;
-    const t = data.i18n[lang];
-    paperList.innerHTML = "";
-
-    data.papers.forEach((p) => {
-      const isOpen = openSet.has(p.num);
-      const li = document.createElement("li");
-      li.className = "paper-item" + (isOpen ? " is-open" : "");
-
-      const title = lang === "zh" ? p.title_zh : p.title;
-      const abstract = lang === "zh" ? p.abstract_zh : p.abstract;
-      const verify = lang === "zh" ? p.verify_zh : p.verify;
-
-      li.innerHTML = `
-        <button type="button" class="paper-trigger" aria-expanded="${isOpen}">
-          <span class="paper-num">${p.num}</span>
-          <span class="paper-title">${title}</span>
-          <span class="paper-toggle">${isOpen ? t.toggle_open : t.toggle_closed}</span>
-        </button>
-        <div class="paper-meta-row">
-          <span>${p.field}</span>
-          <span>${p.pages}</span>
-        </div>
-        <div class="paper-expand">
-          <div class="paper-expand-inner">
-            <p class="paper-abstract">${abstract}</p>
-            <p class="paper-verify">${verify}</p>
-            <div class="paper-links">
-              <a href="${p.pdf}" target="_blank" rel="noopener">${t.btn_pdf}</a>
-              <a href="${p.repo}" target="_blank" rel="noopener">${t.btn_repo}</a>
-            </div>
+  function render() {
+    const t = zh ? labels.zh : labels.en;
+    document.documentElement.lang = zh ? "zh-CN" : "en";
+    toggle.lang = zh ? "en" : "zh-CN";
+    toggle.textContent = zh ? "EN" : "中文";
+    document.querySelectorAll("[data-i18n]").forEach(el => el.textContent = t[el.dataset.i18n]);
+    const open = Array.from(list.querySelectorAll("details"), el => el.open);
+    list.innerHTML = papers.map((paper, i) => {
+      const text = key => paper[zh ? key + "_zh" : key];
+      const pages = zh ? paper.pages.replace("pp.", "页") : paper.pages;
+      return `<li><details ${open[i] ? "open" : ""}>
+        <summary><span class="num">${paper.num}</span>${text("title")}</summary>
+        <div class="abstract">
+          <div class="meta">${paper.field.split(" · ")[1]} · ${pages}</div>
+          <p>${text("abstract")}</p>
+          <p class="verification">${text("verify")}</p>
+          <div class="actions">
+            <a class="external" href="${paper.pdf}">PDF</a>
+            <a class="external" href="${paper.repo}">${t.source}</a>
           </div>
         </div>
-      `;
-
-      const btn = li.querySelector(".paper-trigger");
-      btn.addEventListener("click", () => {
-        if (openSet.has(p.num)) openSet.delete(p.num);
-        else openSet.add(p.num);
-        const nowOpen = openSet.has(p.num);
-        li.classList.toggle("is-open", nowOpen);
-        btn.setAttribute("aria-expanded", String(nowOpen));
-        btn.querySelector(".paper-toggle").textContent = nowOpen ? t.toggle_open : t.toggle_closed;
-      });
-
-      paperList.appendChild(li);
-    });
+      </details></li>`;
+    }).join("");
+    essays.innerHTML = notes.map(n => `<li>
+      <a class="essay" href="${n.href}"><span class="num">${n.num}</span>${zh ? n.title : n.en}</a>
+      <p>${zh ? n.desc : n.summary}</p></li>`).join("");
+    document.dispatchEvent(new Event("languagechange"));
   }
-
-  function renderNotes() {
-    if (!noteList) return;
-    noteList.innerHTML = "";
-    data.notes.forEach((n) => {
-      const li = document.createElement("li");
-      li.className = "note-item";
-      li.innerHTML = `
-        <div class="note-row">
-          <span class="paper-num">${n.num}</span>
-          <a class="note-link" href="${n.href}">${n.title}</a>
-        </div>
-        <p class="note-desc">${n.desc}</p>
-      `;
-      noteList.appendChild(li);
-    });
-  }
-
-  function applyI18n() {
-    const t = data.i18n[lang];
-    document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
-    document.querySelectorAll("[data-i18n]").forEach((el) => {
-      const key = el.getAttribute("data-i18n");
-      if (t[key]) el.textContent = t[key];
-    });
-    if (langToggle) langToggle.textContent = t.lang_btn;
-    renderPapers();
-  }
-
-  if (langToggle) {
-    langToggle.addEventListener("click", () => {
-      lang = lang === "en" ? "zh" : "en";
-      applyI18n();
-    });
-  }
-
-  renderNotes();
-  applyI18n();
+  toggle.onclick = () => {
+    zh = !zh;
+    try { localStorage.setItem("language", zh ? "zh" : "en"); } catch {}
+    render();
+  };
+  render();
 })();

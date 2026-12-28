@@ -94,85 +94,28 @@ window.SITE_DATA = {
 
   notes: [
     {
-      num: "N1",
+      num: "01",
+      en: "Observation limits and mean reversion in recursive self-improvement",
+      summary: "Why closed-loop training returns to familiar observations, and how external checks can change what a model learns.",
       title: "特征矩阵、观测视角边界与 AI 递归自改进（RSI）的均值回归困境",
       href: "notes/note1.html",
       desc: "从线性算子不变子空间与观测核出发，厘清为什么纯闭环自训练只能向已有视角均值回归，以及外部刚性验证器如何打破锁定。",
     },
     {
-      num: "N2",
+      num: "02",
+      en: "Underfitting in sampling, overfitting in post-training",
+      summary: "The trade-off between robustness and exploration in top-k sampling, best-of-N selection, and cascaded routing.",
       title: "欠拟合采样 + 过拟合后训练：稳健性与探索性的硬数学张力",
       href: "notes/note2.html",
       desc: "拆解 Top-k 采样、后训练方差坍缩、Best-of-N 边际天花板与偏斜分布下级联路由校准失效的共同几何根源。",
     },
     {
-      num: "N3",
+      num: "03",
+      en: "Beyond parameter counts: four limits on model capability",
+      summary: "What a 237-line program suggests about code priors, parameter count, computation, and data quality.",
       title: "237 行纯代码击败 AlexNet 背后：代码先验、参数量、算力与数据质量的“四元能力边界”",
       href: "notes/note3.html",
       desc: "跳出单变量参数 Scaling 视角，提出面向“越来越小但越来越智能”模型的四元资源守恒框架与下一阶段实证路线。",
     },
   ],
-
-  i18n: {
-    en: {
-      nav_papers: "Papers",
-      nav_notes: "Notes",
-      nav_repro: "Verification",
-      nav_contact: "Links",
-      ctrl_field: "ASCII FIELD",
-      hero_lead:
-        "Independent mathematical research in high-dimensional probability, convex geometry, minimax optimization, polynomial certificates, and information design.",
-      hero_sub:
-        "Move across the field to perturb the radial shell and phase streamlines. Click anywhere to emit a wave front. Every manuscript below ships with its LaTeX source, standalone PDF, and deterministic verification code.",
-      cta_papers: "Read 6 Manuscripts",
-      cta_omnibus: "Bound Edition (130 pp. PDF)",
-      sec_papers: "Standalone Manuscripts",
-      sec_papers_meta: "06 preprints · 2026",
-      sec_notes: "Technical Notes & Essays",
-      sec_notes_meta: "03 essays · Chinese",
-      notes_intro:
-        "Long-form reflections separated cleanly from proved manuscripts: observability horizons, self-training mean reversion, and the joint frontier of code priors, parameter capacity, compute depth, and data quality.",
-      sec_repro: "Reproducibility & Verification",
-      repro_intro:
-        "All numerical enclosures, exact rational certificates, directed-interval C++ covers (12,931,320 leaves in Paper I; live sub-10s reconstruction in Paper VI), and Lean 4 declarations (19 modules, 740 axiom checks in Paper I) are bundled in the companion repository with SHA-256 manifests.",
-      foot_repo: "Research Repository",
-      foot_pdf: "Complete Bound PDF",
-      foot_note: "Static site · Vanilla Canvas ASCII engine · No trackers, no frameworks.",
-      lang_btn: "中文",
-      btn_pdf: "PDF",
-      btn_repo: "Source & Verifier",
-      toggle_open: "Hide",
-      toggle_closed: "Abstract",
-    },
-    zh: {
-      nav_papers: "论文",
-      nav_notes: "随笔",
-      nav_repro: "可复现核验",
-      nav_contact: "链接",
-      ctrl_field: "ASCII 交互背景场",
-      hero_lead:
-        "独立数学与理论研究，聚焦高维概率、凸几何、极小极大优化、多项式平方和证书与信息设计。",
-      hero_sub:
-        "移动光标即可实时扰动高维薄壳与相位流线，点击任意空白处可激发传播波前。以下全部 6 篇独立论文均附带 LaTeX 源码、PDF 与确定性核验脚本。",
-      cta_papers: "浏览 6 篇独立论文",
-      cta_omnibus: "6 卷合集版 (130 页 PDF)",
-      sec_papers: "独立研究论文",
-      sec_papers_meta: "06 篇预印本 · 2026",
-      sec_notes: "深度技术随笔",
-      sec_notes_meta: "03 篇中文长文",
-      notes_intro:
-        "与严格数学论文完全隔离的思想与工程随笔：观测视角边界、自训练均值回归、以及代码先验—参数—算力—数据质量的四元能力前沿。",
-      sec_repro: "可复现性与确定性核验",
-      repro_intro:
-        "全部区间认证、精确有理证书、有向区间 C++ 覆盖（Paper I 实机重跑 12,931,320 叶节点；Paper VI 零数据文件 7 秒实时重构）与 Lean 4 形式化声明（Paper I 共 19 模块、740 次公理检查）均附 SHA-256 清单托管于配套仓库。",
-      foot_repo: "论文与核验代码仓库",
-      foot_pdf: "完整 130 页合集 PDF",
-      foot_note: "纯静态站点 · 原生 Canvas ASCII 场引擎 · 无追踪脚本、无冗余框架。",
-      lang_btn: "EN",
-      btn_pdf: "阅读 PDF",
-      btn_repo: "源码与核验脚本",
-      toggle_open: "收起",
-      toggle_closed: "展开摘要",
-    },
-  },
 };

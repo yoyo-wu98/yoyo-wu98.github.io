@@ -3,123 +3,62 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Yoyo Wu · Mathematical Research &amp; Interactive Field</title>
+  <title>Yoyo Wu · Mathematical Research</title>
   <meta name="description" content="Independent research in high-dimensional probability, convex geometry, minimax optimization, polynomial certificates, and information design.">
+  <script src="theme.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Fragment+Mono:ital@0;1&family=Hanken+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@96,500;96,600&amp;family=Fragment+Mono&amp;family=Hanken+Grotesk:wght@400;500;600&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body id="top">
   <canvas id="ascii-canvas" aria-hidden="true"></canvas>
-  <div class="vignette" aria-hidden="true"></div>
-
-  <div class="page-shell">
-    <aside class="rail" aria-label="Primary navigation and field controls">
-      <div class="rail-top">
-        <a class="monogram" href="#top" aria-label="Back to top">
-          <span class="monogram-glyph" aria-hidden="true">YW</span>
-          <span class="monogram-handle">@yoyo-wu98</span>
-        </a>
-
-        <nav class="rail-nav">
-          <a href="#papers" data-i18n="nav_papers">Papers</a>
-          <a href="#notes" data-i18n="nav_notes">Notes</a>
-          <a href="#repro" data-i18n="nav_repro">Verification</a>
-          <a href="#contact" data-i18n="nav_contact">Links</a>
-        </nav>
-      </div>
-
-      <div class="rail-controls">
-        <div class="control-block">
-          <div class="control-label" data-i18n="ctrl_field">ASCII FIELD</div>
-          <div class="mode-list" role="group" aria-label="ASCII background mode">
-            <button type="button" class="mode-btn is-active" data-mode="shell">01 Thin Shell</button>
-            <button type="button" class="mode-btn" data-mode="flow">02 Gradient Flow</button>
-            <button type="button" class="mode-btn" data-mode="wave">03 Phase Lattice</button>
-          </div>
-        </div>
-
-        <div class="control-row">
-          <button type="button" id="motion-toggle" class="util-btn" aria-pressed="false">Pause</button>
-          <button type="button" id="lang-toggle" class="util-btn" aria-label="Toggle language">中文</button>
-        </div>
-
-        <div class="telemetry" aria-live="off">
-          <span id="coord-readout">x 0.00 · y 0.00</span>
-          <span id="fps-readout">shell · live</span>
+  <header class="bar">
+    <a class="brand" href="#top">Yoyo Wu</a>
+    <nav>
+      <a href="#papers" data-i18n="papers">Papers</a>
+      <a href="#notes" data-i18n="notes">Notes</a>
+      <a class="external" href="https://github.com/yoyo-wu98">GitHub</a>
+      <button id="lang-toggle" lang="zh-CN">中文</button>
+      <button id="theme-toggle"></button>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="name">
+      <div class="intro">
+        <h1 id="name">Yoyo Wu</h1>
+        <p data-i18n="intro">Independent mathematical research in high‑dimensional probability, convex geometry, and minimax optimization.</p>
+        <div class="actions">
+          <a class="down" href="#papers" data-i18n="read">View papers</a>
+          <a class="external" href="assets/papers/Unified_Grand_Treatise.pdf" data-i18n="book">Collected papers (PDF)</a>
         </div>
       </div>
-    </aside>
-
-    <main id="top" class="content">
-      <header class="hero">
-        <h1 class="hero-name">Yoyo Wu</h1>
-        <p class="hero-lead" data-i18n="hero_lead">
-          Independent mathematical research in high-dimensional probability, convex geometry, minimax optimization, polynomial certificates, and information design.
-        </p>
-        <p class="hero-sub" data-i18n="hero_sub">
-          Move across the field to perturb the radial shell and phase streamlines. Click anywhere to emit a wave front. Every manuscript below ships with its LaTeX source, standalone PDF, and deterministic verification code.
-        </p>
-        <div class="hero-actions">
-          <a class="action-primary" href="#papers" data-i18n="cta_papers">Read 6 Manuscripts</a>
-          <a class="action-link" href="assets/papers/Unified_Grand_Treatise.pdf" target="_blank" rel="noopener" data-i18n="cta_omnibus">Bound Edition (130 pp. PDF)</a>
-          <a class="action-link" href="https://github.com/yoyo-wu98/mathematical-monographs" target="_blank" rel="noopener">GitHub Archive</a>
-        </div>
-      </header>
-
-      <section id="papers" class="section" aria-labelledby="papers-heading">
-        <div class="section-head">
-          <h2 id="papers-heading" data-i18n="sec_papers">Standalone Manuscripts</h2>
-          <span class="section-meta" data-i18n="sec_papers_meta">06 preprints · 2026</span>
-        </div>
-
-        <ol class="paper-list" id="paper-list"></ol>
+      <div class="plate">
+        <span class="hint" data-i18n="hint">Scroll to vary p</span>
+        <button id="formula" aria-controls="ascii-canvas">
+          <span id="figure"></span><span id="equation"></span><span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </section>
+    <div class="reading">
+      <section id="papers">
+        <h2 data-i18n="papers">Papers</h2>
+        <ol id="paper-list"></ol>
+        <a class="external collection" href="assets/papers/Unified_Grand_Treatise.pdf" data-i18n="edition">Collected papers · 130 pages · PDF</a>
       </section>
-
-      <section id="notes" class="section" aria-labelledby="notes-heading">
-        <div class="section-head">
-          <h2 id="notes-heading" data-i18n="sec_notes">Technical Notes &amp; Essays</h2>
-          <span class="section-meta" data-i18n="sec_notes_meta">03 essays · Chinese</span>
-        </div>
-
-        <p class="section-intro" data-i18n="notes_intro">
-          Long-form reflections separated cleanly from proved manuscripts: observability horizons, self-training mean reversion, and the joint frontier of code priors, parameter capacity, compute depth, and data quality.
-        </p>
-
-        <ol class="note-list" id="note-list"></ol>
+      <section id="notes">
+        <h2 data-i18n="technical">Technical notes</h2>
+        <p class="meta" data-i18n="language">Essays in Chinese</p>
+        <ol id="note-list"></ol>
       </section>
-
-      <section id="repro" class="section" aria-labelledby="repro-heading">
-        <div class="section-head">
-          <h2 id="repro-heading" data-i18n="sec_repro">Reproducibility &amp; Verification</h2>
-          <span class="section-meta">Zero local paths · Deterministic replay</span>
-        </div>
-
-        <p class="section-intro" data-i18n="repro_intro">
-          All numerical enclosures, exact rational certificates, directed-interval C++ covers (12,931,320 leaves in Paper I; live sub-10s reconstruction in Paper VI), and Lean 4 declarations (19 modules, 740 axiom checks in Paper I) are bundled in the companion repository with SHA-256 manifests.
-        </p>
-
-        <pre class="code-strip"><code>git clone https://github.com/yoyo-wu98/mathematical-monographs.git
-cd mathematical-monographs
-python3 -B papers/06_affine_thin_shell_variance/anc/verify_paper6.py</code></pre>
-      </section>
-
-      <footer id="contact" class="footer">
-        <div class="footer-links">
-          <a href="https://github.com/yoyo-wu98" target="_blank" rel="noopener">github.com/yoyo-wu98</a>
-          <a href="https://github.com/yoyo-wu98/mathematical-monographs" target="_blank" rel="noopener" data-i18n="foot_repo">Research Repository</a>
-          <a href="assets/papers/Unified_Grand_Treatise.pdf" target="_blank" rel="noopener" data-i18n="foot_pdf">Complete Bound PDF</a>
-        </div>
-        <p class="footer-note" data-i18n="foot_note">
-          Static site · Vanilla Canvas ASCII engine · No trackers, no frameworks.
-        </p>
+      <footer>
+        <a class="external" href="https://github.com/yoyo-wu98/mathematical-monographs" data-i18n="archive">Research archive</a>
+        <a href="#top" data-i18n="back">Back to top ↑</a>
       </footer>
-    </main>
-  </div>
-
+    </div>
+  </main>
   <script src="papers-data.js"></script>
-  <script src="ascii-field.js"></script>
   <script src="app.js"></script>
+  <script src="ascii-field.js"></script>
 </body>
 </html>

@@ -7,26 +7,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Fragment+Mono&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <link rel="stylesheet" href="../styles.css">
-  <style>
-    .note-shell { position: relative; z-index: 2; max-width: 74ch; margin: 0 auto; padding: clamp(2rem, 5vw, 4rem) clamp(1.25rem, 4vw, 2rem); }
-    .back-link { display: inline-block; font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent); text-decoration: none; margin-bottom: 2.25rem; }
-    .back-link:hover { text-decoration: underline; }
-    .note-article h1 { font-family: var(--font-display); font-size: clamp(1.7rem, 3.6vw, 2.35rem); line-height: 1.25; margin: 0 0 1.5rem; letter-spacing: -0.02em; }
-    .note-article h2 { font-family: var(--font-display); font-size: 1.32rem; margin: 2.4rem 0 0.85rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
-    .note-article h3 { font-family: var(--font-display); font-size: 1.08rem; margin: 1.5rem 0 0.6rem; color: var(--accent); }
-    .note-article p, .note-article li { color: oklch(0.86 0.008 90); line-height: 1.8; margin: 0.75rem 0; }
-    .note-article blockquote { margin: 1.25rem 0; padding: 0.85rem 1.15rem; background: var(--bg-elev); border: 1px solid var(--rule); border-radius: 2px; }
-    .note-article code { font-family: var(--font-mono); font-size: 0.85em; color: var(--accent); }
-    .note-article hr { border: 0; border-top: 1px solid var(--rule); margin: 2rem 0; }
-  </style>
+  <script src="../theme.js"></script>
 </head>
 <body>
-  <canvas id="ascii-canvas" aria-hidden="true"></canvas>
-  <div class="vignette" aria-hidden="true"></div>
+  <header class="bar">
+    <a class="brand" href="../">Yoyo Wu</a>
+    <nav>
+      <a href="../#papers">论文</a>
+      <a href="../#notes">全部随笔</a>
+      <button id="theme-toggle"></button>
+    </nav>
+  </header>
   <main class="note-shell">
-    <a class="back-link" href="../index.html#notes">&lt;- Back to index</a>
     <article class="note-article">
       <h1>宇宙不是被“穷举”的，而是被“观测切片”反演的：特征矩阵、视角边界与 AI 递归自改进（RSI）的均值回归困境</h1>
 <blockquote>
@@ -94,8 +87,7 @@
 <p>停留在固定视角里的系统，无论参数是 T 还是 P，最终都只会收敛到自己视角的均值；只有能够持续发明新观测方式、主动向未知核空间发起探测的文明——无论是碳基、硅基还是人机共生——才拥有真正没有封顶的演化曲线。</p>
     </article>
   </main>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
-  <script src="../ascii-field.js"></script>
+  <script defer src="../assets/katex/katex.min.js"></script>
+  <script defer src="../assets/katex/auto-render.min.js" onload="renderMathInElement(document.querySelector('article'), {output: 'mathml', delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
 </body>
 </html>
