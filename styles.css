@@ -215,9 +215,6 @@ math[display=block] { display: block math; overflow: auto hidden; padding: .6em 
   transform: translateX(4px);
 }
 #note-list .essay::after { transition: transform .2s, color .2s; }
-:is(#paper-list, #note-list):has(li:hover) li:not(:hover) {
-  opacity: .46;
-}
 @media (max-width: 740px) {
   #paper-list li, #note-list li { margin-inline: -8px; padding-inline: 8px; }
 }
