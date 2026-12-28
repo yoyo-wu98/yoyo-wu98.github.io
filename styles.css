@@ -1,5 +1,5 @@
 :root {
-  --paper: #f7f6f2;
+  --paper: #f8f7f4;
   --ink: #141517;
   --secondary: #5d6169;
   --line: #e4e2dc;
@@ -10,7 +10,7 @@
   color-scheme: light;
 }
 :root[data-theme=dark] {
-  --paper: #0b0c0e;
+  --paper: #0a0b0d;
   --ink: #e9eaec;
   --secondary: #a9adb4;
   --line: #2b2d31;
@@ -159,7 +159,7 @@ math[display=block] { display: block math; overflow: auto hidden; padding: .6em 
   .intro h1 { font-size: clamp(58px, 16vw, 86px); }
   .intro p { font-size: 17px; margin: 16px 0 20px; max-width: 25em; }
   .plate { justify-content: end; bottom: 2vh; }
-  #formula { gap: 9px; }
+  #formula { gap: 9px; max-width: 100%; font-size: clamp(9px, 2.52vw, 12px); }
   .hint { display: none; }
   .reading { font-size: 16px; }
   .abstract, #note-list p { margin-left: 0; }

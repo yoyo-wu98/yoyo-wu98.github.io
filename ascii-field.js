@@ -1,7 +1,6 @@
 (() => {
   const canvas = document.getElementById("ascii-canvas");
   const ctx = canvas.getContext("2d");
-  const hero = document.querySelector(".hero");
   const intro = document.querySelector(".intro");
   const column = document.querySelector(".reading");
   const button = document.getElementById("formula");
@@ -9,219 +8,250 @@
   const equation = document.getElementById("equation");
   const hint = document.querySelector(".hint");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  const { sin, cos, abs, exp, hypot, min, max, pow, PI } = Math;
-  const clamp = x => max(0, min(1, x));
-  const smooth = x => clamp(x) ** 2 * (3 - 2 * clamp(x));
-  const ridge = (x, width) => clamp(1 - abs(x - Math.round(x)) / width);
-  const ramp = " .,:;~+x*o#%@";
+  const { sin, cos, exp, abs, hypot, min, max, PI, tanh } = Math;
+  const clamp = t => min(1, max(0, t));
+  const smooth = t => clamp(t) ** 2 * (3 - 2 * clamp(t));
+  const glyphs = "·.:˙-+";
   const atlas = document.createElement("canvas");
-  let w, h, ratio, dx, dy, size, cols, rows, cells, mobile;
-  let mode = 0, phase = 0, last = 0, frame, p = 1.1;
-  let tx = 0, ty = 0, aimX = 0, aimY = 0, waves = [];
-  let cx, cy, radius, pointer;
+  let w, h, dpr, unit, tile, mobile, dark, scroll, copy, reading, plate;
+  let cx, cy, radius, a, b, c, s, mode = 0, p = 1.15;
+  let phase = 0, frame = 0, last = 0, waves = [];
+  let pointer, px = 0, py = 0, strength = 0;
 
   function caption() {
     const zh = document.documentElement.lang.startsWith("zh");
-    const names = zh ? ["薄壳与高斯密度曲面", "各向同性薄壳", "逻辑延迟与福克尔–普朗克等高线"]
-      : ["Thin shell & Gaussian density", "Isotropic thin shell", "Logistic deferral & Fokker–Planck contours"];
+    const names = zh ? ["二维边缘分布", "薄壳投影", "延迟等值线"]
+      : ["2D Marginal", "Thin-Shell Projection", "Deferral Contour"];
+    const formula = [`ρ(x) ∝ exp(−½‖x‖ₚᵖ)  [p = ${p.toFixed(2)}]`,
+      "S₂(K), ‖X‖² ≈ d", "tanh(tx)"][mode];
+    const label = names[mode] + " · " + formula;
+    if (equation.textContent === label) return;
     figure.textContent = "0" + (mode + 1);
+    equation.textContent = label;
     button.title = names[mode] + (zh ? " · 点击切换视图" : " · Click to change view");
-    button.setAttribute("aria-label", button.title);
+    button.setAttribute("aria-label", label + (zh ? "，切换视图" : ", change view"));
     hint.hidden = mode !== 0;
-    updateFormula();
   }
 
-  function updateFormula() {
-    const text = [`ρ(x) ∝ exp(−½‖x‖₂ᵖ)  [p = ${p.toFixed(2)}]`,
-      "S₂(K)   ‖X‖² ≈ d", "2σ(2tx) − 1 = tanh(tx)"][mode];
-    if (equation.textContent !== text) equation.textContent = text;
-  }
-
-  // Rasterize each glyph once at native resolution. Blit on integral device pixels.
+  // Three rows of ink, at double resolution for rotating the tiny tangent marks.
   function resize() {
     w = canvas.clientWidth;
     h = canvas.clientHeight;
     mobile = w <= 740;
-    ratio = min(3, devicePixelRatio || 1);
-    canvas.width = Math.round(w * ratio);
-    canvas.height = Math.round(h * ratio);
-    dx = mobile ? 4.5 : max(5, w / 310);
-    dy = dx * 1.56;
-    cols = Math.ceil(w / dx);
-    rows = Math.ceil(h / dy);
-    cells = new Float32Array(cols * rows);
-    size = Math.ceil(dy * 1.45 * ratio);
-    atlas.width = size * ramp.length;
-    atlas.height = size;
+    dark = document.documentElement.dataset.theme === "dark";
+    dpr = min(3, devicePixelRatio || 1);
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    unit = mobile ? .8 : max(1, w / 2100);
+    tile = Math.ceil(16 * unit * max(2, dpr));
+    atlas.width = tile * glyphs.length;
+    atlas.height = 3 * tile;
     const pen = atlas.getContext("2d");
-    pen.fillStyle = document.documentElement.dataset.theme === "dark" ? "#e9eaec" : "#111214";
-    pen.font = `${Math.round(dx * 1.83 * ratio)}px Menlo, Consolas, monospace`;
+    const colors = dark ? ["rgb(218,224,234)", "rgb(232,237,245)", "rgb(245,248,252)"]
+      : ["rgb(28,32,38)", "rgb(20,23,28)", "rgb(15,18,24)"];
     pen.textAlign = "center";
-    pen.textBaseline = "middle";
-    for (let i = 1; i < ramp.length; i++) pen.fillText(ramp[i], (i + .5) * size, size / 2);
+    pen.textBaseline = "alphabetic";
+    colors.forEach((color, row) => {
+      pen.fillStyle = color;
+      for (let i = 0; i < glyphs.length; i++) {
+        pen.font = `${tile * (i < 4 ? .72 : .78)}px Menlo, Consolas, monospace`;
+        const m = pen.measureText(glyphs[i]);
+        const offset = (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2;
+        pen.fillText(glyphs[i], tile * (i + .5), tile * (row + .5) + offset);
+      }
+    });
     request();
   }
 
-  // Orthographic projection. Trace each column from the near edge toward
-  // the horizon; only points above its current silhouette can be seen.
-  function density(angle) {
-    const a = cos(angle), b = sin(angle);
-    const pitch = .46 + .045 * sin(angle * 1.7);
-    const bank = -.14 * cos(angle * .8);
-    const extent = pow(5.5, 1 / p);
-    const height = .78 + .046 * cos(angle * 1.2);
-    const step = dy / radius / 3;
-    // Pan slightly with the tilted mode: near p=1 the mode alone barely
-    // moves even though the tail responds strongly to the linear term.
-    const pan = .12 * max(0, 2 - p);
-    const centerX = cx + pan * radius * tx;
-    const centerY = cy + pan * radius * ty;
-    const tilt = min(.48, .30 * p);
-    const ax = tilt * tx, ay = tilt * ty;
-    const shift = pow(2 * hypot(ax, ay) / p, 1 / (p - 1));
-    const norm = .5 * (p - 1) * pow(shift, p);
-    for (let i = max(0, Math.floor((centerX - radius) / dx)); i < min(cols, (centerX + radius) / dx); i++) {
-      const x = (i * dx - centerX) / radius;
-      const edge = Math.sqrt(max(0, 1 - x*x));
-      let horizon = rows, prev = 0;
-      for (let y = edge; y >= -edge; y -= step) {
-        const r = hypot(x, y);
-        const energy = .5 * pow(extent * r, p) - extent * (ax*x + ay*y) + norm;
-        const z = exp(-energy);
-        const row = Math.round((centerY + radius * (pitch*y + bank*x - height*z)) / dy);
-        if (row < horizon) {
-          const theta = Math.atan2(y, x) - angle;
-          // Nested density levels. At zero tilt the volume rank is proportional to r^d.
-          const level = pow(2 * max(0, energy), 1 / p) / extent;
-          const lines = ridge(8 * level + 7 * (1 - z), .18);
-          const meridian = ridge(theta * 16 / PI, .17) * smooth(r * 6);
-          const light = .5 + .5 * (a*x + b*y) / (r + .001);
-          const base = .105 + .29 * light + .11 * z;
-          const ink = smooth((1 - r) * 3.4) *
-            (base + .77 * lines + .29 * meridian + .46 * pow(z, 6));
-          // Fill projection gaps on steep slopes.
-          for (let j = max(0, row); j < min(horizon, rows); j++) {
-            if (horizon === rows && j > row) break;
-            cells[j * cols + i] = j === row ? ink : (prev + ink) / 2;
-          }
-          horizon = row;
-          prev = ink;
+  // Feather each actual reading measure, leaving the margins at full contrast.
+  function visibility(x, y) {
+    const heroMask = smooth((copy.right + 150 - x) / 170) *
+      smooth((y - copy.top + 120) / 125) * smooth((copy.bottom + 120 - y) / 125);
+    const textMask = smooth((reading.right + 100 - x) / 100) *
+      smooth((x - reading.left + 55) / 55) * smooth((y - reading.top) / 90);
+    const captionMask = smooth((x - plate.left + 90) / 90) *
+      smooth((65 - abs(y - plate.top - plate.height / 2)) / 46);
+    return (1 - .86 * heroMask) * (1 - .58 * textMask) * (1 - .88 * captionMask) *
+      (.26 + .74 * smooth((y + scroll - 50) / 100));
+  }
+
+  function stamp(x, y, glyph, alpha, row, angle = 0) {
+    if (x < -10 || y < -10 || x > w + 10 || y > h + 10) return;
+    for (const wave of waves) {
+      const dx = x - wave.x, dy = y - wave.y;
+      // A level set of K_t(r)/K_t(0) = exp(-r²/4t), with a soft trailing trough.
+      const front = exp(-(dx*dx + dy*dy) / wave.variance) - exp(-1);
+      const pulse = wave.fade * exp(-62 * front*front);
+      const shift = .066 * pulse * (1 - 7 * front);
+      x += dx * shift;
+      y += dy * shift;
+      alpha += (.55 - alpha) * pulse;
+    }
+    alpha *= visibility(x, y);
+    if (alpha < .018) return;
+    const u = dpr * cos(angle), v = dpr * sin(angle);
+    ctx.setTransform(u, v, -v, u, x * dpr, y * dpr);
+    ctx.globalAlpha = alpha;
+    ctx.drawImage(atlas, glyph * tile, row * tile, tile, tile,
+      -8 * unit, -8 * unit, 16 * unit, 16 * unit);
+  }
+
+  function tilt(x, y) {
+    return strength ? strength * exp(-((x-px)**2 + (y-py)**2) / (.14 * radius**2)) : 0;
+  }
+
+  // Work in dimensionless coordinates; the marginal is exp(-E), E = r^p/2.
+  const norm = (u, v) => (abs(u)**p + abs(v)**p) ** (1/p);
+  const shell = t => .72 + .015*cos(3*t + 2*phase) + .009*sin(5*t - 3*phase);
+  const ridge = x => -(.44 + .025*sin(phase*2)) * tanh(2.35*x);
+  const spread = x => .106 + .055 * tanh(1.8*x)**2;
+
+  function mist() {
+    const dx = 12 * unit, dy = 18 * unit;
+    for (let y = dy/2; y < h; y += dy) {
+      for (let x = dx/2; x < w; x += dx) {
+        const u = (x-cx)/radius, v = (y-cy)/radius;
+        const g = tilt(x, y);
+        let density, crest = 0;
+        if (mode === 0) {
+          const energy = .5 * (abs((c*u+s*v)/a)**p + abs((c*v-s*u)/b)**p);
+          density = exp(-energy + .13*g*energy/(.3+energy));
+        } else if (mode === 1) {
+          const z = (hypot(u,v) - shell(Math.atan2(v,u)) - .043*g) / .106;
+          crest = exp(-2.4*z*z);
+          density = exp(-.5*z*z) + .24 * exp(-.085*z*z);
+        } else {
+          const z = (v - ridge(u) - .09*g) / spread(u);
+          crest = exp(-9*z*z);
+          density = 1 / Math.cosh(.52*z)**2 + .18 * exp(-.035*z*z);
         }
-      }
-    }
-
-    // A normalized section of the l_p shell. For density exp(-r^p/2)
-    // the radial mass r^(d-1) exp(-r^p/2) peaks at r*=(2(d-1)/p)^(1/p).
-    const d = 64, star = pow(2 * (d - 1) / p, 1 / p);
-    const scale = radius * .86 / star;
-    // Relative shell width from the curvature of the radial log-mass.
-    const width = 1 / Math.sqrt((d - 1) * p);
-    for (let u = 0; u < 2 * PI; u += .0025) {
-      const X = cos(u), Y = sin(u);
-      const R = scale * star / pow(pow(abs(X), p) + pow(abs(Y), p), 1 / p);
-      const x = R * (a*X - b*Y), y = R * (b*X + a*Y);
-      const i = Math.round((cx + x) / dx);
-      const j = Math.round((cy + pitch*y - .105*radius + bank*x) / dy);
-      if (i < 0 || i >= cols || j < 0 || j >= rows) continue;
-      const k = j * cols + i;
-      if (y < 0 && cells[k] > .25) continue;
-      cells[k] = .89 + .11 * cos(4*u);
-      const band = max(1, Math.round(width * R * pitch / dy));
-      for (let n = 1; n <= band && j + n < rows; n++) {
-        const index = k + n * cols;
-        cells[index] = max(.47 * exp(-2 * (n / band) ** 2), cells[index]);
+        // Fixed screen-space grain: no random flicker between frames.
+        const grain = (sin(x*12.9898 + y*78.233) * 43758.5453) % 1;
+        const tone = clamp(density + .14*grain);
+        const alpha = ((dark ? .10 : .11) + (dark ? .12 : .13)*tone) *
+          smooth(density * 7) + .13*g;
+        const glyph = tone > .57 ? 2 : grain < -.5 ? 1 : grain > .65 ? 3 : 0;
+        stamp(x, y, glyph, alpha + .27*crest, crest > .5 ? 1 : 0);
       }
     }
   }
 
-  function shell(x, y, angle) {
-    const r2 = x*x + y*y;
-    if (r2 > 1) return 0;
-    const depth = Math.sqrt(1 - r2);
-    const t = .44 + .45 * ty;
-    let value = 0;
-    for (const z of [-depth, depth]) {
-      const lat = Math.asin(min(1, max(-1, y*cos(t) - z*sin(t))));
-      const lon = Math.atan2(x, z*cos(t) + y*sin(t)) + angle + tx;
-      const mesh = ridge(lat * 12, .21) + ridge(lon * 12, .2);
-      value += (z < 0 ? .23 : .53) * mesh;
+  // Walk by arc length rather than snapping level sets to the stipple grid.
+  // This preserves a single, unbroken hairline even at the tips of an l₁ ball.
+  const segments = 320;
+  function filament(point, opacity, style, open = false) {
+    const steps = open ? Math.ceil(w/6) : segments;
+    let [x, y] = point(0, 0), offset = 0, index = 0;
+    for (let i = 1; i <= steps; i++) {
+      const [nx, ny] = point(i/steps, i);
+      const dx = nx-x, dy = ny-y, length = hypot(dx,dy);
+      const angle = Math.atan2(dy,dx);
+      while (offset < length) {
+        const X = x + dx*offset/length, Y = y + dy*offset/length;
+        const g = tilt(X,Y);
+        const glint = .88 + .12 * sin(phase*3 + i/steps*4*PI + style);
+        const alpha = opacity*glint*(dark ? 1.03 : 1);
+        const ink = alpha + ((dark ? .74 : .70) - alpha)*g;
+        const mark = index % 13 === 0 ? 5 : style === 0 ? 0 : 4;
+        stamp(X, Y, mark, ink, g > .42 ? 2 : 1, mark === 4 ? angle : 0);
+        offset += (style === 0 ? 6 : style === 2 ? 7 : 10.5) * unit;
+        index++;
+      }
+      offset -= length;
+      x = nx;
+      y = ny;
     }
-    return .12 + .16 * (1 - x) + .55 * exp(-depth * 6) + value;
   }
 
-  function flow(x, y, angle) {
-    // Unit-rate Ornstein–Uhlenbeck flow in coordinates (u,v) straightening
-    // the decision ridge. A Gaussian packet relaxes to unit variance.
-    const u = 3.6*x - tx, v = 5*y - ty + 1.14 * Math.tanh((1.5 + tx) * u);
-    const time = 1.1 + .9 * sin(angle * 2);
-    const variance = 1 - .88 * exp(-2*time);
-    const energy = .5 * ((u / 1.6) ** 2 + v*v / variance);
-    return smooth((1 - abs(x)) * 4) * (.87 * exp(-v*v * 22) +
-      exp(-energy * .17) * (.19 + .88 * ridge(Math.sqrt(energy) * 5, .18)));
+  function marginal() {
+    // Exact log-density thresholds E = r^p/2. Solve the tilted level equation
+    // E' - .13 G E'/(.3 + E') = E along each ray, with G a Gaussian at the cursor.
+    const rays = Array.from({ length: segments+1 }, (_, i) => {
+      const u = cos(2*PI*i/segments), v = sin(2*PI*i/segments);
+      const scale = radius / norm(u,v);
+      return [scale * (a*c*u - b*s*v), scale * (a*s*u + b*c*v)];
+    });
+    for (let i = 1; i <= 16; i++) {
+      const r = .155*i + .002*i*i;
+      const energy = .5 * r**p;
+      const fade = smooth((3.13-r)/1.65);
+      filament((_, index) => {
+        const [u, v] = rays[index];
+        const dx = r*u, dy = r*v;
+        let k = 1;
+        for (let j = 0; strength && j < 4; j++) {
+          const g = tilt(cx+k*dx, cy+k*dy);
+          if (g < .0001) break;
+          const e = energy * k**p;
+          k = (1 + .13*g*e / ((.3+e)*energy)) ** (1/p);
+        }
+        return [cx+k*dx, cy+k*dy];
+      }, (i % 3 === 0 ? .62 : .48)*fade, i % 2);
+    }
+  }
+
+  function annulus() {
+    // Normal quantiles (.05, .30, .70, .95) in the radial shell coordinate.
+    for (const z of [-1.645, -.524, .524, 1.645]) {
+      filament(t => {
+        const theta = 2*PI*t, u = cos(theta), v = sin(theta);
+        let r = radius * (shell(theta) + .106*z);
+        r += radius * .043 * tilt(cx+r*u, cy+r*v);
+        return [cx+r*u, cy+r*v];
+      }, abs(z) < 1 ? .62 : .45, z < 0 ? 0 : 1);
+    }
+  }
+
+  function deferral() {
+    // Constant logits about the tanh decision boundary.
+    for (let i = -10; i <= 10; i++) {
+      filament(t => {
+        const x = t*(w+24) - 12, u = (x-cx)/radius;
+        const y = cy + radius*(ridge(u) + .49*i*spread(u));
+        return [x, y + radius*.09*tilt(x,y)];
+      }, (i === 0 ? .62 : .48) * exp(-.021*i*i), i === 0 ? 2 : i % 2 ? 0 : 1, true);
+    }
   }
 
   function paint(now) {
     frame = 0;
-    const dt = min(.08, (now - last) / 1000);
-    if (!reduced.matches && dt < 1 / 32) return request();
+    const dt = min(.08, (now-last)/1000);
+    if (!reduced.matches && dt < 1/32) return request();
     last = now;
-    const top = hero.getBoundingClientRect();
-    const copy = intro.getBoundingClientRect();
-    const reading = column.getBoundingClientRect();
-    const scroll = smooth((h - reading.top) / (.8*h));
-    const progress = clamp(scrollY / max(1, document.documentElement.scrollHeight - h));
-    const target = progress < .26 ? 1.1 + .9 * smooth(progress / .26) : 2 + 4 * smooth((progress - .26) / .74);
-    const ease = reduced.matches ? 1 : 1 - exp(-dt * 8);
-    p += (target - p) * ease;
-    tx += (aimX - tx) * ease;
-    ty += (aimY - ty) * ease;
-    if (!reduced.matches) phase += dt * .19;
-    updateFormula();
-
-    const bottom = min(h, top.bottom);
-    cx = mobile ? w/2 : .69*w + scroll * .055*w;
-    cy = mobile ? (copy.bottom + bottom) / 2 + 4 : .59*h;
-    radius = mobile ? min(.5*w, max(1, (bottom - copy.bottom - 65) * .61)) : min(.30*w, .505*h);
-    if (mode === 1) {
-      radius = min(radius * .82, mobile ? max(1, (bottom - copy.bottom - 80) / 2) : h*.355);
-      cy = mobile ? cy - 24 : h*.5;
+    const ease = reduced.matches ? 1 : 1-exp(-dt*8);
+    scroll = scrollY;
+    const progress = clamp(scroll / max(1, document.documentElement.scrollHeight-h));
+    const target = progress < .26 ? 1.15 + .85*smooth(progress/.26)
+      : 2 + 3.5*smooth((progress-.26)/.74);
+    p += (target-p)*ease;
+    if (!reduced.matches) phase += dt*.08;
+    caption();
+    copy = intro.getBoundingClientRect();
+    reading = column.getBoundingClientRect();
+    plate = button.getBoundingClientRect();
+    cx = w * (mobile ? .5 : .66);
+    cy = mobile ? .5*h + .19*h*smooth(reading.top/h) : .48*h;
+    radius = max(1, .52*min(w,h));
+    a = .62 + .024*sin(phase*2);
+    b = .43 - .018*sin(phase*2);
+    c = cos(phase-.38);
+    s = sin(phase-.38);
+    if (pointer) {
+      px += (pointer.x-px)*ease;
+      py += (pointer.y-py)*ease;
     }
+    strength += ((pointer ? 1 : 0)-strength)*ease;
+    if (strength < .001) strength = 0;
+    waves = waves.filter(wave => now-wave.start < 2100);
+    for (const wave of waves) {
+      const age = clamp((now-wave.start)/2100);
+      wave.variance = radius**2 * (.001 + 1.65*age);
+      wave.fade = smooth(age*14) * (1-smooth(age));
+    }
+    ctx.resetTransform();
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    if (mobile && bottom <= 58) return;
-    cells.fill(0);
-    const angle = phase + .19;
-    if (!mode) density(angle);
-    waves = waves.filter(wave => now - wave.start < 1800);
-    for (let j = 0; j < rows; j++) {
-      const y = j * dy;
-      for (let i = 0; i < cols; i++) {
-        const x = i * dx;
-        const u = (x - cx) / radius, v = (y - cy) / radius;
-        let ink = mode === 0 ? cells[j * cols + i] : mode === 1 ? shell(u, v, angle) : flow(u, v, angle);
-        if (pointer) ink += .32 * exp(-((x-pointer.x)**2 + (y-pointer.y)**2) / 2400);
-        for (const wave of waves) {
-          // Isolines of K_t(r)/K_t(0) travel outward like sqrt(t).
-          const age = (now - wave.start) / 1800;
-          const t = max(1, age * radius**2 * .35);
-          const r2 = (x-wave.x)**2 + (y-wave.y)**2;
-          const kernel = exp(-r2 / (4*t)) / (4*PI*t);
-          const front = kernel * (4*PI*t) - exp(-1);
-          ink += (1 - age) * (exp(-600 * front**2) - .45 * exp(-240 * (front - .085)**2));
-        }
-        if (ink < .065) continue;
-        // Keep the actual reading measure empty. No layer covers the glyphs.
-        const clear = mobile ? smooth((y-copy.bottom)/32) * smooth((bottom-58-y)/24)
-          : smooth((x-copy.right+16)/75) * smooth((y-84)/55) * smooth((h-82-y)/50);
-        const margin = smooth((x-reading.right-12)/105);
-        const alpha = clear * (1 - scroll * (1 - .52 * margin)) *
-          (mobile || y < reading.top ? 1 : margin);
-        if (alpha < .01) continue;
-        const glyph = Math.round(clamp(ink) * (ramp.length - 1));
-        ctx.globalAlpha = alpha * (.24 + .76 * clamp(ink));
-        ctx.drawImage(atlas, glyph*size, 0, size, size,
-          Math.round(x*ratio-size/2), Math.round(y*ratio-size/2), size, size);
-      }
-    }
+    mist();
+    [marginal, annulus, deferral][mode]();
     if (!reduced.matches) request();
   }
 
@@ -229,43 +259,37 @@
     if (!frame) frame = requestAnimationFrame(paint);
   }
   function reset() {
-    aimX = aimY = 0;
     waves = [];
     pointer = null;
+    strength = 0;
     request();
   }
   button.onclick = () => {
-    mode = (mode + 1) % 3;
+    mode = (mode+1) % 3;
     caption();
     reset();
   };
   addEventListener("pointermove", e => {
     if (reduced.matches || e.pointerType === "touch") return;
-    if (e.target.closest("a, button, summary") || e.clientY < 84 || e.clientY > h - 82) {
-      aimX = aimY = 0;
+    if (e.target.closest("a, button, summary")) {
       pointer = null;
       return;
     }
     pointer = { x: e.clientX, y: e.clientY };
-    const x = (pointer.x - cx) / radius, y = (pointer.y - cy) / radius;
-    const scale = max(1, hypot(x, y));
-    aimX = x / scale;
-    aimY = y / scale;
+    if (!strength) { px = pointer.x; py = pointer.y; }
   });
-  document.documentElement.addEventListener("pointerleave", reset);
+  document.documentElement.addEventListener("pointerleave", () => { pointer = null; });
   addEventListener("click", e => {
     if (reduced.matches || e.target.closest("a, button, summary")) return;
     waves = waves.slice(-2);
     waves.push({ x: e.clientX, y: e.clientY, start: performance.now() });
-    request();
   });
   addEventListener("resize", resize);
   addEventListener("scroll", request, { passive: true });
   document.addEventListener("themechange", resize);
   document.addEventListener("languagechange", () => { caption(); request(); });
   reduced.addEventListener("change", reset);
-  new ResizeObserver(request).observe(hero);
+  new ResizeObserver(request).observe(column);
   document.fonts.ready.then(request);
-  caption();
   resize();
 })();
