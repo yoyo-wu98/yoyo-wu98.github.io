@@ -26,3 +26,7 @@
   .note-shell figure { margin-block: 24px; }
   .note-shell math:not([display=block]) { max-width: 100%; overflow: auto hidden; }
 }
+.reading-grid .note-shell { max-width: 760px; background: var(--paper); margin-block: 0; padding-block: clamp(30px, 5vh, 72px); }
+.note-article :is(h2, h3) { line-height: 1.5; }
+.note-article .katex { display: inline-block; max-width: 100%; overflow: auto hidden; vertical-align: middle; }
+.note-article .katex-display, .note-article .katex:has(math[display=block]) { display: block; }

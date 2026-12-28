@@ -28,7 +28,7 @@
   function draw() {
     const {result,note} = window.paperViz(plot,id,view,state,tr);
     $("#readout").textContent = result;
-    $("figcaption").textContent = note;
+    $("#interactive figcaption").textContent = note;
     plot.setAttribute("aria-label",read("views")[view] + ". " + result);
   }
   function selectPoint(i) {
@@ -93,7 +93,7 @@
     $("#byline").textContent = tr(author.en,author.zh);
     $("#figure-title").textContent = tr("Interactive figure","交互图解")+"  /  "+paper.num;
     $(".findings h2").textContent = tr("Main results","主要结论");
-    $("ol").innerHTML = read("results").map((line,i)=>`<li><span class="num">0${i+1}</span>${line}</li>`).join("");
+    $(".findings ol").innerHTML = read("results").map((line,i)=>`<li><span class="num">0${i+1}</span>${line}</li>`).join("");
     $(".provenance h2").textContent = tr("Verification","核验来源");
     const file = id<3 ? `zenodo_paper${id}_certificates.zip` : `anc/verify_paper${id}.py`;
     $(".provenance div").innerHTML = `<strong>${read("title")}</strong><p>${read("verify")}</p>
@@ -134,6 +134,20 @@
     ["verification","Verification & PDF","核验与 PDF"]
   ];
 
+  const seq=(n,fn)=>Array.from({length:n},(_,i)=>fn(i));
+  if(id===3) {
+    // Projective symplectic incidence, over F3.
+    const unit=v=>v.map(a=>a*v.find(Boolean)%3).join("");
+    const points=[...new Set(seq(80,i=>unit([...(i+1).toString(3).padStart(4,"0")].map(Number))))];
+    const lines=new Set();
+    points.forEach((s,i)=>points.slice(i+1).forEach(t=>{
+      const x=[...s].map(Number),y=[...t].map(Number);
+      if((x[0]*y[1]-x[1]*y[0]+x[2]*y[3]-x[3]*y[2])%3) return;
+      lines.add([s,t,...[1,2].map(k=>unit(x.map((a,j)=>(a+k*y[j])%3)))].sort().join(","));
+    }));
+    window.isotropicPlane={points,lines:[...lines].map(line=>line.split(",").map(p=>points.indexOf(p)))};
+  }
+
   // Decorative projections; quantitative values live in the table and plot.
   function signature(print=false){
     const canvas=$(".poster-diagram");
@@ -145,7 +159,6 @@
     const ink=print?"#141517":css.getPropertyValue("--ink");
     const red=print?"#b8442a":css.getPropertyValue("--accent");
     const {sin,cos,PI,tanh,abs}=Math;
-    const seq=(n,fn)=>Array.from({length:n},(_,i)=>fn(i));
     const pos=(x,y)=>[x*w,y*h];
     function path(points,color=ink,alpha=1,size=1){
       c.globalAlpha=alpha;c.strokeStyle=color;c.lineWidth=size;
@@ -173,20 +186,12 @@
       path([pos(.49,.5),pos(.93,.5)],red);
       for(let i=0;i<30;i++) mark(pos(.49+i*.015,.5+.38*cos(i)*Math.exp(-i/9)),ink,1.6);
     }else if(id===3){
-      // Projective symplectic incidence, over F3.
-      const unit=v=>v.map(a=>a*v.find(Boolean)%3).join("");
-      const points=[...new Set(seq(80,i=>unit([...(i+1).toString(3).padStart(4,"0")].map(Number))))];
-      const lines=new Set();
-      points.forEach((s,i)=>points.slice(i+1).forEach(t=>{
-        const x=[...s].map(Number),y=[...t].map(Number);
-        if((x[0]*y[1]-x[1]*y[0]+x[2]*y[3]-x[3]*y[2])%3) return;
-        lines.add([s,t,...[1,2].map(k=>unit(x.map((a,j)=>(a+k*y[j])%3)))].sort().join(","));
-      }));
+      const {points,lines}=window.isotropicPlane;
       const row=(i,y)=>pos((i+1)/41,y);
-      [...lines].forEach((l,i)=>l.split(",").forEach(s=>{
-        path([row(points.indexOf(s),.14),row(i,.86)],ink,.17,.65);
+      lines.forEach((l,i)=>l.forEach(s=>{
+        path([row(s,.14),row(i,.86)],ink,.17,.65);
       }));
-      [...lines][20].split(",").forEach(s=>path([row(points.indexOf(s),.14),row(20,.86)],red,1,1.5));
+      lines[20].forEach(s=>path([row(s,.14),row(20,.86)],red,1,1.5));
       points.forEach((_,i)=>{mark(row(i,.14));mark(row(i,.86),i===20?red:ink);});
     }else if(id===4){
       for(let k=1;k<=15;k++) path(curve(x=>.5-.42*tanh((2*x-1)*k*.57)),k===5?red:ink,k===5?1:.38,k===5?2:.8);
@@ -217,7 +222,7 @@
     resize.disconnect();
     poster.innerHTML=`
       <div class="poster-top meta"><span>02 / ${tr("Research Poster","学术海报")} · ${tr("Paper","论文")} ${paper.num}</span>
-        <button id="print-poster">${tr("Print / Save Poster","打印 / 导出 Poster")} ↗</button></div>
+        <button id="print-poster">${tr("Print / Save Poster","打印 / 导出海报")} ↗</button></div>
       <h2>${title}</h2>
       <div class="poster-meta"><span>${tr(SITE_DATA.author.en,SITE_DATA.author.zh)}</span>
         <span class="meta">${paper.field.split(" · ")[1]} · ${tr(paper.pages,paper.pages.replace("pp.","页"))}</span></div>
@@ -236,6 +241,12 @@
           <h3>${id<3?tr("In extracted kit","解压证书后运行"):tr("In paper directory","论文目录内运行")}</h3>
           <code>python3 -B ${cmd}</code></div>
       </div>`;
+    // Keep the 43-digit endpoints copyable and avoid orphaning a few digits.
+    if (id===1) poster.querySelectorAll("td").forEach(cell=>{
+      const s=cell.textContent;
+      const mid=Math.ceil(s.length/2);
+      cell.replaceChildren(s.slice(0,mid),document.createElement("wbr"),s.slice(mid));
+    });
     renderMathInElement(poster,{output:"mathml",strict:false,throwOnError:true,
       delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],
       errorCallback:(msg,error)=>{throw error;}});

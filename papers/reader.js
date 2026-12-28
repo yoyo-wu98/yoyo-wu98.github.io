@@ -53,10 +53,14 @@
   }
 
   async function load(body){
-    const response=await fetch("fulltext/paper"+document.body.dataset.paper+".html");
+    const response=await fetch("fulltext/paper"+document.body.dataset.paper+".html?v=20261228r9");
     if(!response.ok) throw Error("Full text: "+response.status);
     const source=new DOMParser().parseFromString(await response.text(),"text/html");
-    body.replaceChildren(...source.querySelector(".ft-body").children);
+    const article=source.querySelector(".ft-body");
+    // The showcase indexes the actual headings, including those omitted by the export.
+    article.querySelector(".ft-toc")?.remove();
+    body.replaceChildren(...article.children);
+    body.dispatchEvent(new Event("fulltextready",{bubbles:true}));
     typeset(body);
     const target=document.getElementById(location.hash.slice(1));
     if(body.contains(target)) target.scrollIntoView();

@@ -196,3 +196,92 @@ math[display=block] { display: block math; overflow: auto hidden; padding: .6em 
   nav { gap: 2vw; }
   .bar .brand { font-size: 14px; }
 }
+
+/* One reading column and a separate outline. Only the list scrolls inside the rail. */
+.reading-grid {
+  width: min(1360px, 100% - 2 * var(--edge));
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: 224px minmax(0, 1fr);
+  gap: clamp(32px, 4vw, 64px);
+}
+.reading-grid > main { min-width: 0; width: 100%; }
+.reading-grid main [id] { scroll-margin-top: 28px; }
+.live-toc {
+  position: sticky;
+  top: 28px;
+  align-self: start;
+  margin-top: clamp(36px, 5vh, 86px);
+  max-height: calc(100vh - 56px);
+  overflow-y: auto;
+  background: var(--paper);
+  color: var(--secondary);
+  font-size: 15px;
+  line-height: 1.45;
+}
+.toc-track { height: 1px; background: var(--line); }
+.toc-track span {
+  display: block; height: 100%; background: var(--accent);
+  transform-origin: left; transform: scaleX(0); transition: transform .12s linear;
+}
+.toc-head { display: flex; align-items: center; gap: 16px; height: 46px; font: 12px/1.4 var(--mono); }
+.toc-title { text-transform: uppercase; letter-spacing: .09em; }
+.toc-percent { margin-left: auto; color: var(--accent); }
+.toc-head button, .toc-current { display: none; }
+#toc-links {
+  max-height: calc(100vh - 103px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+  overflow-wrap: anywhere;
+}
+#toc-links a { position: relative; display: block; padding: 7px 6px 7px 16px; text-wrap: pretty; }
+#toc-links a:focus-visible { outline-offset: -1px; }
+#toc-links a span { display: inline-block; width: 30px; font: 12px var(--mono); }
+#toc-links a:hover, #toc-links a[aria-current] span { color: var(--accent); }
+#toc-links a[aria-current] { color: var(--ink); font-weight: 600; }
+#toc-links a[aria-current]::before {
+  content: "·"; position: absolute; left: 1px; top: 6px; color: var(--accent);
+  font: 600 24px/1 "Hanken Grotesk", sans-serif;
+}
+.toc-chapters, .toc-sub { margin: 2px 0 6px 20px; font-size: 13px; }
+#toc-links :is(.toc-sub, .toc-chapters) a { padding-block: 6px; }
+#toc-links :is(.toc-sub, .toc-chapters) a::before { top: 3px; }
+.toc-branch { padding-inline-start: 13px; font-size: 12px; }
+.toc-chapter { position: relative; }
+#toc-links .toc-chapter:has(button) > a { padding-right: 26px; }
+.toc-chapter button {
+  position: absolute; top: 0; right: 0; min-height: 30px; width: 24px;
+  justify-content: center; font: 14px var(--mono);
+}
+.toc-chapter button::after { content: "+"; }
+.toc-chapter button[aria-expanded=true]::after { content: "−"; }
+.toc-chapter button:hover { color: var(--accent); }
+@media (width < 1180px) {
+  .reading-grid { display: block; }
+  .reading-grid main [id] { scroll-margin-top: 64px; }
+  .live-toc {
+    top: 0; z-index: 20; margin: 0 calc(-1 * var(--edge)); padding-inline: var(--edge);
+    border-bottom: 1px solid var(--line);
+  }
+  .toc-title { display: none; }
+  .toc-head { gap: 12px; }
+  .toc-head button { display: inline-flex; flex: none; font: 500 14px "Hanken Grotesk", sans-serif; color: var(--ink); }
+  .toc-head button::after { content: "▾"; margin-left: 6px; color: var(--accent); }
+  .toc-head button[aria-expanded=true]::after { transform: rotate(180deg); }
+  .toc-current { display: block; font: 14px/1.4 "Hanken Grotesk", sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #toc-links { display: none; max-height: 58dvh; padding-block: 6px 12px; }
+  .live-toc.open #toc-links { display: block; animation: outline-in .16s ease-out; }
+  #toc-links a { padding-block: 10px; }
+  #toc-links a[aria-current]::before { top: 9px; }
+  .toc-branch { font-size: 13px; }
+}
+@keyframes outline-in { from { opacity: 0; transform: translateY(-5px); } }
+@media (prefers-reduced-motion: reduce) {
+  .toc-track span { transition: none; }
+  .live-toc.open #toc-links { animation: none; }
+}
+@media print {
+  .live-toc { display: none !important; }
+  .reading-grid { display: block; width: 100%; }
+}
