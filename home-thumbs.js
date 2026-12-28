@@ -50,7 +50,7 @@
     const red = css.getPropertyValue("--accent").trim();
     const paper = css.getPropertyValue("--paper").trim();
 
-    const sx = 12, sy = 14, W = w - 2 * sx, H = h - 2 * sy, aspect = W / H;
+    const sx = 16, sy = 18, W = w - 2 * sx, H = h - 2 * sy, aspect = W / H;
     ctx.translate(sx, sy);
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
@@ -69,8 +69,8 @@
       ctx.beginPath(); ctx.arc(x * W, y * H, r, 0, tau); ctx.fill();
     };
     const tag = (text, x, y, color = muted, align = "left") => {
-      ctx.fillStyle = color; ctx.globalAlpha = .88;
-      ctx.font = '9px "Fragment Mono", monospace';
+      ctx.fillStyle = color; ctx.globalAlpha = .90;
+      ctx.font = '10.5px "Fragment Mono", monospace';
       ctx.textAlign = align;
       ctx.fillText(text, x * W, y * H);
       ctx.textAlign = "center";
@@ -79,8 +79,8 @@
       seq(n + 1, i => [cx + rx * sin(angle + tau * i / n), .5 - ry * cos(angle + tau * i / n)]);
 
     const field = sample => {
-      const step = 5.4;
-      ctx.font = '8.5px "Fragment Mono", monospace';
+      const step = 6.0;
+      ctx.font = '9.5px "Fragment Mono", monospace';
       for (let i = step / 2; i < W; i += step) {
         for (let j = 2; j <= H - 2; j += step * 1.18) {
           const x = i / W, y = j / H;
