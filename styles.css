@@ -178,6 +178,15 @@ math[display=block] { display: block math; overflow: auto hidden; padding: .6em 
 .brand { white-space: nowrap; }
 .intro h1 { text-wrap: balance; }
 .affiliation { margin-top: 20px; font-size: 15px; }
+.intro .hero-email {
+  font: 400 clamp(15px, 1.15vw, 18px)/1.5 var(--mono);
+  letter-spacing: .01em;
+  color: var(--secondary);
+  margin: 14px 0 34px;
+  max-width: none;
+}
+.intro .hero-email a { border-bottom: 1px solid var(--line); padding-bottom: 2px; transition: color .2s, border-color .2s; }
+.intro .hero-email a:hover { color: var(--accent); border-color: var(--accent); }
 .note-shell .affiliation { margin-bottom: 1.6rem; }
 #paper-list h3 { font: inherit; margin: 0; }
 .paper-title { padding-bottom: 12px; text-wrap: pretty; }

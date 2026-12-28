@@ -3,14 +3,12 @@
   const labels = {
     en: {
       papers: "Papers", notes: "Notes", technical: "Technical notes", language: "Essays in Chinese",
-      intro: "Independent mathematical research in high‑dimensional probability, convex geometry, and minimax optimization.",
       read: "View papers",
       archive: "Research archive", back: "Back to top ↑", source: "GitHub Source", show: "Interactive Showcase →",
       hint: "Scroll to vary p",
     },
     zh: {
       papers: "论文", notes: "随笔", technical: "技术随笔", language: "中文原文",
-      intro: "独立数学研究，聚焦高维概率、凸几何与极小极大优化。",
       read: "浏览论文",
       archive: "研究与核验代码仓库", back: "返回顶部 ↑", source: "GitHub 源码", show: "交互图解 →",
       hint: "滚动页面改变 p",
