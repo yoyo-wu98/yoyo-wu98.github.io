@@ -53,7 +53,9 @@
   }
 
   async function load(body){
-    const response=await fetch("fulltext/paper"+document.body.dataset.paper+".html?v=20261228r9");
+    const id=document.body.dataset.paper;
+    const slug=SITE_DATA.papers[+id-1].slug || "paper"+id;
+    const response=await fetch("fulltext/"+slug+".html?v=20261228r16");
     if(!response.ok) throw Error("Full text: "+response.status);
     const source=new DOMParser().parseFromString(await response.text(),"text/html");
     const article=source.querySelector(".ft-body");

@@ -92,6 +92,56 @@ window.POSTERS = (() => {
       rows:[["$P_5$",m`$(158-32\sqrt5)/121$`],["$P_6$","86/125"],["$B^3$ → $T^3$","4/7 → 32/21"]],
       open:[m`Does $W_2^2(P,U)\le C_d\delta$ hold for every isotropic log-concave law?`,m`所有各向同性对数凹律是否均满足 $W_2^2(P,U)\le C_d\delta$？`],
       diagram:["Affine images of regular polygons","正多边形的仿射像"]
+    },
+    {
+      question:["Can identical line barcodes hide a positive distance?", "所有直线条形码相同，交错距离还能为正吗？"],
+      setup:[m`Extend a grid module by taking the floor of each coordinate. Write $\delta=m+\eta$, with $0\le\eta<1$.`,
+        m`逐坐标向下取整延拓网格模。写成 $\delta=m+\eta$，其中 $0\le\eta<1$。`],
+      open:["What is the diameter of an entire rank fibre?", "整个秩纤维的直径是多少？"],
+      diagram:["The two lattice shifts and the surviving composite","两次格点平移与存活的复合映射"],
+      results:[
+        ["p1:cost","2.1",m`The directional loss $\rho-\rho'\le c+a+b$ is sharp for every cost triple.`,m`每组三项代价都可达到定向损失上界 $\rho-\rho'\le c+a+b$。`],
+        ["p1:distance","5.3",m`Distinct classes in each family have $d_{\mathrm I}=1$, despite identical ranks and line barcodes.`,m`族内不同同构类的秩和直线条形码相同，仍有 $d_{\mathrm I}=1$。`]
+      ],
+      proof:[m`Test composites at $v+2m+\lfloor2\eta\rfloor$. A surviving map rules out shifts below one.`,m`在 $v+2m+\lfloor2\eta\rfloor$ 检验复合映射。存活的映射排除了小于一的平移。`],
+      rows:[["4 arms","(0,1) → (1,2)"],["5 arms","(3,3) → (4,4)"]],
+      qualifier:[m`Four arms: $|\mathbb F|\ge3$. Five arms: fixed dimension, any field.`,m`四臂：$|\mathbb F|\ge3$。五臂：固定维数，任意域。`]
+    },
+    {
+      question:["How long does a hidden return take to appear?", "隐藏返回多久才可观测？"],
+      setup:[m`Observe the ends of $J=-\mu I+\gamma S$ of size $n+1$. Set $r=\gamma/\mu$ and $x=\sigma/\mu$.`,m`观测 $n+1$ 阶块 $J=-\mu I+\gamma S$ 的两端。令 $r=\gamma/\mu$，$x=\sigma/\mu$。`],
+      open:[m`Does every reaction at $\mathrm{Lip}(F)=\sigma$ admit an invariant graph?`,m`当 $\mathrm{Lip}(F)=\sigma$ 时，每个反应项都有不变图吗？`],
+      diagram:["Growing horizon and shrinking graph cut","增长的时域和衰减的阈值"],
+      results:[
+        ["p2:cut","2.1",m`The largest open ball guaranteeing a graph has radius $\sigma$ given by $\sigma\|B_\sigma\|=1$.`,m`保证不变图存在的最大开球半径满足 $\sigma\|B_\sigma\|=1$。`],
+        ["p2:horizon","3.3",m`At fixed $r>1$, $r^n x\to1-r^{-2}$ while $\mu\tau_\varepsilon/n\to\alpha_r\in(0,1)$.`,m`固定 $r>1$ 时，$r^n x\to1-r^{-2}$，而 $\mu\tau_\varepsilon/n\to\alpha_r\in(0,1)$。`]
+      ],
+      proof:[m`Balance the weighted gains. Solve $e^{-u}(ru)^n/n!=\varepsilon$ on the rising branch.`,m`平衡加权增益。在上升支求解 $e^{-u}(ru)^n/n!=\varepsilon$。`],
+      rows:[["n = 32","ε = 0.1"],["r = 1","μτ = ∞"],["r = 2","7.530007 < μτ < 7.530008"]]
+    },
+    {
+      question:["Can one frequency keep reversing as every orbit converges?", "所有轨道收敛时，单个频率能否一直反转？"],
+      setup:[m`The middle frequency $q=p_1$ sets both fitness ratios. Selection retains a fraction $c$ before uniform refresh.`,m`中间频率 $q=p_1$ 决定两个适应度比。选择后保留比例 $c$，其余均匀刷新。`],
+      open:["Does either of the two tested retentions belong to the exceptional set?", "两种受检保留率中有属于例外集的吗？"],
+      diagram:["Rotating increments contract toward the fixed point","旋转增量向不动点收缩"],
+      results:[
+        ["s3:two","2.1",m`With a different refresh law and $c=4/5$, peaks through step 42 occur only at 1 and 42.`,m`改用另一刷新分布且 $c=4/5$ 时，前 42 步仅在第 1 和 42 步达峰。`,"Prop."],
+        ["s3:spiral","3.1",m`For $0<c<0.1$, all orbits converge. From uniform start, at most countably many retentions escape the infinite extrema conclusion.`,m`当 $0<c<0.1$ 时，所有轨道都收敛。从均匀分布出发，除至多可数个保留率外均有无穷多个严格极值。`]
+      ],
+      proof:["Bound the Jacobian on the trapping rectangle. Enclose consecutive increments to certify finite peaks.", "在陷获矩形上估计雅可比矩阵，用相邻增量的区间认证有限峰值。"],
+      rows:[["c","0.05, 0.09"],["min · t","33, 98"],["max · t","65, 131"]]
+    },
+    {
+      question:["Can heat flow reverse the trend of information variance twice?", "热流能让信息方差的趋势反转两次吗？"],
+      setup:[m`Let $h=e^{-2t}$. On the unit sphere combine Legendre modes 2, 14 and 16. Track $V=\mathrm{Var}_{p\,d\sigma}(\log p)$.`,m`令 $h=e^{-2t}$。在单位球面叠加 2、14、16 阶勒让德模态，追踪 $V=\mathrm{Var}_{p\,d\sigma}(\log p)$。`],
+      open:["Can two nonconstant modes suffice?", "两个非常数模态是否足够？"],
+      diagram:["A slow zonal mode and two rapidly decaying modes","慢速纬向模态与两个快速衰减模态"],
+      results:[
+        ["p5:main","1",m`The density stays above $10^{-3}$. The signs $-,+,-$ force a strict minimum followed by a strict maximum.`,m`密度始终高于 $10^{-3}$。导数符号依次为负、正、负，故先有严格极小值，再有严格极大值。`],
+        ["p5:ray","2",m`A single eigendirection on a closed manifold permits at most one reversal, from positive to negative.`,m`闭流形上的单一特征方向至多允许一次反转，导数由正变负。`,"Prop."]
+      ],
+      proof:[m`Enclose polynomial ranges and means on $2^{13}$ cells. Lemma 3 gives these bounds on $V'$.`,m`在 $2^{13}$ 个区间包围多项式的值域与均值。引理 3 给出以下 $V'$ 界。`],
+      rows:[["h = 0.999","(−2.92, −2.32)"],["h = 0.993","(0.83, 1.07)"],["h = 0.950","(−3.06, −3.04)"]]
     }
   ];
 })();

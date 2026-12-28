@@ -1,8 +1,8 @@
-// Six distinct 2D mathematical projection fields:
+// Ten distinct 2D mathematical projection fields:
 // Paper 04 (deferral) uses graceful slow-flowing tanh(tx) contours.
 // Papers 01, 02, 03, 05, 06 use pure continuous ASCII probability concentration with slow organic motion.
 (() => {
-  const name = ["volrank", "gram", "w33", "deferral", "simplex", "thinshell"][+document.body.dataset.paper - 1];
+  const name = ["volrank", "gram", "w33", "deferral", "simplex", "thinshell", "lattice", "jordan", "spiral", "zonal"][+document.body.dataset.paper - 1];
   const mode = { volrank: 0, thinshell: 1, deferral: 2 }[name];
   window.paperField = { name, mode, draw: mode === undefined ? draw : null };
 
@@ -11,6 +11,28 @@
     const theta = phase * .26 + progress * .28 - .46;
     const ct = cos(theta), st = sin(theta);
     const ox = .035 * sin(phase * .44), oy = .028 * cos(phase * .38);
+
+    if (["lattice","jordan","spiral","zonal"].includes(name)) {
+      renderDensity((x,y,g)=>{
+        const u=ct*(x-ox)+st*(y-oy),v=ct*(y-oy)-st*(x-ox);
+        const r=hypot(u,v),angle=atan2(v,u),pulse=sin(phase*.5);
+        let z;
+        if(name==="lattice"){
+          const grid=cos(9*u+phase*.4)*cos(9*v-phase*.35);
+          z=exp(-.72*r*r-1.15*(u+v)**2)*(.94+.44*grid);
+        }else if(name==="jordan"){
+          const ridge=v+.38*exp(-2*(u+.24*pulse)**2);
+          z=exp(-.61*u*u-4.4*ridge*ridge)+.32*exp(-2*r*r);
+        }else if(name==="spiral"){
+          z=exp(-1.16*r*r)*(.85+.42*cos(3*angle+7*r-phase*.61)*smooth(r/.28));
+        }else{
+          const bands=.62+.3*cos(6*v-phase*.48)+.1*cos(18*v+phase*.42);
+          z=exp(-1.36*r*r)*bands+.42*exp(-16*(r-.74-.04*pulse)**2);
+        }
+        return clamp(z*(1+.28*g+.7*drift(u,v,1))+.1*g*exp(-r*r));
+      });
+      return;
+    }
 
     if (name === "gram") {
       // Paper 02: Anisotropic reversed-Gram quadratic contraction plume drifting inward.

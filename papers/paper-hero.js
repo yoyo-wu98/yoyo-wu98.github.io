@@ -16,7 +16,15 @@
     ["Posterior covariance atoms on a star and noisy flags on an odd cycle.",
      "星形结构上的后验协方差原子与奇环上的噪声旗标。"],
     ["Affine thin shell. Regular polygons approach the disk as the side count grows.",
-     "仿射薄壳。随边数增加，正多边形趋近圆盘。"]
+     "仿射薄壳。随边数增加，正多边形趋近圆盘。"],
+    ["Half steps change the composite test. Four and five arms retain the obstruction up to unit shift.",
+     "半步平移改变复合检验。四臂与五臂的障碍一直保留到单位平移。"],
+    ["A Jordan pulse rises to its peak at μt = n as the graph threshold narrows with dimension.",
+     "若尔当脉冲在 μt = n 达峰，不变图阈值随维数增加而收窄。"],
+    ["A contracting orbit in R. The magnified middle frequency turns at steps 65 and 131.",
+     "陷获矩形 R 中的压缩轨道。放大后的中间频率在第 65 和 131 步达峰。"],
+    ["Zonal heat on S². Two fast modes compete with degree two, reversing the sign of V′ twice.",
+     "球面纬向热流中，两个快速模态与 2 阶模态竞争，V′ 两次变号。"]
   ];
   function caption() {
     const zh = root.lang.startsWith("zh");
@@ -94,7 +102,9 @@
     }
 
     const phase=sin(t*.55);
-    if (id===1) {
+    if (id>=7) {
+      window.shortPlate(id-6,t,{aspect,field,path,dot,label,ink,muted,red,hero:true});
+    } else if (id===1) {
       const lo=x=>boundary(lower,x), hi=x=>boundary(upper,x);
       const probe=.4;
       field((x,y)=>{

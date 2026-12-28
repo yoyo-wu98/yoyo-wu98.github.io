@@ -8,12 +8,21 @@
   const read = (key, item=paper) => item[key + (zh ? "_zh" : "")];
   const plot = $("#plot"), toggle = $("#lang-toggle");
   const state = {d:3,p:id===6?2:2.5,N:14,s:1.96,B:8,k:4,point:1,M:.7,nu:3,a:.16,
-    n:id===6?5:4,split:100,h:3,C:1,b:4};
+    n:id===6?5:4,split:100,h:3,C:1,b:4,
+    delta:.75,cycles:3,maps:2,bounds:1,order:8,r:2,c:.05,heat:.993,ray:1};
   const controls = [
     [["d","p"],["d","p"]], [["N","s"],["N","s"]], [["B","k"],["point"]],
-    [["M","nu","a"]], [["n","split"],["h","C"]], [["n","b"],["d","p"]]
+    [["M","nu","a"]], [["n","split"],["h","C"]], [["n","b"],["d","p"]],
+    [["delta"],["cycles","maps","bounds"]], [["order","r"],["order","r"]],
+    [["c"],["c"]], [["heat"],["heat","ray"]]
   ];
   const spec = {
+    delta:["Real shift","实数平移",0,2.5,.05],
+    cycles:["Cycle restriction","闭链限制",0,5,1], maps:["Map change","映射改变",0,5,1],
+    bounds:["New boundaries","新增边界",0,5,1],
+    order:["Defect order","缺陷阶数",2,16,1], r:["Shear ratio","剪切比",1.1,3,.05],
+    c:["Retention","保留率",.02,.2,.005],
+    heat:["Heat parameter","热流参数",.94,1,.001], ray:["Single mode","单模态",.5,1,.01],
     d:["Dimension","维度",id===6?[2,3,5,10]:1,7,1],
     p:["Power","幂次",id===6?1:1.1,id===6?12:8,.1],
     N:["Horizon","步数",2,201,1], s:["Step size","步长",.8,2,.001],
@@ -24,7 +33,7 @@
     split:["Signal split","信号分配",0,100,1], h:["Cycle length","环长",[3,5,7]],
     C:["Contacts","接触集",[1,2]], b:["Steiner stretch","拉伸参数",[4,128]]
   };
-  const label = key => ({nu:"ν",M:"M₃",split:"%",point:"i"}[key] || key);
+  const label = key => ({delta:"δ",cycles:"c",maps:"a",bounds:"b",order:"n",heat:"h",ray:"s",nu:"ν",M:"M₃",split:"%",point:"i"}[key] || key);
   function draw() {
     const {result,note} = window.paperViz(plot,id,view,state,tr);
     $("#readout").textContent = result;
@@ -86,8 +95,9 @@
     toggle.lang = tr("zh-CN","en");
     $(".brand").textContent = tr(author.name,"吴双");
     $("nav a").textContent = tr("Papers","论文");
-    $("nav a + a").textContent = tr("Notes","随笔");
-    $("#index").textContent = tr("Paper ","论文 ")+paper.num+"   ·   "+paper.field.split(" · ")[1]+"   ·   "+tr(paper.pages,paper.pages.replace("pp.","页"))+"   ·   "+paper.date;
+    $('[data-i18n="shortNav"]').textContent = tr("Short","短论文");
+    $("nav a:last-of-type").textContent = tr("Notes","随笔");
+    $("#index").textContent = (paper.shortPaper ? tr("Short Paper ","短论文 ") : tr("Paper ","论文 "))+paper.num+"   ·   "+paper.field.split(" · ")[1]+"   ·   "+tr(paper.pages,paper.pages.replace("pp.","页"))+"   ·   "+paper.date;
     $("h1").textContent = read("short");
     $("#lead").textContent = read("summary");
     $("#byline").textContent = tr(author.en,author.zh);
@@ -95,14 +105,15 @@
     $(".findings h2").textContent = tr("Main results","主要结论");
     $(".findings ol").innerHTML = read("results").map((line,i)=>`<li><span class="num">0${i+1}</span>${line}</li>`).join("");
     $(".provenance h2").textContent = tr("Verification","核验来源");
-    const file = id<3 ? `zenodo_paper${id}_certificates.zip` : `anc/verify_paper${id}.py`;
+    const file = paper.verifier || (id<3 ? `zenodo_paper${id}_certificates.zip` : `anc/verify_paper${id}.py`);
     $(".provenance div").innerHTML = `<strong>${read("title")}</strong><p>${read("verify")}</p>
       <div class="actions"><a class="external" href="../${paper.pdf}">PDF</a>
       <a class="external" href="${paper.repo}">${tr("GitHub Source","GitHub 源码")}</a>
       <a class="external" href="${paper.repo.replace("/tree/","/blob/")}/${file}">${tr("Certificate","核验证书")}</a></div>`;
+    const series=papers.filter(p=>!!p.shortPaper===!!paper.shortPaper);
     $("footer").innerHTML = [-1,1].map(dir=>{
-      const other=papers[(id-1+dir+papers.length)%papers.length];
-      return `<a href="paper${other.num}.html"><span class="meta">${dir<0?tr("← Previous","← 上一篇"):tr("Next →","下一篇 →")} · ${other.num}</span>${read("short",other)}</a>`;
+      const other=series[(series.indexOf(paper)+dir+series.length)%series.length];
+      return `<a href="${other.slug || "paper"+other.num}.html"><span class="meta">${dir<0?tr("← Previous","← 上一篇"):tr("Next →","下一篇 →")} · ${other.num}</span>${read("short",other)}</a>`;
     }).join("");
     panel();
     document.dispatchEvent(new Event("languagechange"));
@@ -205,7 +216,7 @@
         mark(mid,k%3?ink:red,k%3?1.5:4);
       }
       path([pos(.336,.88),pos(.582,.88)],red,1,2);
-    }else{
+    }else if(id===6){
       [3,4,5,6,7].forEach((n,k)=>{
         const poly=f=>seq(n+1,i=>{
           const a=2*PI*i/n-PI/2;
@@ -213,15 +224,35 @@
         });
         for(let j=1;j<=6;j++) path(poly(j/6),j===6?red:ink,j===6?1:.24,1.1);
       });
+    }else if(id===7){
+      for(let i=0;i<=8;i++){
+        path([pos(i/8,.1),pos(i/8,.9)],ink,.18);
+        if(i<8) path([pos(i/8,.87-.1*i),pos((i+1)/8,.87-.1*i)],ink,1,1.8);
+      }
+      for(let j=0;j<5;j++) path([pos(0,.1+.2*j),pos(1,.1+.2*j)],ink,.18);
+      const p=[pos(.125,.87),pos(.375,.67),pos(.625,.47),pos(.75,.37)];
+      path(p,red,1,1.6);p.forEach(v=>mark(v,red,3));
+    }else if(id===8){
+      for(let i=0;i<8;i++) path(curve(x=>.92-.82*Math.exp(-(2+i)*x)),ink,.21);
+      path(curve(x=>.92-.82*Math.exp(-5*x)),ink,1,1.7);
+      path(curve(x=>.92-.82*x),red,1,1.7);
+    }else if(id===9){
+      for(let k=0;k<3;k++) path(seq(260,i=>{
+        const r=.46*Math.exp(-i/106),a=i/15+2*PI*k/3;
+        return pos(.5+r*cos(a),.5+r*sin(a));
+      }),k?ink:red,k?.4:1,1.5);
+      mark(pos(.5,.5),red,3);
+    }else{
+      for(let j=0;j<8;j++) path(curve(x=>.87-.69*(2*x-1)**2-.077*j/7*(cos(14*PI*x)+cos(16*PI*x))),j===7?red:ink,j===7?1:.28,j===7?1.6:1);
     }
   }
   const resize=new ResizeObserver(()=>signature());
   function plate(){
     const title=data.title?text(data.title):tr(paper.title,paper.title_zh);
-    const cmd=id===1?"verify_paper1.py":id===2?"certificates.py":`anc/verify_paper${id}.py`;
+    const cmd=paper.verifier || (id===1?"verify_paper1.py":id===2?"certificates.py":`anc/verify_paper${id}.py`);
     resize.disconnect();
     poster.innerHTML=`
-      <div class="poster-top meta"><span>02 / ${tr("Research Poster","学术海报")} · ${tr("Paper","论文")} ${paper.num}</span>
+      <div class="poster-top meta"><span>02 / ${tr("Research Poster","学术海报")} · ${paper.shortPaper?tr("Short Paper","短论文"):tr("Paper","论文")} ${paper.num}</span>
         <button id="print-poster">${tr("Print / Save Poster","打印 / 导出海报")} ↗</button></div>
       <h2>${title}</h2>
       <div class="poster-meta"><span>${tr(SITE_DATA.author.en,SITE_DATA.author.zh)}</span>
@@ -233,8 +264,8 @@
           <h3>${tr("Open question","待研究问题")}</h3><p>${text(data.open)}</p></div>
         <div><h3>02 / ${tr("Main results","核心结果")}</h3>
           <canvas class="poster-diagram" role="img" aria-label="${text(data.diagram)}"></canvas>
-          ${data.results.map(([key,num,en,cn])=>`<p><a href="#ref-p${id}:${key}">`+
-            `${tr(key==="orientation"?"Prop.":"Thm.",key==="orientation"?"命题":"定理")} ${num} ↘</a> ${tr(en,cn)}</p>`).join("")}</div>
+          ${data.results.map(([key,num,en,cn,kind])=>`<p><a href="#ref-${paper.shortPaper ? key : "p"+id+":"+key}">`+
+            `${tr(kind==="Prop." || key==="orientation"?"Prop.":"Thm.",kind==="Prop." || key==="orientation"?"命题":"定理")} ${num} ↘</a> ${tr(en,cn)}</p>`).join("")}</div>
         <div><h3>03 / ${tr("Proof & verification","证明与核验")}</h3><p>${text(data.proof)}</p>
           <table>${data.rows.map(([k,v])=>`<tr><th>${k}</th><td>${v}</td></tr>`).join("")}</table>
           ${data.qualifier?`<p>${text(data.qualifier)}</p>`:""}

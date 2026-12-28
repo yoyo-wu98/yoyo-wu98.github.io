@@ -2,13 +2,13 @@
   const { papers, notes, author } = window.SITE_DATA;
   const labels = {
     en: {
-      papers: "Papers", notes: "Notes", technical: "Technical notes", language: "Essays in Chinese",
+      papers: "Papers", shortNav: "Short", shortPapers: "Short papers", notes: "Notes", technical: "Technical notes", language: "Essays in Chinese",
       read: "View papers",
       archive: "Research archive", back: "Back to top ↑", source: "GitHub Source", show: "Interactive Showcase →",
       hint: "Scroll to vary p",
     },
     zh: {
-      papers: "论文", notes: "随笔", technical: "技术随笔", language: "中文原文",
+      papers: "论文", shortNav: "短论文", shortPapers: "短论文", notes: "随笔", technical: "技术随笔", language: "中文原文",
       read: "浏览论文",
       archive: "研究与核验代码仓库", back: "返回顶部 ↑", source: "GitHub 源码", show: "交互图解 →",
       hint: "滚动页面改变 p",
@@ -31,17 +31,17 @@
     if (!list) {
       byline.textContent = zh ? author.zh : author.en;
       document.querySelector("nav a").textContent = t.papers;
-      document.querySelector("nav a + a").textContent = t.notes;
+      document.querySelector("nav a:last-of-type").textContent = t.notes;
       document.dispatchEvent(new Event("languagechange"));
       return;
     }
     document.querySelector("#name").textContent = zh ? "吴双" : author.name;
     byline.textContent = zh ? author.name + " · 中国银行" : "Bank of China";
     document.title = zh ? author.zh + " · 数学研究" : author.en + " · Mathematical Research";
-    list.innerHTML = papers.map((paper, i) => {
+    const entry = paper => {
       const text = key => paper[zh ? key + "_zh" : key];
       const pages = zh ? paper.pages.replace("pp.", "页") : paper.pages;
-      const url = 'papers/paper' + paper.num + '.html';
+      const url = 'papers/' + (paper.slug || 'paper' + paper.num) + '.html';
       return `<li><article class="home-entry">
         <div class="home-copy">
           <h3><a class="essay paper-title" href="${url}"><span class="num">${paper.num}</span>${text("title")}</a></h3>
@@ -57,10 +57,12 @@
           </div>
         </div>
         <a class="home-thumb" href="${url}" aria-label="${text("title")}">
-          <canvas class="home-thumb-canvas" data-thumb="paper-${paper.num}" aria-hidden="true"></canvas>
+          <canvas class="home-thumb-canvas" data-thumb="${paper.shortPaper ? "short" : "paper"}-${paper.num}" aria-hidden="true"></canvas>
         </a>
       </article></li>`;
-    }).join("");
+    };
+    list.innerHTML = papers.filter(p => !p.shortPaper).map(entry).join("");
+    document.getElementById("short-list").innerHTML = papers.filter(p => p.shortPaper).map(entry).join("");
     essays.innerHTML = notes.map(n => `<li><article class="home-entry home-entry-note">
       <div class="home-copy">
         <a class="essay" href="${n.href}"><span class="num">${n.num}</span>${zh ? n.title : n.en}</a>

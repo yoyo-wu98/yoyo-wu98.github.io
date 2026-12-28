@@ -96,7 +96,9 @@
     };
 
     const phase = sin(t * .6);
-    if (key === "paper-01") {
+    if (key.startsWith("short-")) {
+      window.shortPlate(Number(key.slice(6)),t,{aspect,field,path,dot,label:tag,ink,muted,red,hero:false});
+    } else if (key === "paper-01") {
       const lo = x => boundary(lower, x), hi = x => boundary(upper, x);
       const probe = .4 + .08 * sin(t * .42);
       field((x, y) => {
