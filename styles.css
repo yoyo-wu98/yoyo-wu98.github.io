@@ -191,6 +191,36 @@ math[display=block] { display: block math; overflow: auto hidden; padding: .6em 
   gap: clamp(28px, 3.6vw, 56px);
   align-items: center;
 }
+#paper-list li, #note-list li {
+  margin-inline: -22px;
+  padding-inline: 22px;
+  background: transparent;
+  transition: background-color .22s ease, opacity .22s ease, border-color .22s ease;
+}
+#paper-list li:hover, #note-list li:hover,
+#paper-list li:focus-within, #note-list li:focus-within {
+  background: color-mix(in srgb, var(--paper) 97%, transparent);
+  border-top-color: var(--ink);
+  position: relative;
+  z-index: 2;
+}
+#paper-list li:hover + li, #note-list li:hover + li {
+  border-top-color: var(--secondary);
+}
+#paper-list li:hover .home-thumb, #note-list li:hover .home-thumb {
+  border-color: var(--accent);
+}
+#paper-list li:hover .paper-title::after, #note-list li:hover .essay::after {
+  color: var(--accent);
+  transform: translateX(4px);
+}
+#note-list .essay::after { transition: transform .2s, color .2s; }
+:is(#paper-list, #note-list):has(li:hover) li:not(:hover) {
+  opacity: .46;
+}
+@media (max-width: 740px) {
+  #paper-list li, #note-list li { margin-inline: -8px; padding-inline: 8px; }
+}
 .home-copy { min-width: 0; }
 .home-thumb {
   display: block;
