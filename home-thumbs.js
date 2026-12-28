@@ -1,0 +1,288 @@
+(() => {
+  const root = document.documentElement;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const { PI, abs, cos, sin, exp, tanh, hypot, atan2, min, max } = Math;
+  const tau = 2 * PI;
+  const bell = x => exp(-x * x);
+  const clamp = x => max(0, min(1, x));
+  const seq = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+  const curve = f => seq(121, i => [i / 120, f(i / 120)]);
+
+  // Normalized d=3 log-concave variance envelope samples (from Paper 01).
+  const lower = [0,.00054,.00215,.00479,.00845,.01309,.01871,.02529,.03283,.04132,.05076,.06115,.0725,.0848,.09808,.11233,.12758,.14385,.16114,.1795,.19894,.2195,.24122,.26413,.28829,.31376,.34061,.3689,.39873,.43022,.46348,.49869,.53603,.57576,.6182,.66381,.71321,.7674,.82808,.899,1];
+  const upper = [0,.1613,.23064,.28452,.33027,.37073,.40739,.44112,.4725,.50192,.52968,.556,.58104,.60496,.62785,.64982,.67093,.69124,.71082,.72971,.74795,.76557,.7826,.79907,.815,.83041,.84531,.85971,.87363,.88707,.90004,.91254,.92456,.93609,.94714,.95767,.96765,.97704,.98575,.99361,1];
+  function boundary(vals, x) {
+    const i = min(39, Math.floor(40 * x)), f = 40 * x - i;
+    const w = i === 0 && vals === upper ? Math.sqrt(f) : f;
+    return 1 - vals[i] - (vals[i + 1] - vals[i]) * w;
+  }
+
+  // Exact W(3,3) symplectic quadrangle over F_3^4 (40 points, 40 isotropic lines).
+  const w33Lines = (() => {
+    const norm = v => v.map(x => (x * v.find(Boolean)) % 3).join("");
+    const names = [...new Set(seq(80, i => norm((i + 1).toString(3).padStart(4, "0").split("").map(Number))))].sort();
+    const pts = names.map(s => s.split("").map(Number));
+    const sets = new Set();
+    pts.forEach((x, i) => pts.forEach((y, j) => {
+      if (i >= j || (x[0] * y[1] - x[1] * y[0] + x[2] * y[3] - x[3] * y[2]) % 3) return;
+      const span = [1, 2].map(k => names.indexOf(norm(x.map((a, m) => (a + k * y[m]) % 3))));
+      sets.add([i, j, ...span].sort((a, b) => a - b).join(","));
+    }));
+    return [...sets].map(s => s.split(",").map(Number));
+  })();
+
+  function paintThumb(canvas, t) {
+    const key = canvas.dataset.thumb;
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    if (!w || !h) return;
+    const dpr = min(2.5, devicePixelRatio || 1);
+    if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+    }
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+
+    const css = getComputedStyle(root);
+    const ink = css.getPropertyValue("--ink").trim();
+    const muted = css.getPropertyValue("--secondary").trim();
+    const red = css.getPropertyValue("--accent").trim();
+    const paper = css.getPropertyValue("--paper").trim();
+
+    const sx = 12, sy = 14, W = w - 2 * sx, H = h - 2 * sy, aspect = W / H;
+    ctx.translate(sx, sy);
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.lineJoin = "round";
+
+    const path = (pts, color = ink, alpha = 1, width = 1, dash = []) => {
+      ctx.strokeStyle = color; ctx.globalAlpha = alpha; ctx.lineWidth = width;
+      ctx.setLineDash(dash);
+      ctx.beginPath();
+      for (const [x, y] of pts) ctx.lineTo(x * W, y * H);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    };
+    const dot = ([x, y], color = red, r = 2.4) => {
+      ctx.fillStyle = color; ctx.globalAlpha = 1;
+      ctx.beginPath(); ctx.arc(x * W, y * H, r, 0, tau); ctx.fill();
+    };
+    const tag = (text, x, y, color = muted, align = "left") => {
+      ctx.fillStyle = color; ctx.globalAlpha = .88;
+      ctx.font = '9px "Fragment Mono", monospace';
+      ctx.textAlign = align;
+      ctx.fillText(text, x * W, y * H);
+      ctx.textAlign = "center";
+    };
+    const orbit = (n, cx, rx, ry, angle = 0) =>
+      seq(n + 1, i => [cx + rx * sin(angle + tau * i / n), .5 - ry * cos(angle + tau * i / n)]);
+
+    const field = sample => {
+      const step = 5.4;
+      ctx.font = '8.5px "Fragment Mono", monospace';
+      for (let i = step / 2; i < W; i += step) {
+        for (let j = 2; j <= H - 2; j += step * 1.18) {
+          const x = i / W, y = j / H;
+          const f = sample(x, y);
+          const noise = sin(57 * i + 89 * j + sin(i - j));
+          const a = min(1, abs(f) * (.92 + .14 * noise));
+          if (a < .08) continue;
+          ctx.globalAlpha = .20 + .76 * a;
+          ctx.fillStyle = f < 0 ? red : ink;
+          ctx.fillText("·.:-+×*"[Math.floor(6.99 * a)], i, j);
+        }
+      }
+    };
+
+    const phase = sin(t * .6);
+    if (key === "paper-01") {
+      const lo = x => boundary(lower, x), hi = x => boundary(upper, x);
+      const probe = .4 + .08 * sin(t * .42);
+      field((x, y) => {
+        const z = (y - hi(x)) / (lo(x) - hi(x));
+        if (z < 0 || z > 1) return 0;
+        const r = hypot(2 * x - 1, 1.5 * z - .75);
+        return .16 + sin(PI * z) * (.54 + .30 * cos(18 * r - 1.3 * t));
+      });
+      path(curve(lo), ink, .92, 1.1);
+      path(curve(hi), ink, .92, 1.1);
+      path([[probe, hi(probe)], [probe, lo(probe)]], red, 1, 1.3);
+      for (const y of [lo(probe), hi(probe)]) { dot([probe, y], paper, 3.6); dot([probe, y], red, 2.3); }
+      tag("Var Y", 0, -.02, ink, "left");
+      tag("Var I", 1, 1.03, muted, "right");
+    } else if (key === "paper-02") {
+      const flow = (x, k) => .5 + .46 * k * exp(-3.6 * x) * cos(9 * x + .15 * phase) + .11 * sin(14 * x - .5 * t) * exp(-3 * x);
+      field((x, y) => {
+        const z = (y - flow(x, 0)) / (.04 + .40 * exp(-3.8 * x));
+        return bell(z) * (.76 + .30 * cos(32 * x - 1.8 * t + z * z)) * (x > .70 ? -1 : 1);
+      });
+      for (let k = -4; k <= 4; k++) {
+        path(curve(x => flow(x, k / 4)), ink, .44, .75);
+        const x = (.08 * t + (k + 4) * .382) % 1;
+        dot([x, flow(x, k / 4)], x > .66 ? red : ink, 1.6);
+      }
+      for (const y of [.44, .56]) path([[.64, y], [1, y]], red, .95, 1.1);
+      tag("[0.5317, 0.53691]", 1, .16, red, "right");
+    } else if (key === "paper-03") {
+      const rx = min(.46, .48 / aspect * 1.05), ry = .46;
+      const pts = orbit(40, .5, rx, ry, .03 * phase);
+      const nodes = orbit(40, .5, rx * .60, ry * .60, -.045 * phase);
+      field((x, y) => bell((y - .76 + .54 * bell(4.5 * x - 2.25)) / .11) * (.70 + .28 * cos(28 * x - t)));
+      for (const hi of [false, true]) {
+        w33Lines.forEach((line, i) => {
+          if (line.includes(0) !== hi) return;
+          for (const p of line) path([pts[p], nodes[i]], hi ? red : ink, hi ? .82 : .13, hi ? .95 : .55);
+          if (hi) dot(nodes[i], red, 2.0);
+        });
+      }
+      pts.slice(0, 40).forEach((p, i) => dot(p, i ? ink : red, i ? 1.4 : 2.8));
+      tag("W(3,3)", 0, .02, ink, "left");
+      tag("160", 1, 1.02, red, "right");
+    } else if (key === "paper-04") {
+      const wave = (x, k = 3.8 + .9 * phase) => .5 - .40 * tanh(k * (2 * x - 1));
+      field((x, y) => {
+        const z = (y - wave(x)) / (.07 + .14 * bell(4.5 * x - 2.25));
+        return bell(z) * (.68 + .34 * cos(6.5 * z + 19 * x - 1.3 * t));
+      });
+      for (let i = 1; i < 9; i++) path(curve(x => wave(x, i * .85 + .2 * phase)), ink, .24, .75);
+      path(curve(x => wave(x)), ink, .94, 1.15);
+      path(curve(x => wave(x) + (.065 + .018 * phase) * bell(6.5 * (x - .69))), red, 1, 1.25);
+      dot([.5, .5], red, 2.4);
+      tag("tanh(tx)", 0, .04, ink, "left");
+      tag("O(a⁴)", 1, .28, red, "right");
+    } else if (key === "paper-05") {
+      const rx = min(.22, .45 / aspect), ry = .43;
+      const star = orbit(8, .25, rx, ry, .09 * phase).slice(0, 8);
+      const cyc = orbit(5, .76, rx * .95, ry, -.13 * phase);
+      field((x, y) => {
+        const r = hypot(3.8 * (x - .25), 2 * (y - .5));
+        const a = atan2(3.8 * (x - .25), 1 - 2 * y);
+        const atoms = bell((r - .70) / .28) * (.62 + .42 * cos(8 * a - .6 * phase));
+        const flag = bell((hypot(4.2 * (x - .76), 2 * (y - .5)) - .84) / .24);
+        return atoms + .82 * flag + .65 * bell((y - .5) / .07) * bell((x - .5) / .26) * (.7 + .3 * cos(32 * x - t));
+      });
+      path(cyc, red, .94, 1.05);
+      star.forEach((p, i) => {
+        path([p, [.25, .5]], ink, .65, .85);
+        path([p, cyc[i % 5]], ink, .18, .7);
+        dot(p, ink, 2.1);
+      });
+      cyc.slice(0, 5).forEach(p => { path([[.25, .5], p], red, .48, .8); dot(p, red, 2.1); });
+      dot([.25, .5], red, 3.0);
+      tag("2n−2", 0, .02, ink, "left");
+      tag("C₅", 1, .02, red, "right");
+    } else if (key === "paper-06") {
+      const rx = min(.42, .46 / aspect * 1.08), ry = .46 + .016 * phase;
+      field((x, y) => {
+        const u = (x - .5) / rx, v = (y - .5) / ry, ang = atan2(v, u);
+        const r = hypot(u, v) + .04 * sin(5 * ang + t * .65);
+        const a = bell((r - .80) / .24) * (.80 + .30 * cos(26 * r - t + 3 * ang));
+        return r > .92 ? -a : a;
+      });
+      for (let n = 3; n <= 7; n++) {
+        const k = .80 + .035 * sin(n + t * .58);
+        path(orbit(n, .5, rx * k, ry * k, t * .04), n === 5 ? red : ink, n === 5 ? 1 : .36, n === 5 ? 1.2 : .75);
+      }
+      path(orbit(80, .5, rx, ry), red, .88, 1.0);
+      tag("S₂(K)", 0, .02, ink, "left");
+      tag("n → ∞", 1, 1.02, red, "right");
+    } else if (key === "note-01") {
+      field((x, y) => {
+        const a = x - .40;
+        if (a < 0) {
+          let s = 0;
+          const sp = .04 - .55 * a;
+          for (let k = -2; k <= 2; k++) s += .82 * bell((y - .50 - k * sp * .52 - .03 * sin(14 * x + k - t)) / .055);
+          return s;
+        }
+        const z = 1 - exp(-5.5 * a), c = .50 - .18 * z + .04 * sin(11 * x - t);
+        const r = hypot((x - .73) * 3.4, (y - c) / (.06 + .16 * z));
+        const val = bell(r) * (.94 + .32 * cos(20 * r - 1.5 * t)) + .45 * bell((y - c) / .07) * bell(a / .32);
+        const nullM = .30 * bell((y - .50 - .23 * z) / (.045 + .11 * z));
+        return val > .64 ? -val : val + nullM;
+      });
+      path([[.40, .05], [.40, .95]], ink, .55, .9);
+      tag("U", 0, .02, ink, "left");
+      tag("C", .40, .02, red, "center");
+      tag("O(C,U)", 1, .02, red, "right");
+      tag("N = O⊥", 1, 1.02, muted, "right");
+    } else if (key === "note-02") {
+      const p = .5 + .5 * sin(t * .65);
+      const spread = .16 + .44 * p;
+      field((x, y) => {
+        const u = 2 * x - 1;
+        const hPeak = (.80 - .64 * spread) / (1 + (u / spread) ** 2);
+        const d = y - .86 + hPeak;
+        const val = clamp(1 + d * 15) * clamp((.89 - y) * 50) * (.38 + .56 * bell(d / .10) + .12 * sin(14 * x - 2.4 * t));
+        return d < .085 && abs(u) < spread * .72 ? -val : val;
+      });
+      path([[0, .87], [1, .87]], ink, .45, .85);
+      tag("Top-k", 0, .02, ink, "left");
+      tag("Var ↓", 1, .02, red, "right");
+    } else if (key === "note-03") {
+      const ridge = x => .18 + .58 * exp(-3 * x) + .055 * sin(7 * x - t * .55);
+      field((x, y) => {
+        const d = y - ridge(x);
+        const cloud = .55 * bell((x - .69) / .35) * bell((y - .60) / .24) * (.76 + .32 * sin(14 * x - 2.2 * t + 4 * y));
+        const val = cloud + (.48 + .35 * cos(54 * d + 7 * x)) * bell(d / .19) + .34 * bell(d / .055);
+        return abs(d) < .05 ? -val : val;
+      });
+      tag("K_code + T_comp", 0, .02, red, "left");
+      tag("B_param", 1, 1.02, muted, "right");
+    }
+  }
+
+  let visible = new Set();
+  let observer, frame = 0, last = 0;
+
+  function drawAll(t) {
+    for (const c of visible) paintThumb(c, t);
+  }
+  function tick(now) {
+    frame = 0;
+    if (!visible.size || document.hidden || reduced.matches) return;
+    if (now - last >= 48) {
+      drawAll(now / 1000);
+      last = now;
+    }
+    frame = requestAnimationFrame(tick);
+  }
+  function kick() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    const t = reduced.matches ? 0 : performance.now() / 1000;
+    drawAll(t);
+    if (!reduced.matches && visible.size && !document.hidden) frame = requestAnimationFrame(tick);
+  }
+
+  function bind() {
+    if (observer) observer.disconnect();
+    visible.clear();
+    const list = [...document.querySelectorAll(".home-thumb-canvas")];
+    if (!list.length) return;
+    observer = new IntersectionObserver(entries => {
+      for (const e of entries) {
+        if (e.isIntersecting) {
+          visible.add(e.target);
+          paintThumb(e.target, reduced.matches ? 0 : performance.now() / 1000);
+        } else {
+          visible.delete(e.target);
+        }
+      }
+      kick();
+    }, { rootMargin: "120px" });
+    list.forEach(c => {
+      paintThumb(c, reduced.matches ? 0 : performance.now() / 1000);
+      observer.observe(c);
+    });
+  }
+
+  document.addEventListener("thumbsready", bind);
+  document.addEventListener("themechange", kick);
+  document.addEventListener("visibilitychange", kick);
+  reduced.addEventListener("change", kick);
+  addEventListener("resize", kick);
+  document.fonts.ready.then(() => { bind(); kick(); });
+  bind();
+})();

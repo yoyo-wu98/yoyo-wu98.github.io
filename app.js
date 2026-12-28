@@ -44,23 +44,35 @@
       const text = key => paper[zh ? key + "_zh" : key];
       const pages = zh ? paper.pages.replace("pp.", "页") : paper.pages;
       const url = 'papers/paper' + paper.num + '.html';
-      return `<li><article>
-        <h3><a class="essay paper-title" href="${url}"><span class="num">${paper.num}</span>${text("title")}</a></h3>
-        <div class="abstract">
-          <div class="meta">${paper.field.split(" · ")[1]} · ${pages}</div>
-          <p>${text("summary")}</p>
-          <p class="verification">${text("check")}</p>
-          <div class="actions">
-            <a href="${url}">${t.show}</a>
-            <a class="external" href="${paper.pdf}">PDF</a>
-            <a class="external" href="${paper.repo}">${t.source}</a>
+      return `<li><article class="home-entry">
+        <div class="home-copy">
+          <h3><a class="essay paper-title" href="${url}"><span class="num">${paper.num}</span>${text("title")}</a></h3>
+          <div class="abstract">
+            <div class="meta">${paper.field.split(" · ")[1]} · ${pages}</div>
+            <p>${text("summary")}</p>
+            <p class="verification">${text("check")}</p>
+            <div class="actions">
+              <a href="${url}">${t.show}</a>
+              <a class="external" href="${paper.pdf}">PDF</a>
+              <a class="external" href="${paper.repo}">${t.source}</a>
+            </div>
           </div>
         </div>
+        <a class="home-thumb" href="${url}" aria-label="${text("title")}">
+          <canvas class="home-thumb-canvas" data-thumb="paper-${paper.num}" aria-hidden="true"></canvas>
+        </a>
       </article></li>`;
     }).join("");
-    essays.innerHTML = notes.map(n => `<li>
-      <a class="essay" href="${n.href}"><span class="num">${n.num}</span>${zh ? n.title : n.en}</a>
-      <p>${zh ? n.desc : n.summary}</p></li>`).join("");
+    essays.innerHTML = notes.map(n => `<li><article class="home-entry home-entry-note">
+      <div class="home-copy">
+        <a class="essay" href="${n.href}"><span class="num">${n.num}</span>${zh ? n.title : n.en}</a>
+        <p>${zh ? n.desc : n.summary}</p>
+      </div>
+      <a class="home-thumb" href="${n.href}" aria-label="${zh ? n.title : n.en}">
+        <canvas class="home-thumb-canvas" data-thumb="note-${n.num}" aria-hidden="true"></canvas>
+      </a>
+    </article></li>`).join("");
+    document.dispatchEvent(new Event("thumbsready"));
     document.dispatchEvent(new Event("languagechange"));
   }
   toggle.onclick = () => {
