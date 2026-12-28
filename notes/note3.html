@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>237 行纯代码击败 AlexNet 背后：模型参数量、结构代码先验、测试时算力与数据质量的“四元能力边界” · Yoyo Wu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Fragment+Mono&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .note-shell { position: relative; z-index: 2; max-width: 74ch; margin: 0 auto; padding: clamp(2rem, 5vw, 4rem) clamp(1.25rem, 4vw, 2rem); }
+    .back-link { display: inline-block; font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent); text-decoration: none; margin-bottom: 2.25rem; }
+    .back-link:hover { text-decoration: underline; }
+    .note-article h1 { font-family: var(--font-display); font-size: clamp(1.7rem, 3.6vw, 2.35rem); line-height: 1.25; margin: 0 0 1.5rem; letter-spacing: -0.02em; }
+    .note-article h2 { font-family: var(--font-display); font-size: 1.32rem; margin: 2.4rem 0 0.85rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
+    .note-article h3 { font-family: var(--font-display); font-size: 1.08rem; margin: 1.5rem 0 0.6rem; color: var(--accent); }
+    .note-article p, .note-article li { color: oklch(0.86 0.008 90); line-height: 1.8; margin: 0.75rem 0; }
+    .note-article blockquote { margin: 1.25rem 0; padding: 0.85rem 1.15rem; background: var(--bg-elev); border: 1px solid var(--rule); border-radius: 2px; }
+    .note-article code { font-family: var(--font-mono); font-size: 0.85em; color: var(--accent); }
+    .note-article hr { border: 0; border-top: 1px solid var(--rule); margin: 2rem 0; }
+  </style>
+</head>
+<body>
+  <canvas id="ascii-canvas" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+  <main class="note-shell">
+    <a class="back-link" href="../index.html#notes">&lt;- Back to index</a>
+    <article class="note-article">
+      <h1>237 行纯代码击败 AlexNet 背后：模型参数量、结构代码先验、测试时算力与数据质量的“四元能力边界”</h1>
+<blockquote>
+<p><strong>写作声明（边界先行）</strong>：本文是对一个前沿核心问题的<strong>思想框架与研究宣言</strong>——它回应了 2026 年底社区热议的一个反常识实证（Jiayi Weng 的 *&quot;Beating Neural Nets with Code&quot;*：237 行 Python 代码 + 62.18 MiB Fisher-vector / 岭回归权重在 ImageNet-1K 上达到 66.0% Top-1，超越 AlexNet 的 56.5%），并提出我们下一阶段打算在严格数学与真实实验上同时攻克的核心科学问题：<strong>是否能建立一套超越经典 VC/PAC/Chinchilla 的定量理论，精确刻画“代码先验—参数量—推理深度—数据质量”四者之间的能力上下界与可交换守恒律？</strong></p>
+</blockquote>
+<hr>
+<h2>一、为什么“237 行纯代码击败神经网络”值得所有做 AI 理论的人停下来深思？</h2>
+<p>2026 年底，Jiayi Weng 在一篇引发极大讨论的文章里做了一个极其漂亮的极简实验：不训练任何多层反向传播深度神经网络，只用 <strong>237 行手写 Python 代码</strong>（提取多尺度手工局部特征、Fisher Vector 编码，再接一个极简线性岭回归分类器，权重总计 <strong>62.18 MiB</strong>），就在 ImageNet-1K 上跑出了 <strong>66.0% Top-1 准确率</strong>——直接把当年开启深度学习革命的 AlexNet（56.5%，约 61M 参数 / ~240 MB fp32）甩在了身后。</p>
+<p>很多人的第一反应是两个极端：</p>
+<ul>
+<li>极端 A：“哇，神经网络已死，手写代码无敌！”（显然荒谬：现代视觉骨干早已冲破 85–90%+，且这 237 行代码依赖的 SIFT/Fisher 几何先验在语言、推理与开放世界任务里极难手工编写。）</li>
+<li>极端 B：“这只是过时的 2012 年老方法复活，毫无意义。”（同样短视：它撕开了一个被 Scaling Law 掩盖了十年的核心理论盲区！）</li>
+</ul>
+<p>真正深刻的问题是：</p>
+<blockquote>
+<p><strong>同样是实现一个高维非线性映射（不管是 Transformer、CNN 还是手写代码+浅层统计头），为什么 237 行代码 + 62 MiB 权重就能打出超越 240 MB 深度网络的表现？如果未来的 AI 趋势是“模型越来越小，但越来越智能”，那么参数量、结构代码复杂度、测试时计算步数与数据质量之间，到底有没有精确的数学上限和下限？</strong></p>
+</blockquote>
+<hr>
+<h2>二、破除一个流行幻觉：参数量 $P$ 从来不是能力的唯一尺度</h2>
+<p>如果只看经典 Chinchilla Scaling Law，人们很容易误以为“给定数据量 $D$ 与训练算力 $C$，智能上限就只由参数量 $P$ 决定”。</p>
+<p>但把 237 行纯代码实验、现代小模型蒸馏（3B 模型干翻三年前的 70B）、以及测试时循环/推理模型（Looped Transformer / o1 / R1）放在同一张坐标图上，你会立刻发现决定任一智能系统真实能力上限的，根本不是单变量 $P$，而是<strong>四个可部分互换、但各有硬下界的资源维</strong>：</p>
+<ol>
+<li><strong>结构代码先验（Code / Architectural Description Length $K_{\text{code}}$）</strong>：</li>
+</ol>
+<p>237 行 Python 代码的字节数极小，但它把人类几十年在<strong>平移/尺度/旋转不变性、多尺度边缘局部统计、二阶 Fisher 几何</strong>上的高度压缩先验直接硬编码进了映射结构里。神经网络如果不给这些先验，就必须花海量样本和海量参数去“重新学会什么是边缘和尺度不变性”。</p>
+<ol>
+<li><strong>可学习静态权重容量（Parameter Bit Budget $B_{\text{param}}$）</strong>：</li>
+</ol>
+<p>即模型实际存储的浮点/量化权重信息量（62.18 MiB vs 240 MiB vs 数百 GB）。它在非线性映射（如固定深度 Transformer）里决定了<strong>单次前向传播能静态记住并查表调用的模式容量上限</strong>。</p>
+<ol>
+<li><strong>测试时迭代计算深度（Test-Time Compute / Recurrence Depth $T_{\text{comp}}$）</strong>：</li>
+</ol>
+<p>同样参数量，单步前向传播的 Transformer 和允许迭代循环 $T$ 步（Looped Transformer / 思维链搜索 / 外部代码执行）的系统，所能表达的函数复杂度类完全不在同一量级——<strong>时间深度可以按特定汇率换取静态参数宽度</strong>。</p>
+<ol>
+<li><strong>有效数据质量与信噪比（Effective Data Quality $Q_{\text{data}}$）</strong>：</li>
+</ol>
+<p>数据量 $D$ 本身充满冗余和噪声；真正决定反演精度的不是 token 数量，而是数据在任务内在流形上的<strong>有效信息密度、覆盖率与标签信噪比</strong>（这解释了为什么高质量精筛小数据集能让 1B–3B 模型在垂直领域碾压大十倍的粗糙预训练模型）。</p>
+<hr>
+<h2>三、核心数学猜想：非线性映射的“四元能力上下界”长什么样？</h2>
+<p>把这四个量放在一起，我们就得到了一个非常清晰、而且目前学术界<strong>尚未真正打通</strong>的理论主战场：</p>
+<h3>1. 信息论与逼近论下界（不可能做得比这更好）</h3>
+<p>对任意目标函数族 $\mathcal{F}$（具有内在有效维度 $d_{\text{eff}}$、局部组合度与对称群 $G$），任何使用代码先验 $K_{\text{code}}$、静态参数 $B_{\text{param}}$、测试时迭代深度 $T_{\text{comp}}$、并在有效质量为 $Q_{\text{data}}$ 的数据上训练得到的非线性系统，要达到风险 $\varepsilon$，必须满足两类联合下界：</p>
+<ul>
+<li><strong>表达下界（Capacity Conservation）</strong>：</li>
+</ul>
+<p>$$\text{Task Entropy } H_\varepsilon(\mathcal{F}) \;\le\; \underbrace{I_{\text{prior}}(K_{\text{code}})}_{\text{代码先验抵消的对称/组合熵}} \;+\; \underbrace{\Phi(B_{\text{param}},\, T_{\text{comp}})}_{\text{静态权重与循环深度协同生成的有效函数复杂度}}$$</p>
+<p>这意味着：如果代码先验 $K_{\text{code}}$ 与任务对称群高度契合（就像视觉里的多尺度局部不变性），它就能一次性抵消掉一大块 $H_\varepsilon(\mathcal{F})$，让所需参数 $B_{\text{param}}$ 暴跌；反之，若用强代码先验硬套一个不具备该对称性的任务（比如把视觉特征硬套到开放自然语言推理），$I_{\text{prior}}$ 会直接塌缩甚至变负（不可约逼近偏差）！</p>
+<ul>
+<li><strong>统计反演下界（Data-Quality Bottleneck）</strong>：</li>
+</ul>
+<p>即使参数和算力无限大，如果数据有效信息量 $Q_{\text{data}}$ 无法分辨某些高维方向（落入观测核空间），泛化误差依然卡死在不可约的 minimax 下界上。</p>
+<h3>2. 为什么“未来模型会越来越小、越来越智能”？</h3>
+<p>上面这个不等式直接解释了未来的三条主航道：</p>
+<ul>
+<li><strong>航道一（数据提纯 $Q_{\text{data}} \uparrow$）</strong>：把脏互联网语料替换为高信噪比、带形式验证反馈的合成/精选轨迹，大幅削减参数里用来背诵噪声的浪费；</li>
+<li><strong>航道二（算力换参数 $T_{\text{comp}} \uparrow \Rightarrow B_{\text{param}} \downarrow$）</strong>：用循环 Transformer、隐空间推理与外部工具/代码调用，把“靠千亿参数硬背答案”变成“靠十亿参数 + 几十步推理/执行现场算出来”；</li>
+<li><strong>航道三（程序先验 + 极小残差参数 $K_{\text{code}} + \Delta B_{\text{param}}$）</strong>：把任务里确定性的结构规律写成紧凑代码/符号模块，只把真正不可规约的长尾残差留给小型神经网络去拟合——237 行代码 + 62 MiB 权重只是一个极早期的视觉缩影！</li>
+</ul>
+<hr>
+<h2>四、绝不空谈哲学：我们下一阶段的“零重造轮子 + 实证打穿”研究路线</h2>
+<p>历史上，关于模型复杂度的理论文章最容易滑进两个坑：要么把 40 年前的 VC 维、Rademacher 复杂度、Kolmogorov 复杂度和 Barron 空间重新换个名字证明一遍（纯粹浪费算力）；要么只推一堆常数松得像天文数字的不等式，在真实神经网络上根本测不准。</p>
+<p>因此，我们为这个新课题定下两条不可妥协的建项铁律：</p>
+<ol>
+<li><strong>铁律一（零重造经典轮子）</strong>：</li>
+</ol>
+<p>经典 MDL、VC/覆盖数、Barron/Yarotsky 深度逼近界、以及现有 Chinchilla / Transformer 电路复杂度结果一律验证后以 1–3 行引用导入，只攻<strong>尚未被严格刻画的精确可交换边界</strong>——例如：</p>
+<ul>
+<li>给定有限群/多尺度组合任务族，<strong>结构先验 + 浅层统计头</strong> 与 <strong>无先验深层 MLP/Transformer</strong> 之间精确的样本/参数分离定理；</li>
+<li>固定参数预算 $B_{\text{param}}$ 下，<strong>循环深度 $T$ 与静态宽度 $W$ 的精确相变曲线</strong>（什么时候多循环 1 步等价于参数翻倍，什么时候会因非正规动力学/信息瓶颈而饱和失效）。</li>
+</ul>
+<ol>
+<li><strong>铁律二（理论直接导出构造，并用真实基准实验钉死）</strong>：</li>
+</ol>
+<p>从定理里直接导出一套<strong>紧凑结构代码先验 + 极小残差参数 / 循环计算头</strong>的可执行架构，在真实视觉（极限小参数 ImageNet / CIFAR-100）或小参数推理任务上画出实测的 <strong>Code–Param–Compute–DataQuality 帕累托前沿</strong>，正面与同参数量纯神经基线打擂台。</p>
+<p><strong>把数学做到能精准预言极限，把工程做到能直接改写帕累托前沿——这才是既在学界领先、又真正能撼动业界的硬仗。</strong></p>
+    </article>
+  </main>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+  <script src="../ascii-field.js"></script>
+</body>
+</html>

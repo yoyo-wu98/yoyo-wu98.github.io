@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>欠拟合采样 + 过拟合后训练：为什么“稳健的大模型”天然会丧失探索性，以及测试时筛选的数学天花板 · Yoyo Wu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Fragment+Mono&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .note-shell { position: relative; z-index: 2; max-width: 74ch; margin: 0 auto; padding: clamp(2rem, 5vw, 4rem) clamp(1.25rem, 4vw, 2rem); }
+    .back-link { display: inline-block; font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent); text-decoration: none; margin-bottom: 2.25rem; }
+    .back-link:hover { text-decoration: underline; }
+    .note-article h1 { font-family: var(--font-display); font-size: clamp(1.7rem, 3.6vw, 2.35rem); line-height: 1.25; margin: 0 0 1.5rem; letter-spacing: -0.02em; }
+    .note-article h2 { font-family: var(--font-display); font-size: 1.32rem; margin: 2.4rem 0 0.85rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
+    .note-article h3 { font-family: var(--font-display); font-size: 1.08rem; margin: 1.5rem 0 0.6rem; color: var(--accent); }
+    .note-article p, .note-article li { color: oklch(0.86 0.008 90); line-height: 1.8; margin: 0.75rem 0; }
+    .note-article blockquote { margin: 1.25rem 0; padding: 0.85rem 1.15rem; background: var(--bg-elev); border: 1px solid var(--rule); border-radius: 2px; }
+    .note-article code { font-family: var(--font-mono); font-size: 0.85em; color: var(--accent); }
+    .note-article hr { border: 0; border-top: 1px solid var(--rule); margin: 2rem 0; }
+  </style>
+</head>
+<body>
+  <canvas id="ascii-canvas" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+  <main class="note-shell">
+    <a class="back-link" href="../index.html#notes">&lt;- Back to index</a>
+    <article class="note-article">
+      <h1>欠拟合采样 + 过拟合后训练：为什么“稳健的大模型”天然会丧失探索性，以及测试时筛选的数学天花板</h1>
+<blockquote>
+<p><strong>写作声明（边界先行）</strong>：本文把一个极具洞察力的工程直觉（“大模型是世界模型的局部过拟合，Top-$k$ 采样制造局部欠拟合，后训练重新过拟合以换取工程稳健性”）与我们已严格证明的概率/优化定理（Paper III 的 Best-of-$N$ 衰减与 SoS 障碍、Paper IV 的逻辑延迟刚性）以及高维自训练均值回归现象（如 <code>arXiv:2612.31822</code>）并置讨论。文中<strong>严格区分</strong>“已在数学上证得的定理”与“对工业训练范式的机制性解释”。</p>
+</blockquote>
+<hr>
+<h2>一、一个反常识却极其贴近真实工程的判断</h2>
+<p>今天很多人在聊大模型的能力来源时，习惯把预训练说成“学到了世界模型”，把后训练（SFT / RLHF / DPO / GRPO）说成“释放了潜在推理能力”。但如果站在一线工程与统计力学的角度冷静拆解，一个更扎心、也更贴近现实的视角是：</p>
+<ol>
+<li><strong>预训练底座模型本身，就是对外部世界观测数据流的一种高维局部过拟合</strong>：</li>
+</ol>
+<p>它把海量文本/多模态观测分布压缩进参数流形，但对每一个具体问题，其真实条件分布往往集中在少数高概率主干（Mode）上。</p>
+<ol>
+<li><strong>推理时的 Top-$k$ / Top-$p$ / Temperature 采样，是在人为注入“可控的局部欠拟合”</strong>：</li>
+</ol>
+<p>如果永远做贪心解码（Greedy / $T=0$），模型只会输出条件分布里最保守的众数；通过保留 Top-50 再随机抽样，相当于强行把模型从最高概率的局部极小值里抖出来，换取<strong>探索覆盖率（Coverage / Pass@$N$）</strong>。</p>
+<ol>
+<li><strong>后训练（Post-training / 自我蒸馏 / 高分样本回流）做的则是反向操作：把探索出来的路径重新“过拟合”回稳健主干</strong>：</li>
+</ol>
+<p>工程上这非常有效——输出格式稳了、幻觉少了、基准分高了、方差大幅下降。但代价同样冷酷：<strong>稳健 $\neq$ 创新</strong>。后训练把分布熵压低，本质上是在高维函数空间里执行了一轮<strong>均值回归（Mean Reversion）</strong>：方差向已知高分区域坍缩，探索新奇解的尾部质量被系统性削掉。</p>
+<hr>
+<h2>二、为什么说“稳健性 $\leftrightarrow$ 探索性”不是玄学，而是硬数学张力？</h2>
+<p>这一工程观察背后，至少有三层严格的数学结构在起作用：</p>
+<h3>1. 高维自训练中的均值回归与方差坍缩</h3>
+<p>当一个高维函数（神经网络策略）不断在<strong>自身采样 + 筛选后的高分样本</strong>上进行迭代更新时，它面对的是经典的截断选择动力学：</p>
+<ul>
+<li>每一轮只保留高于阈值的轨迹，把这些轨迹重新拟合进参数空间，会让模型的输出分布迅速向<strong>已有支撑集内部的高密度中心</strong>收缩；</li>
+<li>近期关于高维自训练收敛与能力退化的实证与理论研究（包括 <code>arXiv:2612.31822</code> 所观察到的现象）看到的只是表层症状——更深层的本质是：<strong>在没有外部新观测分布注入的前提下，单靠筛选自身采样做自训练，必然沿着方差收缩方向均值回归</strong>。工程上看起来越来越“稳”、错误率越来越低，但遇到分布外（OOD）的新问题结构时，创造性解法的生成概率反而指数级塌缩。</li>
+</ul>
+<h3>2. 测试时筛选（Best-of-$N$）的严格数学天花板（Paper III 的启示）</h3>
+<p>有人会问：“既然底座模型能通过 Top-50 欠拟合采样保持多样性，那我在推理时多采 $N$ 条，用奖励模型/验证器做 Best-of-$N$ 不就既稳健又有创造力了吗？”</p>
+<p>我们已严格证明的一组高斯选择与数学规划定理（Paper III）给出了冷静的答案：</p>
+<ul>
+<li><strong>边际收益的严格上界与精确边界包络</strong>：当候选样本由固定底座生成、打分受有限相关噪声扰动时，多采样一条的净收益存在可精确计算的边界函数与停时点；</li>
+<li><strong>全槽计费下的早停逆界</strong>：在真实 GPU 集群上，推理槽位按整块分配，一旦边际增益跌破全槽成本阈值，继续堆 $N$ 不只是“收益递减”，而是净效用为负；</li>
+<li><strong>低次松弛 / 局部特征的不可区分障碍</strong>：即使面对结构极其规整的对称关联约束（例如我们在 $\mathbb{F}_3^4$ 上构造的 $W(3,3)$ 160-关联系统），一直到 <strong>14 次 Sum-of-Squares（SoS）松弛</strong>都无法把真正的全局最优解与伪最优解区分开来。换句话说，<strong>只靠静态采样 + 局部打分器，无法替代真正的结构搜索与外部逻辑反馈</strong>。</li>
+</ul>
+<h3>3. 决策延迟与分布偏斜的刚性（Paper IV 的启示）</h3>
+<p>如果工程上退而求其次，用小模型先跑、拿不准再转交大模型或人工（Cascade / Deferral），Paper IV 的定理同样揭示了一个被严重低估的陷阱：</p>
+<ul>
+<li><strong>只有高斯分布</strong>才满足跨全部成本档位的一步逻辑延迟恒等式（我们证明了这一刻画甚至不需要预设对称性或有限方差）；</li>
+<li>一旦真实得分存在三阶偏度（$M_3 \ne 0$）或重尾（如 Student-$t$），仅在有限个验证阈值上校准“看起来没问题”的路由器（<code>p4:finite</code>），在换到更高风险或更严苛成本档位时必然产生系统性偏差（精确偏移项为 $\frac{16 M_3}{3 v^4} a^4$）。</li>
+</ul>
+<hr>
+<h2>三、对实际 AI 工程的 3 条可落地建议</h2>
+<p>既然“欠拟合采样换探索”与“过拟合后训练换稳健”之间存在刚性权衡，一线系统设计就不该指望靠单模型同时把两端拉满，而应当做<strong>结构解耦</strong>：</p>
+<ol>
+<li><strong>把“探索底座”与“稳健执行器”显式解耦</strong>：</li>
+</ol>
+<p>不要用同一个经过强 KL 惩罚/强 SFT 坍缩的权重既当“头脑风暴生成器”又当“最终定稿器”。保留高熵底座（或轻量 LoRA 切换的探索分支）负责生成候选拓扑结构，再由强后训练执行器与外部刚性验证器负责收敛与修补。</p>
+<ol>
+<li><strong>用“外部真验证器”替代“内部自我打分”来打破均值回归</strong>：</li>
+</ol>
+<p>代码编译器、单元测试、形式证明内核（Lean）、物理/数值仿真器之所以比 LLM-as-a-Judge 更有价值，是因为它们引入了<strong>不在模型自身概率流形里的硬约束</strong>，强迫更新方向跳出均值回归吸引子。</p>
+<ol>
+<li><strong>在路由与 Best-of-$N$ 系统里引入“偏度 + 重尾 + 整槽成本”感知</strong>：</li>
+</ol>
+<p>停止使用静态固定 $N$ 与对称高斯假设的阈值校准——把实测分数偏度、尾部指数与集群整槽成本写进调度器，才能把有限的测试时算力真正花在刀刃上。</p>
+<hr>
+<h2>四、结语</h2>
+<p><strong>工程稳健性是把已知路径走得零失误，创新性是敢于走进低概率却可能通向新大陆的尾部区域。</strong></p>
+<p>理解“预训练局部过拟合 $\to$ 采样欠拟合探索 $\to$ 后训练再过拟合稳健化”这一闭环，最大的价值不是否定后训练，而是让我们清醒地知道：<strong>当你把模型调得越来越“乖”、越来越“稳”的时候，你同时正在压缩它的探索尾部。真正的高级智能系统，必须懂得在什么时候锁紧方差，在什么时候主动打开熵。</strong></p>
+    </article>
+  </main>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+  <script src="../ascii-field.js"></script>
+</body>
+</html>
