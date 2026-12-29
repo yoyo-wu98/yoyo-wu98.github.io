@@ -9,14 +9,26 @@
   const plot = $("#plot"), toggle = $("#lang-toggle");
   const state = {d:3,p:id===6?2:2.5,N:14,s:1.96,B:8,k:4,point:1,M:.7,nu:3,a:.16,
     n:id===6?5:4,split:100,h:3,C:1,b:4,
-    delta:.75,cycles:3,maps:2,bounds:1,order:8,r:2,c:.05,heat:.993,ray:1};
+    delta:.75,cycles:3,maps:2,bounds:1,order:8,r:2,c:.05,heat:.993,ray:1,
+    gamma:.65,scale:40,borell:2.15,eps:-36,rootP:2,dim:10,ratio:1.35,cut:.03,cube:3,
+    decay:.28,seed:7,good:.75,bad:.1,beta:.8};
   const controls = [
     [["d","p"],["d","p"]], [["N","s"],["N","s"]], [["B","k"],["point"]],
     [["M","nu","a"]], [["n","split"],["h","C"]], [["n","b"],["d","p"]],
     [["delta"],["cycles","maps","bounds"]], [["order","r"],["order","r"]],
-    [["c"],["c"]], [["heat"],["heat","ray"]]
+    [["c"],["c"]], [["heat"],["heat","ray"]],
+    [["gamma","scale"],["borell","eps"]],
+    [["rootP","dim","ratio"],["dim","cut","cube"]],
+    [["decay","seed"],["good","bad","beta"]]
   ];
   const spec = {
+    gamma:["Growth","增长率",0,2,.005], scale:["Inverse power","幂次倒数",10,150,5],
+    borell:["Borell parameter","Borell 参数",[2.05,2.1,2.15,2.5]],eps:["Log perturbation","扰动对数",-80,-20,1],
+    rootP:["Root power","根幂",[1.5,2,3,4]],dim:["Dimension","维数",[3,5,10,50]],
+    ratio:["Scaled distance","尺度比",.5,2,.01],cut:["Cut depth","切割深度",.001,.1,.001],cube:["Cube layer","立方体边界层",0,12,.1],
+    decay:["Weight exponent","权重指数",.15,1,.01],seed:["Sample seed","样本种子",1,40,1],
+    good:["True pass rate","真样本通过率",.55,.95,.01],bad:["False pass rate","假样本通过率",.02,.35,.01],
+    beta:["Rarity exponent","稀有度指数",.1,1.4,.01],
     delta:["Real shift","实数平移",0,2.5,.05],
     cycles:["Cycle restriction","闭链限制",0,5,1], maps:["Map change","映射改变",0,5,1],
     bounds:["New boundaries","新增边界",0,5,1],
@@ -33,7 +45,7 @@
     split:["Signal split","信号分配",0,100,1], h:["Cycle length","环长",[3,5,7]],
     C:["Contacts","接触集",[1,2]], b:["Steiner stretch","拉伸参数",[4,128]]
   };
-  const label = key => ({delta:"δ",cycles:"c",maps:"a",bounds:"b",order:"n",heat:"h",ray:"s",nu:"ν",M:"M₃",split:"%",point:"i"}[key] || key);
+  const label = key => ({gamma:"γ",scale:"a",borell:"m",eps:"log₁₀ ε",rootP:"p",dim:"d",ratio:"s/s*",cut:"h",cube:"v",decay:"q",seed:"i",good:"p",bad:"e",beta:"β",delta:"δ",cycles:"c",maps:"a",bounds:"b",order:"n",heat:"h",ray:"s",nu:"ν",M:"M₃",split:"%",point:"i"}[key] || key);
   function draw() {
     const {result,note} = window.paperViz(plot,id,view,state,tr);
     $("#readout").textContent = result;
@@ -180,7 +192,21 @@
     }
     const curve=f=>seq(101,i=>pos(i/100,f(i/100)));
     c.font='10px "Fragment Mono", monospace';
-    if(id===1){
+    if(id===11){
+      for(let j=0;j<13;j++) path(curve(x=>.5-.38*tanh((x-.45)*(3+j))),ink,.18);
+      path(curve(x=>.5+.38*tanh((x-.73)*13)),red,1,1.8);
+      for(const x of [.45,.73])mark(pos(x,.5),x<.5?ink:red,3);
+    }else if(id===12){
+      const a=pos(.06,.88),b=pos(.5,.06),z=pos(.94,.88);
+      path([a,b,z,a],ink,1,1.5);
+      for(let j=1;j<10;j++)path([pos(.5-.044*j,.06+.082*j),pos(.5+.044*j,.06+.082*j)],j===3?red:ink,j===3?1:.25,j===3?2:1);
+      mark(b,red,3);
+    }else if(id===13){
+      for(let j=1;j<=7;j++){
+        path(curve(x=>.1+.8*x*j/7),j===1?red:ink,j===1?1:.54,j===1?2:1);
+        mark(pos(1,.1+.8*j/7),j===1?red:ink);
+      }
+    }else if(id===1){
       const arc=(x,k)=>.87-.73*x-k*x*(1-x);
       for(let i=0;i<52;i++) for(let j=-5;j<=5;j++){
         const x=(i+.5)/52;

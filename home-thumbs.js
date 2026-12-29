@@ -96,7 +96,45 @@
     };
 
     const phase = sin(t * .6);
-    if (key.startsWith("short-")) {
+    if (key === "paper-07") {
+      const u=.45, v=.728, p=.48+.31*sin(.41*t);
+      const typical=x=>.88-.76/(1+exp(-22*(x-u)));
+      const rel=x=>.12+.76/(1+exp(-44*(x-v)));
+      field((x,y)=>{
+        const z=.16+.07*cos(5*x-.32*t);
+        return bell((y-typical(x))/z)-.93*bell((y-rel(x))/.105);
+      });
+      path(curve(typical),ink,.95,1.3);path(curve(rel),red,1,1.5);
+      for(const [x,k] of [[u,"h"],[v,"c"]]){
+        path([[x,.04],[x,.96]],muted,.6,.9,[3,4]);tag(k,x,1.07,ink,"center");
+      }
+      dot([p,typical(p)],ink,3);dot([p,rel(p)],red,3);
+      tag("Q",0,-.07,ink,"left");tag("γ",1,1.07,red,"right");
+    } else if (key === "paper-08") {
+      const a=.25+.14*sin(.38*t);
+      const l=y=>.5-.46*y, r=y=>1-l(y);
+      field((x,y)=>{
+        const w=(x-.5)/(.04+.45*y);
+        const density=bell(1.6*w)*(.7+.29*cos(7*y-.53*t));
+        return y<a?-density:density;
+      });
+      path([[.04,1],[.5,0],[.96,1],[.04,1]],ink,.9,1.3);
+      for(let j=1;j<7;j++)path([[.5,0],[.04+.92*j/7,1]],ink,.25);
+      path([[l(a),a],[r(a),a]],red,1,2);dot([l(a),a]);dot([r(a),a]);
+      tag("hᵈ",r(a)+.055,a,red,"left");tag("T",.04,.86,ink,"left");
+    } else if (key === "paper-09") {
+      const p=.5+.42*sin(.42*t);
+      field((x,y)=>{
+        const k=(y-.08)/(.025+.82*x);
+        return .86*bell(2.1*(k-.52))*(.86+.14*cos(13*x-.5*t));
+      });
+      for(let j=1;j<=6;j++){
+        const f=x=>.08+.82*j*x/6;
+        path(curve(f),j===1?red:ink,j===1?1:.62,j===1?1.7:1);
+        dot([p,f(p)],j===1?red:ink,j===1?3.1:2);
+      }
+      tag("log λⱼ",0,-.065,ink,"left");tag("Hₜ",1,1.07,red,"right");
+    } else if (key.startsWith("short-")) {
       window.shortPlate(Number(key.slice(6)),t,{aspect,field,path,dot,label:tag,ink,muted,red,hero:false});
     } else if (key === "paper-01") {
       const lo = x => boundary(lower, x), hi = x => boundary(upper, x);

@@ -24,7 +24,10 @@
     ["A contracting orbit in R. The magnified middle frequency turns at steps 65 and 131.",
      "陷获矩形 R 中的压缩轨道。放大后的中间频率在第 65 和 131 步达峰。"],
     ["Zonal heat on S². Two fast modes compete with degree two, reversing the sign of V′ twice.",
-     "球面纬向热流中，两个快速模态与 2 阶模态竞争，V′ 两次变号。"]
+     "球面纬向热流中，两个快速模态与 2 阶模态竞争，V′ 两次变号。"],
+    ["Two scales: typical radius recovers at h, relative variance falls at c.", "两种尺度：典型半径在 h 处恢复，相对方差在 c 处下降。"],
+    ["A simplex vertex cut. A fraction h of the height removes a fraction hᵈ of the volume.", "单纯形顶角切割。沿高切去比例 h，体积损失比例为 hᵈ。"],
+    ["Ordered log eigenvalues. The reference slopes −j separate as energy accumulates.", "有序对数特征值随能量累积分离，参考直线斜率为 −j。"]
   ];
   function caption() {
     const zh = root.lang.startsWith("zh");
@@ -102,7 +105,45 @@
     }
 
     const phase=sin(t*.55);
-    if (id>=7) {
+    if (id===11) {
+      const u=.45, v=.728, p=.48+.31*sin(.41*t);
+      const typical=x=>.88-.76/(1+exp(-22*(x-u)));
+      const rel=x=>.12+.76/(1+exp(-44*(x-v)));
+      field((x,y)=>{
+        const z=.16+.07*cos(5*x-.32*t);
+        return bell((y-typical(x))/z)-.93*bell((y-rel(x))/.105);
+      });
+      path(curve(typical),ink,.95,1.3);path(curve(rel),red,1,1.5);
+      for(const [x,k] of [[u,"h"],[v,"c"]]){
+        path([[x,.04],[x,.96]],muted,.6,.9,[3,4]);label(k,x,1.07,ink,"center");
+      }
+      dot([p,typical(p)],ink,3);dot([p,rel(p)],red,3);
+      label("Q",0,-.07,ink,"left");label("γ",1,1.07,red,"right");
+    } else if (id===12) {
+      const a=.25+.14*sin(.38*t);
+      const l=y=>.5-.46*y, r=y=>1-l(y);
+      field((x,y)=>{
+        const w=(x-.5)/(.04+.45*y);
+        const density=bell(1.6*w)*(.7+.29*cos(7*y-.53*t));
+        return y<a?-density:density;
+      });
+      path([[.04,1],[.5,0],[.96,1],[.04,1]],ink,.9,1.3);
+      for(let j=1;j<7;j++)path([[.5,0],[.04+.92*j/7,1]],ink,.25);
+      path([[l(a),a],[r(a),a]],red,1,2);dot([l(a),a]);dot([r(a),a]);
+      label("hᵈ",r(a)+.055,a,red,"left");label("T",.04,.86,ink,"left");
+    } else if (id===13) {
+      const p=.5+.42*sin(.42*t);
+      field((x,y)=>{
+        const k=(y-.08)/(.025+.82*x);
+        return .86*bell(2.1*(k-.52))*(.86+.14*cos(13*x-.5*t));
+      });
+      for(let j=1;j<=6;j++){
+        const f=x=>.08+.82*j*x/6;
+        path(curve(f),j===1?red:ink,j===1?1:.62,j===1?1.7:1);
+        dot([p,f(p)],j===1?red:ink,j===1?3.1:2);
+      }
+      label("log λⱼ",0,-.065,ink,"left");label("Hₜ",1,1.07,red,"right");
+    } else if (id>=7 && id<=10) {
       window.shortPlate(id-6,t,{aspect,field,path,dot,label,ink,muted,red,hero:true});
     } else if (id===1) {
       const lo=x=>boundary(lower,x), hi=x=>boundary(upper,x);

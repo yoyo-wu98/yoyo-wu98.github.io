@@ -21,10 +21,10 @@ window.POSTERS = (() => {
     {
       title:["Fixed-Step Gradient Descent Minimax Recovery: Reversed Gram Cones, Finite-Horizon Chain 2 to 201, and an Unconditional Asymptotic Window [0.5317, 0.53691]","固定步长梯度下降的极小极大恢复：反序 Gram 锥、2 至 201 的有限时域链与无条件渐近窗口 [0.5317, 0.53691]"],
       question:["Can a gradient history beat the final iterate?","梯度记录能否改进末次迭代？"],
-      setup:[m`Take $N$ steps of size $2/(1+q)$ on a 1-smooth, $q$-strongly convex objective, $0<q<1$. Start within one unit of the minimizer. No terminal query. Let $h_*$ be the least feasible reversed Gram parameter.$$h=\frac{1-q}{1+q},\quad c_N=N(1-h_*(N))$$`,
-        m`对 1 光滑、$q$ 强凸的目标，以 $2/(1+q)$ 走 $N$ 步，$0<q<1$。初始距离至多为 1，不额外查询终点。令 $h_*$ 是反序 Gram 锥的最小可行参数。$$h=\frac{1-q}{1+q},\quad c_N=N(1-h_*(N))$$`],
+      setup:[m`Take $N$ steps of size $2/(1+q)$ on a 1-smooth, $q$-strongly convex objective, $0\lt q<1$. Start within one unit of the minimizer. No terminal query. Let $h_*$ be the least feasible reversed Gram parameter.$$h=\frac{1-q}{1+q},\quad c_N=N(1-h_*(N))$$`,
+        m`对 1 光滑、$q$ 强凸的目标，以 $2/(1+q)$ 走 $N$ 步，$0\lt q<1$。初始距离至多为 1，不额外查询终点。令 $h_*$ 是反序 Gram 锥的最小可行参数。$$h=\frac{1-q}{1+q},\quad c_N=N(1-h_*(N))$$`],
       results:[
-        ["chain","2.2",m`The thresholds strictly increase: $h_*(2)<\cdots<h_*(201)$. The supplied rational seed satisfies $0<h_*(14)-H_{14}<10^{-300}$.`,m`阈值严格递增：$h_*(2)<\cdots<h_*(201)$。有理种子满足 $0<h_*(14)-H_{14}<10^{-300}$。`],
+        ["chain","2.2",m`The thresholds strictly increase: $h_*(2)<\cdots\lt h_*(201)$. The supplied rational seed satisfies $0\lt h_*(14)-H_{14}<10^{-300}$.`,m`阈值严格递增：$h_*(2)<\cdots\lt h_*(201)$。有理种子满足 $0\lt h_*(14)-H_{14}<10^{-300}$。`],
         ["window","3.7",m`For sufficiently large $N$, the cone is feasible at $e^{-0.5317/N}$. For any fixed $a>53691/53170$, eventually $h_*(\lceil aN\rceil)>h_*(N)$.`,m`充分大的 $N$ 下，锥在 $e^{-0.5317/N}$ 处可行。固定 $a>53691/53170$，最终有 $h_*(\lceil aN\rceil)>h_*(N)$。`]
       ],
       proof:["Reverse the Gram matrix → rational separation → continuous flux bound → guarded sampling.","反序 Gram 矩阵 → 有理分离 → 连续通量界 → 带保护项的采样。"],
@@ -70,8 +70,8 @@ window.POSTERS = (() => {
       results:[
         ["cost","2.5",m`For $n\ge2$ states, the sharp worst-case number of posterior atoms attaining the maximal residual image for every reading simultaneously is $2n-2$.`,
           m`对 $n\ge2$ 个状态，同时实现所有线性读取的最大残余像，最坏情形下所需后验原子数恰为 $2n-2$。`],
-        ["price","3.4",m`For odd $h\ge3$ and an interior prior, identification at every feasible $r$ holds iff there is at most one interior contact or exactly two $x<1-1/h<y$ with $y=(h-1)(1-x)$.`,
-          m`对奇数 $h\ge3$ 和内点先验，所有可行 $r$ 下都能识别比例，当且仅当内部接触点至多一个，或恰有两个 $x<1-1/h<y$ 且 $y=(h-1)(1-x)$。`]
+        ["price","3.4",m`For odd $h\ge3$ and an interior prior, identification at every feasible $r$ holds iff there is at most one interior contact or exactly two $x<1-1/h\lt y$ with $y=(h-1)(1-x)$.`,
+          m`对奇数 $h\ge3$ 和内点先验，所有可行 $r$ 下都能识别比例，当且仅当内部接触点至多一个，或恰有两个 $x<1-1/h\lt y$ 且 $y=(h-1)(1-x)$。`]
       ],
       proof:["Support graph → range decomposition → contact constraints → three-atom endpoint test.","支撑图 → 像空间分解 → 接触约束 → 三原子端点检验。"],
       rows:[["$(h,t,r)$","(3, 1/2, 1/6)"],["{0, 1/3, 2/3, 1}","[0, 1/4]"],["{0, 3/5, 4/5, 1}","{1/12}"]],
@@ -126,7 +126,7 @@ window.POSTERS = (() => {
       diagram:["Rotating increments contract toward the fixed point","旋转增量向不动点收缩"],
       results:[
         ["s3:two","2.1",m`With a different refresh law and $c=4/5$, peaks through step 42 occur only at 1 and 42.`,m`改用另一刷新分布且 $c=4/5$ 时，前 42 步仅在第 1 和 42 步达峰。`,"Prop."],
-        ["s3:spiral","3.1",m`For $0<c<0.1$, all orbits converge. From uniform start, at most countably many retentions escape the infinite extrema conclusion.`,m`当 $0<c<0.1$ 时，所有轨道都收敛。从均匀分布出发，除至多可数个保留率外均有无穷多个严格极值。`]
+        ["s3:spiral","3.1",m`For $0\lt c<0.1$, all orbits converge. From uniform start, at most countably many retentions escape the infinite extrema conclusion.`,m`当 $0\lt c<0.1$ 时，所有轨道都收敛。从均匀分布出发，除至多可数个保留率外均有无穷多个严格极值。`]
       ],
       proof:["Bound the Jacobian on the trapping rectangle. Enclose consecutive increments to certify finite peaks.", "在陷获矩形上估计雅可比矩阵，用相邻增量的区间认证有限峰值。"],
       rows:[["c","0.05, 0.09"],["min · t","33, 98"],["max · t","65, 131"]]
@@ -142,6 +142,49 @@ window.POSTERS = (() => {
       ],
       proof:[m`Enclose polynomial ranges and means on $2^{13}$ cells. Lemma 3 gives these bounds on $V'$.`,m`在 $2^{13}$ 个区间包围多项式的值域与均值。引理 3 给出以下 $V'$ 界。`],
       rows:[["h = 0.999","(−2.92, −2.32)"],["h = 0.993","(0.83, 1.07)"],["h = 0.950","(−3.06, −3.04)"]]
+    },
+    {
+      question:["Can the radius look stable while its variance explodes?","半径看似稳定，方差却能发散吗？"],
+      setup:[m`Take isotropic volume on $B_{p_d}^d$, $a=1/p_d\to\infty$, $\gamma=(\log d)/a$, $Q=|X|^2/d$. Compare a typical point with the second moment.`,m`取 $B_{p_d}^d$ 上的各向同性体积测度。令 $a=1/p_d\to\infty$，$\gamma=(\log d)/a$，$Q=|X|^2/d$，比较典型点与二阶矩。`],
+      open:["Which profiles attain both rank edges away from zero information variance?","信息方差远离零时，哪些轮廓能达到两条秩边界？"],
+      diagram:["Two transition windows, typical radius before mean square","典型半径与均方集中依次发生的两个过渡窗口"],
+      results:[
+        ["2.1","2.1",m`If $ca-\log d\to b$, then $\mathrm{Var}(Q)\to3e^b/\sqrt5$.`,m`若 $ca-\log d\to b$，则 $\mathrm{Var}(Q)\to3e^b/\sqrt5$。`],
+        ["2.2","2.2",m`$Q-\Phi((\log d-ha)/(2\sqrt{a/3}))\to0$ in probability.`,m`$Q-\Phi((\log d-ha)/(2\sqrt{a/3}))$ 依概率趋于零。`],
+        ["2.4","2.4",m`For limiting $0<\gamma\lt h$, the ordered shares converge in law to $\mathrm{PD}((r-1)/2,0)$ where $r-1-\log r=\gamma$, $r>1$.`,m`当极限 $0<\gamma\lt h$ 时，有序份额依分布收敛至 $\mathrm{PD}((r-1)/2,0)$，其中 $r-1-\log r=\gamma$，$r>1$。`],
+        ["5.1","5.1",m`The local lower excess is asymptotic to $v^2/P_m^2$. A shifted ray misses it for finite $m>d$.`,m`局部下边界增量渐近等于 $v^2/P_m^2$。有限 $m>d$ 时平移射线达不到它。`]
+      ],
+      proof:["Separate the gamma normalizer from the extremes. Size bias locates the typical window; a weighted projection identifies the local rank edge.","分离伽马归一化因子与极值。尺寸偏倚定位典型窗口，加权投影确定局部秩边界。"],
+      rows:[["h","2 − log 3"],["c","log(5⁵/3⁶)"],["m crit","2.19148788395…"]],
+      qualifier:["The certificate checks finite identities and examples, not the limiting laws.","证书核对有限恒等式和例子，不代替极限证明。"]
+    },
+    {
+      question:["At what scale does a knot first beat a plateau?","折点在哪个尺度上首次优于平台？"],
+      setup:[m`Fix $1\lt p<\infty$, $\gamma=1/p$. Write $x$ for information variance per dimension and set $s=d^{3/2}x$. In the body problem whiten before measuring $S=\mathrm{Var}(|X|^2)/d$.`,m`固定 $1\lt p<\infty$，令 $\gamma=1/p$。以 $x$ 表示每维信息方差，置 $s=d^{3/2}x$。凸体问题先白化，再计算 $S=\mathrm{Var}(|X|^2)/d$。`],
+      open:["How small can the dimension threshold be for each power?","对每个幂次，保证唯一切换的维数门槛可以多低？"],
+      diagram:["A vertex cut removes a homothetic simplex","顶角切割移去一个位似单纯形"],
+      results:[
+        ["sw","2.1",m`Eventually there is one switch. Minimize $s^2 R_L+2L/\gamma$ over $L\ge0$. Its minimizer leaves zero at $s_*=\sqrt{2/(-\gamma R'_0)}$.`,m`充分高维时切换唯一。在 $L\ge0$ 上最小化 $s^2 R_L+2L/\gamma$，最优折点越过 $s_*=\sqrt{2/(-\gamma R'_0)}$ 后离开零。`],
+        ["simplex","4.1",m`Locally $G-S(K)\asymp_d\delta(K)$, controlling $(D(K)-1)^d$. The exponent is sharp.`,m`局部有 $G-S(K)\asymp_d\delta(K)$，可控制 $(D(K)-1)^d$，幂次最优。`],
+        ["cube","6.1",m`The cube layer $L(v)=4v(1-v\psi_1(1+v))$ increases from zero to two.`,m`立方体边界层 $L(v)=4v(1-v\psi_1(1+v))$ 从零严格增至二。`]
+      ],
+      proof:["Match the information constraint before comparing knots. On simplex faces, remove affine directions and quantify the remaining mass.","比较折点前先匹配信息约束。在单纯形各面消去仿射方向，再估计剩余质量。"],
+      rows:[["d","8,000"],["roots / knots","12 / 24"],["max |ΔA/L|","< 10⁻⁵⁵"]],
+      qualifier:["Finite regression only; the analytic argument establishes eventual uniqueness.","有限回归仅作核对，最终唯一性由解析论证给出。"]
+    },
+    {
+      question:["What survives repeated refitting and filtering?","反复重拟合和筛选后，还能保留什么？"],
+      setup:[m`Known zero mean, fixed rank $r$, predictable $0\le a_t\le1$, $n_t\ge r$. The clock is $H_t=\sum_{s\le t}a_s^2/n_s$. Separately, test $B$ proposals of prevalence $B^{-\beta}$.`,m`已知零均值，维数 $r$ 固定，$0\le a_t\le1$ 与 $n_t\ge r$ 可预测。以 $H_t=\sum_{s\le t}a_s^2/n_s$ 计时。另考察 $B$ 个真样本率为 $B^{-\beta}$ 的提议。`],
+      open:["How much can adaptive allocation gain under a hard cap on test calls?","复测总次数有硬上限时，自适应分配能带来多大增益？"],
+      diagram:["Asymptotic slopes of the ordered log spectrum","有序对数谱的渐近斜率"],
+      results:[
+        ["R1c","R1c",m`Finite energy preserves positive definiteness almost surely. At infinite energy, $\lambda_1/\mathrm{tr}(S_t)\to1$ and $S_t\to0$. Vanishing energy increments give rates $-j$.`,m`能量有限时极限几乎必然正定。能量无穷时 $\lambda_1/\mathrm{tr}(S_t)\to1$ 且 $S_t\to0$。单步能量趋零时速率为 $-j$。`],
+        ["R2a","R2a",m`With $0\lt e\lt p\lt u$ and all types present, a hack eventually displaces truth even as mean proxy acceptance rises.`,m`若 $0\lt e\lt p\lt u$ 且三类均存在，投机类型最终挤出真实类型，平均代理通过率却持续上升。`,"Prop."],
+        ["R2c","R2c",m`Mandatory unanimity has threshold $1-\log p/\log e$. A calibrated pass fraction instead reaches the information boundary $1$ with unrestricted retesting.`,m`强制全票通过的阈值是 $1-\log p/\log e$。若不限复测次数，校准通过比例能达到信息边界 $1$。`]
+      ],
+      proof:["Track log principal minors and their martingale fluctuations. For acceptance, bound false survivors before counting true ones.","追踪主子式对数及其鞅波动。分析通过率时先限制假样本幸存数，再计入真样本。"],
+      rows:[["r","fixed"],["tables","6 / 6"],["controls","11 / 11"]],
+      qualifier:["Frozen data test the calculations. The proposal budget does not charge test calls.","冻结数据用于核对计算。提议预算不计复测次数。"]
     }
   ];
 })();

@@ -1,8 +1,8 @@
-// Ten distinct 2D mathematical projection fields:
+// Thirteen distinct 2D mathematical projection fields:
 // Paper 04 (deferral) uses graceful slow-flowing tanh(tx) contours.
 // Papers 01, 02, 03, 05, 06 use pure continuous ASCII probability concentration with slow organic motion.
 (() => {
-  const name = ["volrank", "gram", "w33", "deferral", "simplex", "thinshell", "lattice", "jordan", "spiral", "zonal"][+document.body.dataset.paper - 1];
+  const name = ["volrank", "gram", "w33", "deferral", "simplex", "thinshell", "lattice", "jordan", "spiral", "zonal", "freezing", "simplexswitch", "spectralrsi"][+document.body.dataset.paper - 1];
   const mode = { volrank: 0, thinshell: 1, deferral: 2 }[name];
   window.paperField = { name, mode, draw: mode === undefined ? draw : null };
 
@@ -11,6 +11,29 @@
     const theta = phase * .26 + progress * .28 - .46;
     const ct = cos(theta), st = sin(theta);
     const ox = .035 * sin(phase * .44), oy = .028 * cos(phase * .38);
+
+    if (["freezing","simplexswitch","spectralrsi"].includes(name)) {
+      const breath=sin(.29*phase);
+      renderDensity((x,y,g)=>{
+        const u=ct*(x-ox)+st*(y-oy),v=ct*(y-oy)-st*(x-ox);
+        const cloud=(a,b,s,t)=>exp(-(((u-a)/s)**2+((v-b)/t)**2));
+        let z;
+        if(name==="freezing"){
+          z=cloud(-.34,.12,.43+.07*breath,.44)+.61*cloud(.49,-.27,.34,.26)
+            +.48*cloud(.27,.53+.07*breath,.25,.29)+.19*cloud(0,0,1.2,1.2);
+        }else if(name==="simplexswitch"){
+          z=.43*cloud(0,0,.78,.78);
+          for(let j=0;j<3;j++){
+            const a=j*2*Math.PI/3+.1*breath;
+            z+=.57*cloud(.59*cos(a),.59*sin(a),.42,.42);
+          }
+        }else{
+          z=.87*cloud(0,.09*breath,1.2,.24+.05*breath)+.38*cloud(-.24,0,.82,.66);
+        }
+        return clamp(z*(1+.19*g+.48*drift(u,v,.75)));
+      });
+      return;
+    }
 
     if (["lattice","jordan","spiral","zonal"].includes(name)) {
       renderDensity((x,y,g)=>{

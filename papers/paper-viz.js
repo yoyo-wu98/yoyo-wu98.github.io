@@ -643,6 +643,167 @@
       note:tr("Read right to left as time increases. Vermilion: total. Dashes: degree 2. Dots: degrees 14 and 16. Only Δp is split, with log p and H evaluated at the full density.","时间从右向左推进。朱红实线为总导数，虚线为 2 阶，点线为 14 与 16 阶。只拆分 Δp，log p 与 H 均用完整密度求值。")};
   }
 
+  // Paper 07. The two windows are asymptotic profiles, not finite-size fits.
+  const h0=2-log(3), c0=log(5**5/3**6);
+  function normalCDF(z){
+    const t=1/(1+.2316419*abs(z));
+    const tail=exp(-z*z/2)/sqrt(2*PI)*t*(.319381530+t*(-.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));
+    return z>=0?1-tail:tail;
+  }
+  // m, 1/P_m² (certificate projection), K_m (quadrature of (6a) in log u).
+  const edgeData=[[2.05,.134145242094,644.463606289],[2.1,.134586339037,102.881930699],
+    [2.15,.135040459845,38.6936823],[2.5,.138573399044,5.574254]];
+  function freezing({axes,ink,gray,red,label,line,dot,split},view,{gamma:g,scale:a,borell:m,eps},tr){
+    if(view===0){
+      const q=x=>normalCDF((x-h0)*sqrt(3*a)/2);
+      const b=x=>(c0-x)*a, variance=x=>3*exp(b(x))/sqrt(5);
+      const index=x=>(zero(r=>r-1-log(r)-x,1,3)-1)/2;
+      const ax=axes("γ = log d / a","Q · V/(1+V)",[0,.5,1,1.5,2],[0,.25,.5,.75,1]);
+      for(const [x,k] of [[h0,"h"],[c0,"c"]]){
+        ax.curve([[x,0],[x,1]],gray,1,[3,3]);label(k,ax.X(x)+6,ax.Y(.85),ink);
+      }
+      ax.curve(sample(0,2,320,x=>[x,q(x)]),ink,2);
+      ax.curve(sample(0,2,320,x=>[x,1/(1+1/variance(x))]),red,2);
+      ax.curve(sample(0,h0,100,x=>[x,1-index(x)]),gray,1.5,[5,3]);
+      ax.curve([[g,0],[g,1]],red,1,[2,3]);dot(ax.pt(g,q(g)),ink,4);dot(ax.pt(g,1/(1+1/variance(g))),red,4);
+      const phase=g===0?tr("One spike","单峰独占"):g<h0?"PD("+fix(index(g),3)+", 0)":g<c0?tr("Typical only","仅典型集中"):tr("Mean square","均方集中");
+      return {result:phase+"\nΦ(z) = "+fix(q(g),4)+"\n3 exp(b)/√5 = "+variance(g).toExponential(3),
+        note:tr("Black: typical Q. Red: compressed relative variance V. Dashes: expected sum of squared PD shares, 1 − α, with r − 1 − log r = γ and α = (r − 1)/2. The h and c windows have widths a⁻¹ᐟ² and a⁻¹.",
+          "黑线为典型 Q，红线为压缩后的相对方差。虚线为 PD 份额平方和的期望 1 − α，其中 r − 1 − log r = γ，α = (r − 1)/2。h 与 c 窗口的宽度分别为 a⁻¹ᐟ² 和 a⁻¹。")};
+    }
+    const [,opt,K]=edgeData.find(row=>row[0]===m);
+    const sh=(1-1/m)**4/(4*(1-2/m)),up=4*sqrt(8)/9;
+    const left=axes("log₁₀ v","log₁₀(Vᵣ−1)",[-6,-4,-2],[-14,-7,0],split[0]);
+    for(const [A,k,color,dash] of [[up,.5,ink,[]],[opt,2,red,[]],[sh,2,gray,[4,3]]])
+      left.curve([[-6,Math.log10(A)-6*k],[-2,Math.log10(A)-2*k]],color,1.6,dash);
+    const shift=x=>Math.log10(K)+(m-2)*x;
+    const right=axes("log₁₀ ε","log₁₀ ΔC",[-80,-50,-20],[-40,-20,0,2],split[1]);
+    right.curve([[-80,shift(-80)],[-20,shift(-20)]],red,2);
+    right.mark(eps,shift(eps));
+    return {result:"1/Pₘ² = "+fix(opt,6)+"\nCˢʰ = "+fix(sh,6)+"\nΔC ≈ "+(10**shift(eps)).toExponential(3),
+      note:tr("Dimension two, leading terms only. Black: capped upper edge ∝ √v. Red: projected minimum ∝ v². The dashed shifted ray misses it. Right: the positive correction Kₘ εᵐ⁻² to the shifted coefficient, not an error bound.",
+        "二维首项：黑线为截断射线的上边界，正比于 √v；红线为投影下界，正比于 v²。虚线平移射线达不到下界。右图为平移系数的正修正项 Kₘ εᵐ⁻²，并非误差界。")};
+  }
+
+  // Paper 08. Integrate against exp(−x) dx in log x. Subtract L^γ before
+  // accumulating the variance to avoid cancellation for large knots.
+  function knotRatio(L,g){
+    let a=0,b=0,c=0;
+    for(let u=-25;u<4;u+=.055){
+      const x=exp(u),w=.055*x*exp(-x),v=(L+x)**g-L**g;
+      a+=w*g*x*x*(L+x)**(g-1); b+=w*v; c+=w*v*v;
+    }
+    return (c-b*b)/(a*a);
+  }
+  function cubeLayer(v){
+    let x=1+v,s=0;
+    while(x<16){s+=1/(x*x);x++;}
+    s+=1/x+.5/x**2+1/(6*x**3)-1/(30*x**5)+1/(42*x**7)-1/(30*x**9);
+    return 4*v*(1-v*s);
+  }
+  const knotCache=new Map();
+  function switching({axes,ink,gray,red,dot,split},view,{rootP:p,dim:d,ratio,cut:h,cube:v},tr){
+    if(!view){
+      const g=1/p,M=exp(lg(1+g)),V=exp(lg(1+2*g))-M*M;
+      const slope=(M*M-(3-g)/(1+g)*V)/(g*(1+g)*M)**2;
+      const star=sqrt(2/(g*slope)),s=ratio*star;
+      if(!knotCache.has(p))knotCache.set(p,sample(0,1,181,u=>[4*u*u,knotRatio(4*u*u,g)]));
+      const grid=knotCache.get(p),base=grid[0][1];
+      const profile=grid.map(([L,r])=>[L,s*s*(r-base)+2*L/g]);
+      const objective=L=>s*s*(knotRatio(L,g)-base)+2*L/g;
+      let lo=0,hi=4;
+      for(let i=0;i<29;i++){
+        const x=(2*lo+hi)/3,y=(lo+2*hi)/3;
+        if(objective(x)<objective(y))hi=y;else lo=x;
+      }
+      const knot=ratio<=1?0:(lo+hi)/2, gain=knot?objective(knot):0;
+      const bot=min(-.1,Math.floor(gain*10)/10),top=max(1,Math.ceil(profile.at(-1)[1]));
+      const graph=axes("L","F(L) − F(0)",[0,.25,1,4],[bot,top],undefined,sqrt);
+      graph.curve(profile,ink,1.9);graph.curve([[0,0],[4,0]],gray,1,[3,4]);
+      graph.mark(knot,gain);dot(graph.pt(0,0),red,3);
+      return {result:"s* = "+fix(star,4)+"\nxₛw ≈ "+(star/d**1.5).toExponential(3)+"\nL* ≈ "+fix(knot,5)+"\nΔF ≈ "+fix(gain,5),
+        note:tr("F = s²R(L) + 2L/γ, s = d³ᐟ²x, γ = 1/p. The limiting minimum stays at L = 0 through s*. The √L axis magnifies the origin. Dimension rescales the switch location; the theorem gives no effective minimum dimension.",
+          "F = s²R(L) + 2L/γ，s = d³ᐟ²x，γ = 1/p。直至 s*，极限最小值都在 L = 0 取得。横轴按 √L 放大原点附近。维数决定切换位置的尺度；定理未给出有效起始维数。")};
+    }
+    const C=(d-1)*(d+1)**2*(d+2)*(d+6)/((d+3)*(d+4));
+    const gap=logMass=>Math.log10(C)+logMass;
+    const left=axes("log₁₀ hᵈ","log₁₀ ΔS",[-3*d,-2*d,-d],[-3*d,-d,0],split[0]);
+    left.curve([[-3*d,gap(-3*d)],[-d,gap(-d)]],ink,2);
+    left.mark(d*Math.log10(h),gap(d*Math.log10(h)));
+    const right=axes("d/p","L(v)",[0,4,8,12],[0,1,2],split[1]);
+    right.curve(sample(0,12,140,x=>[x,cubeLayer(x)]),red,2);right.mark(v,cubeLayer(v));
+    const t=v/d,A=t?exp(lg(5*t)+lg(t)-2*lg(3*t)):1.8;
+    return {result:"hᵈ = "+(h**d).toExponential(3)+"\nΔS ∼ "+(C*h**d).toExponential(3)+"\nL(v) = "+fix(cubeLayer(v),4)+(v<=d?"\nS ≈ "+fix(A-1-4*t+(cubeLayer(v)+8*t+8*t*t-4*t*(A-1))/d,5):""),
+      note:tr("Near a simplex, ΔS is comparable to the least relative symmetric difference δ and controls (D−1)ᵈ. Left: leading loss for a vertex cut of mass hᵈ, not an identity δ = hᵈ. Right: cube layer from 0 to 2. The displayed S expansion applies for v ≤ d, with error ≤ 256/d².",
+        "单纯形附近，ΔS 与最小相对对称差 δ 同阶，并控制 (D−1)ᵈ。左图为切去质量 hᵈ 的顶角时的亏量首项，不能据此断言 δ = hᵈ。右图为从 0 趋于 2 的立方体修正。v ≤ d 时显示 S 展开，误差不超过 256/d²。")};
+  }
+
+  // Paper 09. Sample in the current eigenbasis (r=2, n=4). The smaller
+  // eigenvalue follows from log det, avoiding subtraction of close numbers.
+  function spectralPath(q,seed){
+    let rand=seed,H=0,l1=0,l2=0;
+    const uniform=()=>((rand=(Math.imul(1664525,rand)+1013904223)>>>0)+.5)/4294967296;
+    const points=[[0,0,0]];
+    for(let t=1;t<=4096;t++){
+      let u=0,v=0,w=0;
+      for(let k=0;k<4;k++){
+        const r=sqrt(-2*log(uniform())),angle=2*PI*uniform(),x=r*cos(angle),y=r*sin(angle);
+        u+=x*x/4;v+=x*y/4;w+=y*y/4;
+      }
+      const a=t**(-q),A=1+a*(u-1),B=a*v,C=1+a*(w-1),z=exp(l2-l1);
+      H+=a*a/4;
+      const step=log((A+z*C+Math.hypot(A-z*C,2*B*sqrt(z)))/2);
+      l1+=step;l2+=log(A*C-B*B)-step;
+      if(t<100 || t%8===0)points.push([H,l1,l2]);
+    }
+    return points;
+  }
+  function spectral({axes,ink,gray,red,dot,split},view,{decay:q,seed,good:p,bad:e,beta},tr){
+    if(!view){
+      const points=spectralPath(q,seed),[H,l1,l2]=points.at(-1);
+      const bot=Math.floor(min(-2*H,...points.map(r=>r[2]))),top=Math.ceil(max(1,...points.map(r=>r[1])));
+      const g=axes("Hₜ","log λⱼ",[0,+fix(H/2,2),+fix(H+.005,2)],[bot,0,top]);
+      for(const j of [1,2]){
+        if(q<=.5)g.curve([[0,0],[H,-j*H]],gray,1,[3,4]);
+        g.curve(points.map(r=>[r[0],r[j]]),j===1?ink:red,1.4);
+        dot(g.pt(H,points.at(-1)[j]),j===1?ink:red,3);
+      }
+      return {result:"H₄₀₉₆ = "+fix(H,3)+"\nλ₁ / tr S = "+fix(1/(1+exp(l2-l1)),6)+"\n"+(q>.5?tr("Finite · PD limit","能量有限 · 正定极限"):tr("Infinite · trace rank 1","能量无穷 · 迹归一化秩一")),
+        note:tr("One seeded Gaussian trajectory, r = 2, n = 4, aₜ = t⁻ᑫ. For 0 < q ≤ ½ the dashed slopes −1, −2 are asymptotic: both eigenvalues vanish. For q > ½ the limit is almost surely positive definite.",
+          "固定种子的高斯轨迹，r = 2，n = 4，aₜ = t⁻ᑫ。0 < q ≤ ½ 时，虚线斜率 −1、−2 是渐近速率，两特征值都趋于零。q > ½ 时，极限几乎必然正定。")};
+    }
+    const B=10000,critical=1-log(p)/log(e);
+    function success(x){
+      const prevalence=B**(-x);let best=0,calls=0;
+      for(let k=1;k<=120;k++){
+        const u=prevalence*p**k,v=(1-prevalence)*e**k;
+        const value=exp(B*Math.log1p(-v))*(-Math.expm1(B*Math.log1p(-u/(1-v))));
+        if(value>best){best=value;calls=k}
+      }
+      return [best,-Math.expm1(B*Math.log1p(-prevalence)),calls];
+    }
+    const ax=axes("β","Pr(success)",[.1,.5,1,1.4],[0,.5,1],split[0]);
+    const data=sample(.1,1.4,160,x=>[x,...success(x)]);
+    for(const [j,b,col] of [[1,critical,red],[2,1,ink]]){
+      ax.curve(data.map(r=>[r[0],r[j]]),col,1.7);
+      ax.curve([[b,0],[b,1]],col,.8,[2,3]);dot(ax.pt(beta,success(beta)[j-1]),col,3);
+    }
+    const hack=axes("t","qₜ · Zₜ",[0,10,20,30],[0,.5,1],split[1]);
+    const rows=seq(31,t=>{
+      const x=.5*p**t,y=.01,z=.49*e**t;
+      return [t,x/(x+y+z),(x*p+y+z*e)/(x+y+z)];
+    });
+    hack.curve(rows.map(([t,x])=>[t,x]),red,2);
+    hack.curve(rows.map(([t,x,z])=>[t,z]),ink,1.5);
+    const peak=rows.reduce((a,b)=>a[1]>b[1]?a:b);
+    dot(hack.pt(peak[0],peak[1]),red,3);
+    const [s,limit,k]=success(beta);
+    return {result:"β_AND = "+fix(critical,4)+" · β_frac = 1\nAND = "+fix(s,4)+" (k="+k+")\nsup = "+fix(limit,4)+"\nt_peak = "+peak[0],
+      note:tr("Left: B = 10⁴ proposals, prevalence B⁻ᵝ. Red: best common unanimous count k ≤ 120. Black: pass-fraction supremum with unrestricted tests. Dashes mark asymptotic boundaries. Right: truth (red) versus proxy for initial masses .50/.01/.49 and hack acceptance 1.",
+        "左图：提议数 B = 10⁴，真样本率 B⁻ᵝ。红线为共同复测次数 k ≤ 120 时的最优全票规则，黑线为不限复测次数的通过比例规则上确界。虚线为渐近阈值。右图对比真实能力（红）与代理分数，初始质量 .50/.01/.49，投机通过率为 1。")};
+  }
+
+
   window.paperViz=(canvas,id,view,state,tr)=>
-    [volume,recovery,selection,deferral,covariance,shell,interleaving,horizons,rotating,sphere][id-1](plate(canvas),view,state,tr);
+    [volume,recovery,selection,deferral,covariance,shell,interleaving,horizons,rotating,sphere,freezing,switching,spectral][id-1](plate(canvas),view,state,tr);
 })();

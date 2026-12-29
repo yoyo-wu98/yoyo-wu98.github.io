@@ -55,7 +55,7 @@
   async function load(body){
     const id=document.body.dataset.paper;
     const slug=SITE_DATA.papers[+id-1].slug || "paper"+id;
-    const response=await fetch("fulltext/"+slug+".html?v=20261228r16");
+    const response=await fetch("fulltext/"+slug+".html?v=20261229r17");
     if(!response.ok) throw Error("Full text: "+response.status);
     const source=new DOMParser().parseFromString(await response.text(),"text/html");
     const article=source.querySelector(".ft-body");
