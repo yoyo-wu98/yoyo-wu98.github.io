@@ -31,6 +31,241 @@
     return [...sets].map(s => s.split(",").map(Number));
   })();
 
+  // Illustrative geometry. The ID fixes the sample; time only changes the projection.
+  function catalogStudy(key, t, {path, dot, tag, field, ink, muted, red, aspect}) {
+    const n = Number(key.slice(1));
+    let seed = key.charCodeAt(0) * 65537 + n * 171;
+    const random = () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296);
+    const angle = t * .46 + random() * tau;
+    const u = sin(angle), v = cos(angle), sweep = .5 + .42 * u;
+    const stroke = points => path(points, red, 1, 1.65);
+    const line = (a,b,alpha=.22) => path([a,b], ink, alpha, .85);
+    const ring = (x,y,rx,ry,skew=0,count=64) => seq(count+1, i => {
+      const a = i*tau/count;
+      return [x+(rx*cos(a)+skew*sin(a))/aspect, y+ry*sin(a)];
+    });
+    const trace = (f, color=red) => {
+      path(curve(f),color,1,1.65);
+      dot([sweep,f(sweep)], color, 3.3);
+    };
+    const bands = (count, f, focus) => {
+      for (let i=0; i<count; i++) path(f(i),ink,.18+.48*i/count,.9);
+      stroke(f(focus));
+    };
+    const level = (text,x,y) => tag(text,x,y,muted,"center");
+
+    switch (key) {
+      case "f01": case "f02": case "t01": {
+        // Transport a family of ellipses; rotary planes twist, chain joints lock.
+        const count = key==="t01" ? 7 : 19;
+        const frame = i => {
+          const s=i/(count-1), a=tau*s+angle;
+          const cx = .14+.72*s;
+          if(key==="f01") return ring(cx,.5+.13*cos(Math.PI*s),.16+.11*s,.31-.13*s,.13*(2*s-1)+.04*u);
+          if(key==="f02") return ring(cx,.5+.1*sin(a),.12,.29,.19*cos(a));
+          return ring(cx,.5,.13,.24+.11*sin(a),.08*u,8);
+        };
+        const planes=seq(count,frame);
+        for(let j=0;j<planes[0].length-1;j+=key==="t01"?1:8)
+          path(planes.map(plane=>plane[j]),ink,.21,.8);
+        planes.forEach((plane,i)=>path(plane,ink,.18+.48*i/count,.9));
+        stroke(frame(sweep*(count-1)));
+        tag(key==="f01"?"Σ₀":key==="f02"?"Q":"G₁",0,.05);
+        tag(key==="f01"?"Σ₁":key==="f02"?"K":"Gₖ",1,.95,red,"right");
+        break;
+      }
+      case "f03": case "t06": {
+        const edge = .70+.045*v;
+        const top = x => .85-.69*Math.sqrt(max(0,1-((x-.37)/(edge-.37))**2));
+        field((x,y) => y>top(x) && y<.85 ? .4+.45*cos(x*50-y*16+angle) : 0);
+        line([0,.85],[1,.85],.75);
+        path(curve(top));
+        const spike=edge+.13+.085*u;
+        stroke([[spike,.85],[spike,.12]]);
+        dot([spike,.12],red,3);
+        if(key==="t06") trace(x=>.49+.30*cos(13*Math.acos(2*x-1)+angle)*(.35+.65*x));
+        else for(let j=0;j<45;j++){
+          const x=.10+random()*.54;
+          line([x,.85],[x,top(x)],.36);
+        }
+        tag(key==="f03"?"BBP":"Kᵣ",0,.04);
+        break;
+      }
+      case "f04": case "f10": case "t02": {
+        const count=key==="t02"?4:key==="f10"?2:13;
+        const p = i => {
+          const a=tau*i/count+.25*u;
+          return [.5+.34*cos(a),.5+.32*sin(a)+.11*sin(2*a)];
+        };
+        for(let j=0;j<24;j++){
+          const a=j*tau/24;
+          path(seq(80,i=>{
+            const b=a+i*.032+.18*u, r=exp(-i/(key==="f04"?38:94));
+            return [.5+.44*r*cos(b), .5+.4*r*sin(b)+.055*sin(2*b)];
+          }),ink,.26);
+        }
+        stroke(seq(count+1,p));
+        for(let i=0;i<count;i++) dot(p(i),red,3);
+        if(count<=4) level(count===4?"binary16":"I",.5,.5);
+        break;
+      }
+      case "f05": case "t05": case "a06": {
+        // Slices of a cross-polytope, a budget simplex, or a changing lattice basis.
+        const project = (x,y,z) => [.5+.28*x+.16*y+.04*u*z,.5+.11*x-.14*y+.29*z];
+        if(key==="f05"){
+          for(let i=-9;i<=9;i++){
+            const h=i/9,r=1-abs(h);
+            path([project(r,0,h),project(0,r,h),project(-r,0,h),project(0,-r,h),project(r,0,h)],ink,.55);
+          }
+          for(const y of [-1,1]) for(const x of [-1,1]){
+            line(project(x,y,-1),project(x,y,1));
+            for(const z of [-1,1]) line(project(x,y,z),project(-y,x,z));
+          }
+          const h=.6*u,r=1-abs(h);
+          stroke([project(r,0,h),project(0,r,h),project(-r,0,h),project(0,-r,h),project(r,0,h)]);
+        } else if(key==="t05"){
+          const a=[.5,.05], b=[.06,.9], c=[.94,.9], p=[.5+.19*u,.60+.14*v];
+          path([a,b,c,a]);
+          for(let j=0;j<=16;j++){
+            const s=j/16;
+            for(const [x,y] of [[a,b],[b,c],[c,a]]) line(p,[x[0]*s+y[0]*(1-s),x[1]*s+y[1]*(1-s)]);
+          }
+          stroke([a,p,c]); dot(p,red,4);
+        } else {
+          const p=(j,k)=>[.5+.043*(j+.45*k*u),.5+.044*(k-.51*j*u)];
+          for(let j=-7;j<=7;j++){
+            line(p(j,-7),p(j,7)); line(p(-7,j),p(7,j));
+            for(let k=-7;k<=7;k++) dot(p(j,k),abs(k-j)<2?red:ink,1.3);
+          }
+          stroke([p(-7,-7),p(7,7)]);
+        }
+        break;
+      }
+      case "f06": case "f09": case "a03": {
+        const bellAt = x => .86-.72*x*5/(Math.cosh(2.4*x)**2);
+        const law = x => key==="f09" ? bellAt(x) : .90-.78*(1-exp(-x*(3.7+u)));
+        const ticks=key==="a03"?12:24;
+        for(let i=0;i<ticks;i++){
+          const x=i/ticks, y=law(x);
+          line([x,.94],[x,y],.49);
+          if(key==="a03") path([[x,y],[x+1/ticks,y]],ink,.9,1.8);
+        }
+        if(key==="f06") bands(12,i=>curve(x=>.15+.72*x**(1+i/3)),5+3*u);
+        else line([0,.45+.14*u],[1,.45+.14*u],.7);
+        trace(law);
+        tag(key==="a03"?"W":key==="f09"?"sech²":"t",.02,.04);
+        break;
+      }
+      case "f07": case "a04": case "a07": {
+        const fn = (x,i) => {
+          const z=2*x-1;
+          return .5-.38*(key==="a04"?tanh(z*(1+i/1.6)):z/Math.sqrt(z*z+.006+i*.05));
+        };
+        line([0,.5],[1,.5]);line([.5,0],[.5,1]);
+        bands(21,i=>curve(x=>fn(x,i)),sweep*18);
+        if(key==="a07") for(let j=0;j<16;j++){
+          const y=Math.round(12*fn((j+.5)/16,9))/12;
+          path([[j/16,y],[(j+1)/16,y]],ink,1,2.1);
+        }
+        if(key==="a04") for(const y of [.12,.88]) path([[0,y],[1,y]],ink,.55,1,[3,4]);
+        break;
+      }
+      case "f08": case "t03": {
+        const ridge=x=>.51+.24*sin(5*x+u);
+        if(key==="f08"){
+          field((x,y)=>.8*cos(70*(y-ridge(x))**2+4*x+angle)*bell((y-ridge(x))/.31));
+          trace(ridge);
+        } else {
+          const vertices=seq(3,i=>[.5+.35*cos(.3*u+tau*i/3),.5+.39*sin(.3*u+tau*i/3)]);
+          for(const p of vertices){
+            for(let i=0;i<150;i++){
+              const a=random()*tau,r=.083+.015*random()+.01*v;
+              dot([p[0]+r*cos(a)/aspect,p[1]+r*sin(a)],ink,.84);
+            }
+            stroke([p,[.5,.5]]);
+          }
+          path([...vertices,vertices[0]],ink,.58);
+          dot([.5,.5],red,3.8);
+        }
+        break;
+      }
+      case "t04": case "t09": case "a08": {
+        const count=key==="t04"?3:key==="a08"?4:5;
+        const cell=(i,j,k)=>[(i+.5+.66*(j/8-.5))/count,.5+.58*(k/8-.5)+.1*(j/8-.5)+.1*sin(i+angle)];
+        for(let i=0;i<count;i++){
+          for(let j=0;j<=8;j++){
+            line(cell(i,j,0),cell(i,j,8));line(cell(i,0,j),cell(i,8,j));
+            for(let k=0;k<=8;k++){
+              const active=key==="t04"?((j&k)===0):j===k;
+              if(active) dot(cell(i,j,k),ink,1.55);
+            }
+          }
+        }
+        for(const row of key==="t09"?[2,6]:key==="a08"?[0,8]:[4]){
+          const pts=seq(count*2,i=>cell(i>>1,8*(i%2),row));
+          stroke(pts);pts.forEach(p=>dot(p));
+        }
+        break;
+      }
+      case "t07": case "a10": {
+        for(let i=0;i<30;i++){
+          const y=.04+.92*i/29;
+          const side=i<15?-1:1;
+          const x=.5+(key==="t07"?random()-.5:side*(.10+random()*.33))*(.9+.08*u);
+          path([[.5,y],[x,y]],i%6===1?red:ink,.8,1.45);
+          dot([x,y],i%6===1?red:ink,1.8);
+        }
+        line([.5,0],[.5,1],.85);
+        if(key==="t07") stroke([[.42,.09],[.42,.91],[.58,.91],[.58,.09]]);
+        else {tag("bid",0,.04);tag("ask",1,.96,red,"right");}
+        break;
+      }
+      case "t08": case "a09": {
+        const depth=6;
+        const loc=(d,i)=>[(i+.5)/2**d,.065+.865*d/depth];
+        const focus=Math.floor(sweep*2**depth);
+        for(let d=1;d<=depth;d++) for(let i=0;i<2**d;i++){
+          const a=loc(d-1,i>>1), b=loc(d,i);
+          const hit=(focus>>(depth-d))===i;
+          const pts=key==="a09"?[a,[a[0],b[1]-.06],[b[0],b[1]-.06],b]:[a,b];
+          if(hit) stroke(pts); else path(pts,ink,.56,.9);
+          dot(b,hit?red:ink,hit?2.9:1.35);
+        }
+        const y=key==="t08"?.57:.72;
+        path([[0,y],[1,y]],red,.7,1,[3,4]);
+        break;
+      }
+      case "t10": case "a02": {
+        const filter=(x,k)=>{
+          const a=Math.acos(2*x-1);
+          if(key==="a02") return .5-.38*cos(k*a)*(.67+.27*u);
+          return .5-.39*(x===0?(-1)**k:x===1?1:sin((k+1)*a)/((k+1)*sin(a)));
+        };
+        line([0,.5],[1,.5],.72);
+        for(let i=2;i<=12;i++) path(curve(x=>filter(x,i)),ink,.22);
+        trace(x=>filter(x,n+6));
+        tag(key==="a02"?"Tₖ":"Uₖ",.035,.04);
+        break;
+      }
+      case "a01": case "a05": {
+        for(let i=0;i<18;i++){
+          const x=(i+.5)/18;
+          const selected=random()<.28;
+          const y=.5+.24*sin(9*x+angle);
+          const a=[x,.12], b=[x,y], c=[x,.88];
+          line(a,c);dot(a,ink,1.5);dot(c,ink,1.5);
+          if(selected) stroke([a,b]);
+          if(key==="a01") path(ring(x,y,.04,.12,.038*v),selected?red:ink,.8);
+          else dot(b,selected?red:ink,2.7);
+        }
+        path(curve(x=>.5+.24*sin(9*x+angle)),ink,.8);
+        tag(key==="a01"?"K":"KV",0,.01);
+        tag(key==="a01"?"V":"SSM",1,.99,red,"right");
+        break;
+      }
+    }
+  }
+
   function paintThumb(canvas, t) {
     const key = canvas.dataset.thumb;
     const w = canvas.clientWidth, h = canvas.clientHeight;
@@ -95,6 +330,10 @@
       }
     };
 
+    if (/^[fta]\d{2}$/.test(key)) {
+      catalogStudy(key, t + phaseOffset, {path, dot, tag, field, ink, muted, red, aspect});
+      return;
+    }
     const phase = sin(t * .6);
     if (key === "paper-07") {
       const u=.45, v=.728, p=.48+.31*sin(.41*t);
@@ -273,6 +512,11 @@
     }
   }
 
+  let phaseOffset = 0;
+  document.querySelector("#phase")?.addEventListener("input", e => {
+    phaseOffset = Number(e.target.value) * tau / 46;
+    kick();
+  });
   let visible = new Set();
   let observer, frame = 0, last = 0;
 
@@ -299,7 +543,7 @@
   function bind() {
     if (observer) observer.disconnect();
     visible.clear();
-    const list = [...document.querySelectorAll(".home-thumb-canvas")];
+    const list = [...document.querySelectorAll(".home-thumb-canvas, .catalog-canvas")];
     if (!list.length) return;
     observer = new IntersectionObserver(entries => {
       for (const e of entries) {

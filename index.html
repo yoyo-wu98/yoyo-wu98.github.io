@@ -7,21 +7,26 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath stroke='%23b8442a' stroke-width='3' d='M16 2v28M4 9l24 14M4 23L28 9'/%3E%3C/svg%3E">
   <title>Shuang (Yoyo) Wu · Mathematical Research</title>
   <meta name="description" content="Independent research in high-dimensional probability, convex geometry, minimax optimization, polynomial certificates, and information design.">
-  <script src="theme.js?v=20261229r17"></script>
-  <link rel="stylesheet" href="styles.css?v=20261229r17">
+  <script src="theme.js?v=20261230v3"></script>
+  <link rel="stylesheet" href="styles.css?v=20261230v3">
 </head>
 <body id="top">
   <canvas id="ascii-canvas" aria-hidden="true"></canvas>
-  <header class="bar">
+  <header class="bar release-bar">
     <a class="brand" href="#top">Shuang (Yoyo) Wu</a>
     <nav>
       <a href="#papers" data-i18n="papers">Papers</a>
+      <a href="#frontier" data-i18n="frontierNav">Frontier</a>
+      <a href="#atg-theory">ATG</a>
+      <a href="#tools" data-i18n="toolsNav">Tools</a>
       <a href="#short-papers" data-i18n="shortNav">Short</a>
       <a href="#notes" data-i18n="notes">Notes</a>
       <a class="external" href="https://github.com/yoyo-wu98">GitHub</a>
+    </nav>
+    <div class="preferences">
       <button id="lang-toggle" lang="zh-CN">中文</button>
       <button id="theme-toggle"></button>
-    </nav>
+    </div>
   </header>
   <main>
     <section class="hero" aria-labelledby="name">
@@ -31,6 +36,7 @@
         <p class="hero-email"><a href="mailto:wushuang.nji@gmail.com">wushuang.nji@gmail.com</a></p>
         <div class="actions">
           <a class="down" href="#papers" data-i18n="read">View papers</a>
+          <a class="down" href="#tools" data-i18n="openTools">Tools &amp; Engines</a>
         </div>
       </div>
       <div class="plate">
@@ -42,15 +48,35 @@
     </section>
     <div class="reading">
       <section id="papers">
-        <h2 data-i18n="papers">Papers</h2>
+        <h2 data-i18n="core">Core Monographs</h2>
         <ol id="paper-list"></ol>
       </section>
+      <section id="tools">
+        <h2 data-i18n="engines">Production Engines</h2>
+        <p data-i18n="toolsIntro"></p>
+        <div id="installer"></div>
+        <ol id="engine-list"></ol>
+      </section>
+      <section id="frontier">
+        <h2 data-i18n="frontier">Frontier &amp; Nonconvex Theory</h2>
+        <ol id="frontier-list"></ol>
+      </section>
+      <section id="atg-theory">
+        <h2 data-i18n="theory">Arithmetic Tensor Geometry: Theory</h2>
+        <a class="series-link down" href="#atg-applied" data-i18n="seeApplied">Applied &amp; Systems</a>
+        <ol id="theory-list"></ol>
+      </section>
+      <section id="atg-applied">
+        <h2 data-i18n="applied">Arithmetic Tensor Geometry: Applied &amp; Systems</h2>
+        <a class="series-link" href="#atg-theory" data-i18n="seeTheory">Theory ↑</a>
+        <ol id="applied-list"></ol>
+      </section>
       <section id="short-papers">
-        <h2 data-i18n="shortPapers">Short papers</h2>
+        <h2 data-i18n="shortPapers">Short Papers</h2>
         <ol id="short-list"></ol>
       </section>
       <section id="notes">
-        <h2 data-i18n="technical">Technical notes</h2>
+        <h2 data-i18n="technical">Technical Notes</h2>
         <p class="meta" data-i18n="language">Essays in Chinese</p>
         <ol id="note-list"></ol>
       </section>
@@ -60,10 +86,11 @@
       </footer>
     </div>
   </main>
-  <script src="papers-data.js?v=20261229r17"></script>
-  <script src="app.js?v=20261229r17"></script>
-  <script src="short-plates.js?v=20261229r17"></script>
-  <script src="home-thumbs.js?v=20261229r17"></script>
-  <script src="ascii-field.js?v=20261229r17"></script>
+  <script src="papers-data.js?v=20261230v3"></script>
+  <script src="release.js?v=20261230v3"></script>
+  <script src="app.js?v=20261230v3"></script>
+  <script src="short-plates.js?v=20261230v3"></script>
+  <script src="home-thumbs.js?v=20261230v3"></script>
+  <script src="ascii-field.js?v=20261230v3"></script>
 </body>
 </html>
