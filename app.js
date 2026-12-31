@@ -96,7 +96,7 @@
     document.getElementById("tier-index").innerHTML = [1, 2, 3].map(tier => {
       const group = engines.filter(e => e.tier === tier);
       const links = group.map(e =>
-        `<a href="#engine-${e.id.toLowerCase()}"><span>${e.id}</span> ${e.package}</a>`).join("");
+        `<a href="#engine-${e.id.toLowerCase()}"><span>${e.id}</span> ${e.package}${e.mlx ? " + bw_mlx" : ""}</a>`).join("");
       return `<div class="tier-line">${Release.badge(group[0], zh)}<div>${links}</div></div>`;
     }).join("");
     document.getElementById("installer").innerHTML = Release.installer(zh);

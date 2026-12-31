@@ -74,6 +74,38 @@
     </div>`;
   }
 
+  function mlxPanel(mlx, zh, onPaper) {
+    const tr = (en, cn) => zh ? cn : en;
+    const path = (onPaper ? "../" : "") + mlx.chart;
+    const repo = "https://github.com/yoyo-wu98/mathematical-monographs/tree/main/engines/bw_mlx";
+    const command = `python3 -m pip install https://raw.githubusercontent.com/yoyo-wu98/mathematical-monographs/main/wheels/bw_mlx-0.1.0-py3-none-any.whl
+python3 -m bw_mlx generate --model ./local-qwen --prompt "The river" --max-tokens 48`;
+    const labels = [tr("Format", "格式"), tr("Method", "方法"), tr("Disk GB", "磁盘 GB"),
+      tr("Peak Metal GB", "Metal 峰值 GB"), "tok/s", tr("Build s", "构建秒"), "WT2 PPL", "Python PPL"];
+    const body = mlx.rows.map(([format, method, ...values]) =>
+      `<tr><th scope="row">${escape(format)}</th><td>${method === "default" ? tr("default", "默认") : escape(method)}</td>${
+        values.map(v => `<td class="numeric">${escape(v)}</td>`).join("")}</tr>`).join("");
+    return `<section class="track-e" id="mlx-benchmark">
+      <h4>${tr("Native Apple Silicon MLX 4-Bit Hardware Benchmark", "Apple 芯片原生 MLX 4 位硬件实测")} (bw_mlx v0.1.0 · M4 Pro Metal)</h4>
+      <a class="chart-link" href="${path}" target="_blank" rel="noopener">
+        <img src="${path}" width="1470" height="1150" alt="${tr("Qwen2.5 3B and 0.5B: BF16 vs native MLX 4-bit", "Qwen2.5 两种规模：BF16 与原生 MLX 4 位对比")}">
+      </a>
+      <div class="tool-table-wrap" tabindex="0">
+        <table style="white-space:normal;font-variant-numeric:tabular-nums">
+          <caption>Qwen2.5-3B · ${tr("Decode and held-out perplexity ↓", "解码速度与留出集困惑度 ↓")}</caption>
+          <thead><tr>${labels.map((v,i) => `<th scope="col" style="padding-inline:4px" class="${i>1?'numeric':''}">${v}</th>`).join("")}</tr></thead>
+          <tbody>${body}</tbody>
+        </table>
+      </div>
+      <p class="track-key">${tr("Peak during generation. Build includes calibration, not load or save. Each domain: 2,040 targets. Default NVFP4 beat bw_fold on both PPL measures; BF16 was best overall.", "峰值取生成阶段。构建含校准，不含加载和保存。每个留出集评估 2,040 个目标词元。NVFP4 默认方案的两项困惑度均低于 bw_fold，BF16 两项均最优。")}</p>
+      <div class="actions"><a class="external" href="${repo}">GitHub · bw_mlx</a></div>
+      <p class="track-key">${tr("Apple Silicon · Python 3.11+. Replace ./local-qwen with a local Qwen2.5 checkpoint. No weights included.", "Apple 芯片 · Python 3.11 及以上。请将 ./local-qwen 替换为本地 Qwen2.5 模型目录。安装包不含权重。")}</p>
+      <div class="tool-example">${copy(command, tr("Copy commands", "复制命令"))}
+        <pre style="white-space:pre-wrap;overflow-wrap:anywhere"><code>${escape(command)}</code></pre>
+      </div>
+    </section>`;
+  }
+
   function benchmark(e, zh, onPaper) {
     const tr = (en, cn) => zh ? cn : en;
     const table = e.benchmark_table;
@@ -91,6 +123,7 @@
         `<td${align(i + 1)}>${cell(v)}</td>`).join("")}</tr>`).join("");
 
     return `<div class="tool-benchmark">
+      ${e.mlx ? mlxPanel(e.mlx, zh, onPaper) : ""}
       ${e.llm_3b_chart ? trackE(e, zh, onPaper) + `<h4 class="cpu-title">${tr(
         "Locked CPU monograph Table 1 · Gaussian rounding error only",
         "锁定的 CPU 专著表 1 · 仅核验高斯数据的舍入误差")}</h4>` : ""}

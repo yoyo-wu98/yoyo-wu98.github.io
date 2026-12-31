@@ -86,7 +86,10 @@
     $("#scope").textContent = read("check");
     if (engine) {
       $("#package").innerHTML = Release.engine(engine, zh, true);
-      if (engine.llm_3b_chart) {
+      if (engine.mlx) {
+        $('[data-i18n="install"]').textContent = tr("MLX benchmarks & setup ↓", "MLX 实测与安装 ↓");
+        $('[data-i18n="use"]').textContent = tr("Native 4-bit decoding and QDQ", "原生 4 位解码与 QDQ 评测");
+      } else if (engine.llm_3b_chart) {
         $('[data-i18n="install"]').textContent = tr("Qwen2.5 results & limits ↓", "Qwen2.5 整模实测与边界 ↓");
         $('[data-i18n="use"]').textContent = tr("Qwen2.5 at 4 bits", "Qwen2.5 的 4 位量化实测");
       }

@@ -1476,8 +1476,20 @@ window.SITE_DATA = {
       "what_changed_zh": "cs_diag 根据样本算出各通道的缩放比例，在舍入前反向调整输入和权重。bw_dkron 用两个小矩阵分组调整通道，省去拟合大矩阵的步骤。",
       "tangible_gain_en": "On Qwen2.5-3B MXFP4 (Track E), cs_diag raised five-task accuracy from 57.39% to 60.65% vs QuaRot (+3.26 percentage points, 6.3 s calibration); bw_dkron cut WikiText-2 perplexity from 12.12 to 9.07 and Python from 4.08 to 3.01 (22.8 s). Separately, across six CPU layers (Track D), FlatQuant took 75.09× as long to calibrate as zero-step Kron at the median, but had lower reconstruction error on both splits in every layer.",
       "tangible_gain_zh": "Track E 中，Qwen2.5-3B 用 MXFP4 量化时，相比 QuaRot，cs_diag 将五项平均准确率从 57.39% 提至 60.65%（+3.26 个百分点，校准 6.3 秒）；bw_dkron 将维基文本困惑度从 12.12 降至 9.07，Python 代码从 4.08 降至 3.01（校准 22.8 秒）。Track D 另测了六层 CPU 校准：FlatQuant 用时是免训练 Kron 的 75.09 倍（逐层比值的中位数），但两组数据上每一层的重建误差都是 FlatQuant 更低。",
-      "gap_en": "This tests quality after simulated rounding (QDQ), not faster inference; the native MLX/CUDA bridge is in development.",
-      "gap_zh": "当前用量化再反量化（QDQ）模拟舍入，测的是质量，尚未验证推理提速，原生 MLX/CUDA 推理接口仍在开发。",
+      "gap_en": "The native Apple Silicon MLX 4-bit runtime (bw_mlx v0.1.0) now ships with M4 Pro measurements. On Qwen2.5-3B, BF16 used 3.1–3.6× as much peak Metal memory as bw_fold, which decoded at 1.7–2.15× the BF16 rate. Affine and MXFP4 had lower perplexity than default MLX 4-bit. NVIDIA CUDA/Blackwell kernels remain future work.",
+      "gap_zh": "Apple 芯片原生 MLX 4 位运行时（bw_mlx v0.1.0）已发布。M4 Pro 实测 Qwen2.5-3B：BF16 的 Metal 峰值内存为 bw_fold 的 3.1–3.6 倍，bw_fold 解码速度为 BF16 的 1.7–2.15 倍。Affine 和 MXFP4 的困惑度均低于 MLX 默认 4 位量化。NVIDIA CUDA/Blackwell 内核尚待开发。",
+      "mlx": {
+        "chart": "assets/charts/bw_mlx_m4pro_bench.svg",
+        "rows": [
+          ["BF16", "—", "6.1719", "6.1859", "18.27", "0.000", "13.7141", "2.3104"],
+          ["MXFP4", "default", "1.6398", "1.7092", "30.91", "1.831", "17.0414", "2.8669"],
+          ["MXFP4", "bw_fold", "1.6398", "1.7095", "39.30", "25.190", "16.8391", "2.8219"],
+          ["Affine", "default", "1.9291", "1.9986", "32.65", "1.724", "15.7811", "2.4879"],
+          ["Affine", "bw_fold", "1.9291", "2.0010", "31.59", "30.353", "15.0649", "2.4174"],
+          ["NVFP4", "default", "1.7363", "1.8057", "41.54", "1.870", "15.7080", "2.5396"],
+          ["NVFP4", "bw_fold", "1.7363", "1.8067", "39.28", "23.736", "15.8629", "2.7087"]
+        ]
+      },
       "llm_3b_chart": "assets/charts/bw_precond_llm3b_bench.svg",
       "llm_table": [
         {
