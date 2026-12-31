@@ -8,8 +8,8 @@
   const content = document.getElementById("tool");
   const toggle = document.getElementById("lang-toggle");
   const labels = {
-    allTools: ["All Tools", "全部工具"], back: ["← All Tools", "← 返回全部工具"],
-    papers: ["Papers", "论文"], frontierNav: ["Frontier", "前沿"], notes: ["Notes", "随笔"]
+    back: ["← All Tools", "← 返回全部工具"],
+    papers: ["Papers", "论文"], toolsNav: ["Tools", "工具"], shortNav: ["Short", "短论文"], notes: ["Notes", "随笔"]
   };
 
   let zh = false;

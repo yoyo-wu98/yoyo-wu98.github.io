@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="360" viewBox="0 0 960 360" role="img" aria-labelledby="title">
+<title id="title">tri_quant: Rounding one projection pair at a time</title>
+<style>@font-face{font-family:Plate;src:url(data:font/woff2;base64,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)} text{font-family:Plate}</style>
+<rect width="960" height="360" fill="#f8f7f4"/>
+<path d="M30 70H930M30 291H930" stroke="#e4e2dc"/>
+<path d="M30 70H84" stroke="#b8442a" stroke-width="3"/>
+<text x="30" y="52" font-size="30" fill="#141517">Rounding one projection pair at a time</text>
+<text x="930" y="50" font-size="19" fill="#b8442a" text-anchor="end">tri_quant</text>
+<rect x="30" y="88" width="204" height="182" fill="#f8f7f4" stroke="#c9c7c1"/>
+<path transform="translate(183 105)" d="M2 1H34V23H2ZM13 1V23M23 1V23M2 12H34" stroke="#5d6169" stroke-width="1.8" fill="none"/>
+<text x="44" y="123" font-size="18" fill="#5d6169">01</text>
+<text x="44" y="166" font-size="21" fill="#141517">Three factors</text>
+<text x="44" y="199" font-size="16" fill="#5d6169">Query · key · value</text>
+<text x="44" y="222" font-size="16" fill="#5d6169">Measure the original</text>
+<text x="44" y="245" font-size="16" fill="#5d6169">matrix product</text>
+<path d="M238 179h19m-6 -5l6 5 -6 5" stroke="#5d6169" fill="none"/>
+<rect x="262" y="88" width="204" height="182" fill="#f7eae4" stroke="#b8442a"/>
+<path transform="translate(415 105)" d="M30 2L3 12L30 22M3 12H35M20 6Q24 12 20 18" stroke="#b8442a" stroke-width="1.8" fill="none"/>
+<text x="276" y="123" font-size="18" fill="#b8442a">02</text>
+<text x="276" y="166" font-size="21" fill="#b8442a">Balance</text>
+<text x="276" y="199" font-size="16" fill="#5d6169">Change coordinates</text>
+<text x="276" y="222" font-size="16" fill="#5d6169">while preserving the</text>
+<text x="276" y="245" font-size="16" fill="#5d6169">unrounded product</text>
+<path d="M470 179h19m-6 -5l6 5 -6 5" stroke="#5d6169" fill="none"/>
+<rect x="494" y="88" width="204" height="182" fill="#f8f7f4" stroke="#c9c7c1"/>
+<path transform="translate(647 105)" d="M0 22H9V16H18V9H27V2H36" stroke="#5d6169" stroke-width="1.8" fill="none"/>
+<text x="508" y="123" font-size="18" fill="#5d6169">03</text>
+<text x="508" y="166" font-size="21" fill="#141517">4-bit rounding</text>
+<text x="508" y="199" font-size="16" fill="#5d6169">Use direct rounding</text>
+<text x="508" y="222" font-size="16" fill="#5d6169">as the RTN reference</text>
+<text x="508" y="245" font-size="16" fill="#5d6169">Swap Q/K or V/O</text>
+<path d="M702 179h19m-6 -5l6 5 -6 5" stroke="#5d6169" fill="none"/>
+<rect x="726" y="88" width="204" height="182" fill="#f8f7f4" stroke="#c9c7c1"/>
+<path transform="translate(879 105)" d="M3 22V12M10 22V4M17 22V15M24 22V8M31 22V2" stroke="#5d6169" stroke-width="1.8" fill="none"/>
+<text x="740" y="123" font-size="18" fill="#5d6169">04</text>
+<text x="740" y="166" font-size="21" fill="#141517">Decoder audit</text>
+<text x="740" y="199" font-size="16" fill="#5d6169">Isolate each pair</text>
+<text x="740" y="222" font-size="16" fill="#5d6169">Hold other layers fixed</text>
+<text x="740" y="245" font-size="16" fill="#5d6169">Compare perplexity</text>
+<text x="30" y="328" font-size="18" fill="#5d6169">A06   /   WikiText-2 · 12 articles</text>
+</svg>

@@ -295,6 +295,32 @@ python3 -m bw_mlx generate --model qwen_nvfp4 --prompt "The river" --max-tokens 
     </div>`;
   }
 
+  function visuals(item, zh) {
+    const slug = item.slug || item.id.toLowerCase();
+    const base = `assets/tools/${slug}`;
+    const tr = (en, cn) => zh ? cn : en;
+    const figure = (src, width, height, caption, arch = false) => {
+      const path = escape("../" + src);
+      return `<figure${arch ? ' class="tool-arch-fig"' : ""}>
+        <figcaption>${caption}</figcaption>
+        <a class="chart-link" href="${path}" target="_blank" rel="noopener">
+          <img src="${path}" width="${width}" height="${height}"${arch ? "" : ' loading="lazy"'}
+            alt="${escape(item.package)} · ${caption}">
+        </a>
+      </figure>`;
+    };
+    const usage = tr("03 / Usage Walkthrough", "03 / 使用流程演示");
+    return `<section class="tool-visuals">
+      <h2>${tr("Principle, Architecture &amp; Usage", "原理演示 · 架构流程 · 使用演示")}</h2>
+      ${figure(base + "_arch.svg", 960, 360, tr("01 / Architecture &amp; Flowchart", "01 / 架构与流程图"), true)}
+      <div class="tool-gif-grid">
+        ${figure(base + "_principle.gif", 840, 460, tr("02 / Principle Animation", "02 / 核心原理演示"))}
+        ${item.demo ? figure(item.demo, 1200, 865, usage) : figure(base + "_usage.gif", 840, 440, usage)}
+      </div>
+      ${item.demo ? `<p class="meta">${tr("Demo with fake data · no real files touched", "模拟数据演示 · 不碰真实文件")}</p>` : ""}
+    </section>`;
+  }
+
   function engine(e, zh, mode = "home") {
     const onPaper = mode === true || mode === "paper";
     const subpage = onPaper || mode === "tool";
@@ -310,6 +336,7 @@ python3 -m bw_mlx generate --model qwen_nvfp4 --prompt "The river" --max-tokens 
 
     return `<article class="engine" aria-label="${escape(tr(e.title, e.title_zh))}">
       ${toolHead(e, zh, { standalone: mode === "tool" })}
+      ${mode === "tool" ? visuals(e, zh) : ""}
       ${summary(e, zh)}
       ${subpage ? results : `
         <details class="tool-bench-details" id="bench-${slug}"${e.id === "F01" ? " open" : ""}>
@@ -356,13 +383,10 @@ python3 -m bw_mlx generate --model qwen_nvfp4 --prompt "The river" --max-tokens 
     return `<article class="engine utility-entry" id="${u.slug}" aria-label="${escape(tr(u.title_en, u.title_zh))}">
       ${toolHead(u, zh, { mark: prefix + u.mark, standalone: subpage })}
       <p class="utility-tagline">${escape(tr(u.tagline_en, u.tagline_zh))}</p>
+      ${subpage === true ? visuals(u, zh) : ""}
       ${summary(u, zh, fields)}
       <details class="tool-bench-details" id="bench-${u.slug}" open>
-        <summary>${tr("Demo & screenshots", "演示与界面预览")}</summary>
-        <figure class="prune-demo">
-          ${image(u.demo, tr("Prune disk usage and chat history", "Prune 磁盘占用与历史对话"))}
-          <figcaption>${tr("Demo with fake data · no real files touched", "模拟数据演示 · 不碰真实文件")}</figcaption>
-        </figure>
+        <summary>${tr("Screenshots", "界面预览")}</summary>
         <div class="prune-gallery">
           ${u.previews.map((src, i) => `<figure>
             ${image(src, captions[i])}

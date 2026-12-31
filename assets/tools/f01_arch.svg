@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="360" viewBox="0 0 960 360" role="img" aria-labelledby="title">
+<title id="title">bw_precond + bw_mlx: Four-bit scale selection</title>
+<style>@font-face{font-family:Plate;src:url(data:font/woff2;base64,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)} text{font-family:Plate}</style>
+<rect width="960" height="360" fill="#f8f7f4"/>
+<path d="M30 70H930M30 291H930" stroke="#e4e2dc"/>
+<path d="M30 70H84" stroke="#b8442a" stroke-width="3"/>
+<text x="30" y="52" font-size="30" fill="#141517">Four-bit scale selection</text>
+<text x="930" y="50" font-size="19" fill="#b8442a" text-anchor="end">bw_precond + bw_mlx</text>
+<rect x="30" y="88" width="204" height="182" fill="#f8f7f4" stroke="#c9c7c1"/>
+<path transform="translate(183 105)" d="M0 13Q5 -8 10 13T20 13T30 13T36 13" stroke="#5d6169" stroke-width="1.8" fill="none"/>
+<text x="44" y="123" font-size="18" fill="#5d6169">01</text>
+<text x="44" y="166" font-size="21" fill="#141517">Calibration</text>
+<text x="44" y="199" font-size="16" fill="#5d6169">Layer activations</text>
+<text x="44" y="222" font-size="16" fill="#5d6169">cs_diag / bw_dkron</text>
+<text x="44" y="245" font-size="16" fill="#5d6169">Balance before rounding</text>
+<path d="M238 179h19m-6 -5l6 5 -6 5" stroke="#5d6169" fill="none"/>
+<rect x="262" y="88" width="204" height="182" fill="#f7eae4" stroke="#b8442a"/>
+<path transform="translate(415 105)" d="M0 22H9V16H18V9H27V2H36" stroke="#b8442a" stroke-width="1.8" fill="none"/>
+<text x="276" y="123" font-size="18" fill="#b8442a">02</text>
+<text x="276" y="166" font-size="21" fill="#b8442a">Discrete search</text>
+<text x="276" y="199" font-size="16" fill="#5d6169">NVFP4 · E4M3</text>
+<text x="276" y="222" font-size="16" fill="#5d6169">MXFP4 · E8M0</text>
+<text x="276" y="245" font-size="16" fill="#5d6169">Max kappa = 1.0</text>
+<path d="M470 179h19m-6 -5l6 5 -6 5" stroke="#5d6169" fill="none"/>
+<rect x="494" y="88" width="204" height="182" fill="#f8f7f4" stroke="#c9c7c1"/>
+<path transform="translate(647 105)" d="M2 1H34V23H2ZM13 1V23M23 1V23M2 12H34" stroke="#5d6169" stroke-width="1.8" fill="none"/>
+<text x="508" y="123" font-size="18" fill="#5d6169">03</text>
+<text x="508" y="166" font-size="21" fill="#141517">MLX packing</text>
+<text x="508" y="199" font-size="16" fill="#5d6169">Native 4-bit blocks</text>
+<text x="508" y="222" font-size="16" fill="#5d6169">16 or 32 weights</text>
+<text x="508" y="245" font-size="16" fill="#5d6169">One scale per block</text>
+<path d="M702 179h19m-6 -5l6 5 -6 5" stroke="#5d6169" fill="none"/>
+<rect x="726" y="88" width="204" height="182" fill="#f8f7f4" stroke="#c9c7c1"/>
+<path transform="translate(879 105)" d="M0 12H34M25 3L34 12L25 21M6 4V20" stroke="#5d6169" stroke-width="1.8" fill="none"/>
+<text x="740" y="123" font-size="18" fill="#5d6169">04</text>
+<text x="740" y="166" font-size="21" fill="#141517">Decode</text>
+<text x="740" y="199" font-size="16" fill="#5d6169">Zero extra FLOPs</text>
+<text x="740" y="222" font-size="16" fill="#5d6169">1.71 to 2.00 GB peak</text>
+<text x="740" y="245" font-size="16" fill="#5d6169">1.67× to 2.15× vs BF16¹</text>
+<text x="30" y="328" font-size="18" fill="#5d6169">F01   /   Qwen2.5-3B · M4 Pro   /   ¹ Paired NVFP4 run to fastest bw_fold run</text>
+</svg>

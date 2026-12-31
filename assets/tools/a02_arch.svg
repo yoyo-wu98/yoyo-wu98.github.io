@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="360" viewBox="0 0 960 360" role="img" aria-labelledby="title">
+<title id="title">cheby_muon: Filtering a noisy matrix step</title>
+<style>@font-face{font-family:Plate;src:url(data:font/woff2;base64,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)} text{font-family:Plate}</style>
+<rect width="960" height="360" fill="#f8f7f4"/>
+<path d="M30 70H930M30 291H930" stroke="#e4e2dc"/>
+<path d="M30 70H84" stroke="#b8442a" stroke-width="3"/>
+<text x="30" y="52" font-size="30" fill="#141517">Filtering a noisy matrix step</text>
+<text x="930" y="50" font-size="19" fill="#b8442a" text-anchor="end">cheby_muon</text>
+<rect x="30" y="88" width="157" height="182" fill="#f8f7f4" stroke="#c9c7c1"/>
+<path transform="translate(136 105)" d="M2 1H34V23H2ZM13 1V23M23 1V23M2 12H34" stroke="#5d6169" stroke-width="1.8" fill="none"/>
+<text x="44" y="123" font-size="18" fill="#5d6169">01</text>
+<text x="44" y="166" font-size="21" fill="#141517">Mini-batch</text>
+<text x="44" y="199" font-size="16" fill="#5d6169">Sample a batch</text>
+<text x="44" y="222" font-size="16" fill="#5d6169">at fixed model</text>
+<text x="44" y="245" font-size="16" fill="#5d6169">parameters</text>
+<path d="M191 179h19m-6 -5l6 5 -6 5" stroke="#5d6169" fill="none"/>
+<rect x="215" y="88" width="157" height="182" fill="#f8f7f4" stroke="#c9c7c1"/>
+<path transform="translate(321 105)" d="M0 12H13L24 3H36M13 12L24 21H36" stroke="#5d6169" stroke-width="1.8" fill="none"/>
+<text x="229" y="123" font-size="18" fill="#5d6169">02</text>
+<text x="229" y="166" font-size="21" fill="#141517">Split</text>
+<text x="229" y="199" font-size="16" fill="#5d6169">Two halves</text>
+<text x="229" y="222" font-size="16" fill="#5d6169">Two gradients</text>
+<text x="229" y="245" font-size="16" fill="#5d6169">G1 and G2</text>
+<path d="M376 179h19m-6 -5l6 5 -6 5" stroke="#5d6169" fill="none"/>
+<rect x="400" y="88" width="157" height="182" fill="#f8f7f4" stroke="#c9c7c1"/>
+<path transform="translate(506 105)" d="M30 2L3 12L30 22M3 12H35M20 6Q24 12 20 18" stroke="#5d6169" stroke-width="1.8" fill="none"/>
+<text x="414" y="123" font-size="18" fill="#5d6169">03</text>
+<text x="414" y="166" font-size="21" fill="#141517">Divergence</text>
+<text x="414" y="199" font-size="16" fill="#5d6169">Estimate noise</text>
+<text x="414" y="222" font-size="16" fill="#5d6169">from the split</text>
+<text x="414" y="245" font-size="16" fill="#5d6169">difference</text>
+<path d="M561 179h19m-6 -5l6 5 -6 5" stroke="#5d6169" fill="none"/>
+<rect x="585" y="88" width="157" height="182" fill="#f7eae4" stroke="#b8442a"/>
+<path transform="translate(691 105)" d="M0 13Q5 -8 10 13T20 13T30 13T36 13" stroke="#b8442a" stroke-width="1.8" fill="none"/>
+<text x="599" y="123" font-size="18" fill="#b8442a">04</text>
+<text x="599" y="166" font-size="21" fill="#b8442a">Chebyshev</text>
+<text x="599" y="199" font-size="16" fill="#5d6169">Damp noise</text>
+<text x="599" y="222" font-size="16" fill="#5d6169">with a polynomial</text>
+<text x="599" y="245" font-size="16" fill="#5d6169">filter</text>
+<path d="M746 179h19m-6 -5l6 5 -6 5" stroke="#5d6169" fill="none"/>
+<rect x="770" y="88" width="157" height="182" fill="#f8f7f4" stroke="#c9c7c1"/>
+<path transform="translate(876 105)" d="M0 12H34M25 3L34 12L25 21M6 4V20" stroke="#5d6169" stroke-width="1.8" fill="none"/>
+<text x="784" y="123" font-size="18" fill="#5d6169">05</text>
+<text x="784" y="166" font-size="21" fill="#141517">Muon step</text>
+<text x="784" y="199" font-size="16" fill="#5d6169">Polar step for</text>
+<text x="784" y="222" font-size="16" fill="#5d6169">orthogonalization</text>
+<text x="784" y="245" font-size="16" fill="#5d6169">Matrix update</text>
+<text x="30" y="328" font-size="18" fill="#5d6169">A02   /   Quadratic D · noisy C0</text>
+</svg>

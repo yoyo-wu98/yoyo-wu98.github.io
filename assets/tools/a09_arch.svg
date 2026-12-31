@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="360" viewBox="0 0 960 360" role="img" aria-labelledby="title">
+<title id="title">ultrametric_router: Prefix reads and expert routing</title>
+<style>@font-face{font-family:Plate;src:url(data:font/woff2;base64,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)} text{font-family:Plate}</style>
+<rect width="960" height="360" fill="#f8f7f4"/>
+<path d="M30 70H930M30 291H930" stroke="#e4e2dc"/>
+<path d="M30 70H84" stroke="#b8442a" stroke-width="3"/>
+<text x="30" y="52" font-size="30" fill="#141517">Prefix reads and expert routing</text>
+<text x="930" y="50" font-size="19" fill="#b8442a" text-anchor="end">ultrametric_router</text>
+<rect x="30" y="88" width="204" height="182" fill="#f8f7f4" stroke="#c9c7c1"/>
+<path transform="translate(183 105)" d="M2 4H5M10 4H34M2 12H5M10 12H29M2 20H5M10 20H24" stroke="#5d6169" stroke-width="1.8" fill="none"/>
+<text x="44" y="123" font-size="18" fill="#5d6169">01</text>
+<text x="44" y="166" font-size="21" fill="#141517">Two studies</text>
+<text x="44" y="199" font-size="16" fill="#5d6169">A · attention queries</text>
+<text x="44" y="222" font-size="16" fill="#5d6169">B · token assignment</text>
+<text x="44" y="245" font-size="16" fill="#5d6169">Separate experiments</text>
+<path d="M238 179h19m-6 -5l6 5 -6 5" stroke="#5d6169" fill="none"/>
+<rect x="262" y="88" width="204" height="182" fill="#f8f7f4" stroke="#c9c7c1"/>
+<path transform="translate(415 105)" d="M0 12H13L24 3H36M13 12L24 21H36" stroke="#5d6169" stroke-width="1.8" fill="none"/>
+<text x="276" y="123" font-size="18" fill="#5d6169">02</text>
+<text x="276" y="166" font-size="21" fill="#141517">Binary tree</text>
+<text x="276" y="199" font-size="16" fill="#5d6169">A · prefix index</text>
+<text x="276" y="222" font-size="16" fill="#5d6169">B · hierarchy of</text>
+<text x="276" y="245" font-size="16" fill="#5d6169">candidate experts</text>
+<path d="M470 179h19m-6 -5l6 5 -6 5" stroke="#5d6169" fill="none"/>
+<rect x="494" y="88" width="204" height="182" fill="#f7eae4" stroke="#b8442a"/>
+<path transform="translate(647 105)" d="M0 22H9V16H18V9H27V2H36" stroke="#b8442a" stroke-width="1.8" fill="none"/>
+<text x="508" y="123" font-size="18" fill="#b8442a">03</text>
+<text x="508" y="166" font-size="21" fill="#b8442a">Routing policy</text>
+<text x="508" y="199" font-size="16" fill="#5d6169">A · fixed or adaptive cut</text>
+<text x="508" y="222" font-size="16" fill="#5d6169">B · vary the number</text>
+<text x="508" y="245" font-size="16" fill="#5d6169">of feedback steps</text>
+<path d="M702 179h19m-6 -5l6 5 -6 5" stroke="#5d6169" fill="none"/>
+<rect x="726" y="88" width="204" height="182" fill="#f8f7f4" stroke="#c9c7c1"/>
+<path transform="translate(879 105)" d="M3 22V12M10 22V4M17 22V15M24 22V8M31 22V2" stroke="#5d6169" stroke-width="1.8" fill="none"/>
+<text x="740" y="123" font-size="18" fill="#5d6169">04</text>
+<text x="740" y="166" font-size="21" fill="#141517">Diagnostics</text>
+<text x="740" y="199" font-size="16" fill="#5d6169">A · head MSE and cost</text>
+<text x="740" y="222" font-size="16" fill="#5d6169">B · variation in load</text>
+<text x="740" y="245" font-size="16" fill="#5d6169">vs direct assignment</text>
+<text x="30" y="328" font-size="18" fill="#5d6169">A09   /   Study A · 64 reads / Study B · load variation</text>
+</svg>

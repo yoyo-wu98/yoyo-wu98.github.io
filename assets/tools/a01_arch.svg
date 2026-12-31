@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="360" viewBox="0 0 960 360" role="img" aria-labelledby="title">
+<title id="title">kv_geom_cache: Key geometry and value ranges</title>
+<style>@font-face{font-family:Plate;src:url(data:font/woff2;base64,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)} text{font-family:Plate}</style>
+<rect width="960" height="360" fill="#f8f7f4"/>
+<path d="M30 70H930M30 291H930" stroke="#e4e2dc"/>
+<path d="M30 70H84" stroke="#b8442a" stroke-width="3"/>
+<text x="30" y="52" font-size="30" fill="#141517">Key geometry and value ranges</text>
+<text x="930" y="50" font-size="19" fill="#b8442a" text-anchor="end">kv_geom_cache</text>
+<rect x="30" y="88" width="204" height="182" fill="#f8f7f4" stroke="#c9c7c1"/>
+<path transform="translate(183 105)" d="M2 1H34V23H2ZM13 1V23M23 1V23M2 12H34" stroke="#5d6169" stroke-width="1.8" fill="none"/>
+<text x="44" y="123" font-size="18" fill="#5d6169">01</text>
+<text x="44" y="166" font-size="21" fill="#141517">KV stream</text>
+<text x="44" y="199" font-size="16" fill="#5d6169">8,192 tokens</text>
+<text x="44" y="222" font-size="16" fill="#5d6169">Keys and values</text>
+<text x="44" y="245" font-size="16" fill="#5d6169">Reference attention</text>
+<path d="M238 179h19m-6 -5l6 5 -6 5" stroke="#5d6169" fill="none"/>
+<rect x="262" y="88" width="204" height="182" fill="#f7eae4" stroke="#b8442a"/>
+<path transform="translate(415 105)" d="M0 13Q5 -8 10 13T20 13T30 13T36 13" stroke="#b8442a" stroke-width="1.8" fill="none"/>
+<text x="276" y="123" font-size="18" fill="#b8442a">02</text>
+<text x="276" y="166" font-size="21" fill="#b8442a">Key geometry</text>
+<text x="276" y="199" font-size="16" fill="#5d6169">Fit channel scales</text>
+<text x="276" y="222" font-size="16" fill="#5d6169">Rescale keys before</text>
+<text x="276" y="245" font-size="16" fill="#5d6169">group quantization</text>
+<path d="M470 179h19m-6 -5l6 5 -6 5" stroke="#5d6169" fill="none"/>
+<rect x="494" y="88" width="204" height="182" fill="#f8f7f4" stroke="#c9c7c1"/>
+<path transform="translate(647 105)" d="M0 22H9V16H18V9H27V2H36" stroke="#5d6169" stroke-width="1.8" fill="none"/>
+<text x="508" y="123" font-size="18" fill="#5d6169">03</text>
+<text x="508" y="166" font-size="21" fill="#141517">4-bit groups</text>
+<text x="508" y="199" font-size="16" fill="#5d6169">Select value ranges</text>
+<text x="508" y="222" font-size="16" fill="#5d6169">Round to local grids</text>
+<text x="508" y="245" font-size="16" fill="#5d6169">Store the KV cache</text>
+<path d="M702 179h19m-6 -5l6 5 -6 5" stroke="#5d6169" fill="none"/>
+<rect x="726" y="88" width="204" height="182" fill="#f8f7f4" stroke="#c9c7c1"/>
+<path transform="translate(879 105)" d="M3 22V12M10 22V4M17 22V15M24 22V8M31 22V2" stroke="#5d6169" stroke-width="1.8" fill="none"/>
+<text x="740" y="123" font-size="18" fill="#5d6169">04</text>
+<text x="740" y="166" font-size="21" fill="#141517">Readout</text>
+<text x="740" y="199" font-size="16" fill="#5d6169">Dequantize the cache</text>
+<text x="740" y="222" font-size="16" fill="#5d6169">Compare attention</text>
+<text x="740" y="245" font-size="16" fill="#5d6169">MSE vs KIVI4: -52.8%</text>
+<text x="30" y="328" font-size="18" fill="#5d6169">A01   /   8,192 tokens · test trace</text>
+</svg>

@@ -7,8 +7,8 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath stroke='%23b8442a' stroke-width='3' d='M16 2v28M4 9l24 14M4 23L28 9'/%3E%3C/svg%3E">
   <title>Shuang (Yoyo) Wu · Mathematical Research</title>
   <meta name="description" content="Independent research in high-dimensional probability, convex geometry, minimax optimization, polynomial certificates, and information design.">
-  <script src="theme.js?v=20261231v42"></script>
-  <link rel="stylesheet" href="styles.css?v=20261231v42">
+  <script src="theme.js?v=20261231v43"></script>
+  <link rel="stylesheet" href="styles.css?v=20261231v43">
 </head>
 <body id="top">
   <canvas id="ascii-canvas" aria-hidden="true"></canvas>
@@ -16,8 +16,6 @@
     <a class="brand" href="#top">Shuang (Yoyo) Wu</a>
     <nav>
       <a href="#papers" data-i18n="papers">Papers</a>
-      <a href="#frontier" data-i18n="frontierNav">Frontier</a>
-      <a href="#atg-theory">ATG</a>
       <a href="#tools" data-i18n="toolsNav">Tools</a>
       <a href="#short-papers" data-i18n="shortNav">Short</a>
       <a href="#notes" data-i18n="notes">Notes</a>
@@ -48,17 +46,14 @@
     </section>
     <div class="reading">
       <section id="papers">
-        <div class="section-head">
-          <h2 data-i18n="core">Core Monographs</h2>
-          <a class="section-top" href="#top" data-i18n="topLink">Top ↑</a>
+        <h2 id="papers-heading" data-i18n="papers">Papers</h2>
+        <div id="paper-tabs" role="tablist" aria-labelledby="papers-heading"></div>
+        <div id="paper-panel" role="tabpanel">
+          <ol id="paper-list"></ol>
         </div>
-        <ol id="paper-list"></ol>
       </section>
       <section id="tools">
-        <div class="section-head">
-          <h2 data-i18n="engines">Engineering tools</h2>
-          <a class="section-top" href="#top" data-i18n="topLink">Top ↑</a>
-        </div>
+        <h2 data-i18n="engines">Engineering tools</h2>
         <p data-i18n="toolsIntro"></p>
         <div id="tier-index"></div>
         <details id="setup-guide">
@@ -71,41 +66,12 @@
         <ol id="engine-list"></ol>
         <ol id="utility-list"></ol>
       </section>
-      <section id="frontier">
-        <div class="section-head">
-          <h2 data-i18n="frontier">Frontier &amp; Nonconvex Theory</h2>
-          <a class="section-top" href="#top" data-i18n="topLink">Top ↑</a>
-        </div>
-        <ol id="frontier-list"></ol>
-      </section>
-      <section id="atg-theory">
-        <div class="section-head">
-          <h2 data-i18n="theory">Arithmetic Tensor Geometry: Theory</h2>
-          <a class="section-top" href="#top" data-i18n="topLink">Top ↑</a>
-        </div>
-        <a class="series-link down" href="#atg-applied" data-i18n="seeApplied">Applied &amp; Systems</a>
-        <ol id="theory-list"></ol>
-      </section>
-      <section id="atg-applied">
-        <div class="section-head">
-          <h2 data-i18n="applied">Arithmetic Tensor Geometry: Applied &amp; Systems</h2>
-          <a class="section-top" href="#top" data-i18n="topLink">Top ↑</a>
-        </div>
-        <a class="series-link" href="#atg-theory" data-i18n="seeTheory">Theory ↑</a>
-        <ol id="applied-list"></ol>
-      </section>
       <section id="short-papers">
-        <div class="section-head">
-          <h2 data-i18n="shortPapers">Short Papers</h2>
-          <a class="section-top" href="#top" data-i18n="topLink">Top ↑</a>
-        </div>
+        <h2 data-i18n="shortPapers">Short Papers</h2>
         <ol id="short-list"></ol>
       </section>
       <section id="notes">
-        <div class="section-head">
-          <h2 data-i18n="technical">Technical Notes</h2>
-          <a class="section-top" href="#top" data-i18n="topLink">Top ↑</a>
-        </div>
+        <h2 data-i18n="technical">Technical Notes</h2>
         <p class="meta" data-i18n="language">Essays in Chinese</p>
         <ol id="note-list"></ol>
       </section>
@@ -115,11 +81,11 @@
       </footer>
     </div>
   </main>
-  <script src="papers-data.js?v=20261231v42"></script>
-  <script src="release.js?v=20261231v42"></script>
-  <script src="app.js?v=20261231v42"></script>
-  <script src="short-plates.js?v=20261231v42"></script>
-  <script src="home-thumbs.js?v=20261231v42"></script>
-  <script src="ascii-field.js?v=20261231v42"></script>
+  <script src="papers-data.js?v=20261231v43"></script>
+  <script src="release.js?v=20261231v43"></script>
+  <script src="app.js?v=20261231v43"></script>
+  <script src="short-plates.js?v=20261231v43"></script>
+  <script src="home-thumbs.js?v=20261231v43"></script>
+  <script src="ascii-field.js?v=20261231v43"></script>
 </body>
 </html>

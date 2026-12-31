@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="360" viewBox="0 0 960 360" role="img" aria-labelledby="title">
+<title id="title">dyadic_muon: Low-precision polar repair</title>
+<style>@font-face{font-family:Plate;src:url(data:font/woff2;base64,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)} text{font-family:Plate}</style>
+<rect width="960" height="360" fill="#f8f7f4"/>
+<path d="M30 70H930M30 291H930" stroke="#e4e2dc"/>
+<path d="M30 70H84" stroke="#b8442a" stroke-width="3"/>
+<text x="30" y="52" font-size="30" fill="#141517">Low-precision polar repair</text>
+<text x="930" y="50" font-size="19" fill="#b8442a" text-anchor="end">dyadic_muon</text>
+<rect x="30" y="88" width="204" height="182" fill="#f8f7f4" stroke="#c9c7c1"/>
+<path transform="translate(183 105)" d="M0 13Q5 -8 10 13T20 13T30 13T36 13" stroke="#5d6169" stroke-width="1.8" fill="none"/>
+<text x="44" y="123" font-size="18" fill="#5d6169">01</text>
+<text x="44" y="166" font-size="21" fill="#141517">Muon state</text>
+<text x="44" y="199" font-size="16" fill="#5d6169">Separate momentum</text>
+<text x="44" y="222" font-size="16" fill="#5d6169">and weight storage</text>
+<text x="44" y="245" font-size="16" fill="#5d6169">FP32 reference</text>
+<path d="M238 179h19m-6 -5l6 5 -6 5" stroke="#5d6169" fill="none"/>
+<rect x="262" y="88" width="204" height="182" fill="#f8f7f4" stroke="#c9c7c1"/>
+<path transform="translate(415 105)" d="M0 22H9V16H18V9H27V2H36" stroke="#5d6169" stroke-width="1.8" fill="none"/>
+<text x="276" y="123" font-size="18" fill="#5d6169">02</text>
+<text x="276" y="166" font-size="21" fill="#141517">Round</text>
+<text x="276" y="199" font-size="16" fill="#5d6169">Simulate low precision</text>
+<text x="276" y="222" font-size="16" fill="#5d6169">Track the effect of</text>
+<text x="276" y="245" font-size="16" fill="#5d6169">each storage choice</text>
+<path d="M470 179h19m-6 -5l6 5 -6 5" stroke="#5d6169" fill="none"/>
+<rect x="494" y="88" width="204" height="182" fill="#f7eae4" stroke="#b8442a"/>
+<path transform="translate(647 105)" d="M2 1H34V23H2ZM13 1V23M23 1V23M2 12H34" stroke="#b8442a" stroke-width="1.8" fill="none"/>
+<text x="508" y="123" font-size="18" fill="#b8442a">03</text>
+<text x="508" y="166" font-size="21" fill="#b8442a">Polar repair</text>
+<text x="508" y="199" font-size="16" fill="#5d6169">Cheap: polynomial</text>
+<text x="508" y="222" font-size="16" fill="#5d6169">Full: also check</text>
+<text x="508" y="245" font-size="16" fill="#5d6169">retained rank</text>
+<path d="M702 179h19m-6 -5l6 5 -6 5" stroke="#5d6169" fill="none"/>
+<rect x="726" y="88" width="204" height="182" fill="#f8f7f4" stroke="#c9c7c1"/>
+<path transform="translate(879 105)" d="M3 22V12M10 22V4M17 22V15M24 22V8M31 22V2" stroke="#5d6169" stroke-width="1.8" fill="none"/>
+<text x="740" y="123" font-size="18" fill="#5d6169">04</text>
+<text x="740" y="166" font-size="21" fill="#141517">Text loss</text>
+<text x="740" y="199" font-size="16" fill="#5d6169">Evaluate Alice</text>
+<text x="740" y="222" font-size="16" fill="#5d6169">and Austen separately</text>
+<text x="740" y="245" font-size="16" fill="#5d6169">Check paired intervals</text>
+<text x="30" y="328" font-size="18" fill="#5d6169">A07   /   Held-out text loss · nats</text>
+</svg>

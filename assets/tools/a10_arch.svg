@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="360" viewBox="0 0 960 360" role="img" aria-labelledby="title">
+<title id="title">arb_tensor_engine: Partial fills and residual exposure</title>
+<style>@font-face{font-family:Plate;src:url(data:font/woff2;base64,d09GMgABAAAAAAtAAA8AAAAAFBgAAArnAAMDVAAAAAAAAAAAAAAAAAAAAAAAAAAAGhwbIBwqBmA/U1RBVEQAgTQRCAqabJUOATYCJAOBOAteAAQgBYQyByAb1w+jopSQ9pP9ZQI3huD7IJtJhiqxYmG4JIpDcIJa7a63Yq8/50MbxRAIu86EOBN+8zg2QpLZH2ib/45QBKNBoUXpI0NKaANrCiphx+bPSpadifCQzPP8n+y+97czHA9k4p3zKYGA8sADTS3xQJuVw3WXYm5zoLCo4hmPEcykAN+qkKXGJhb934Vv+ikm9wUugVK74889AI4wQcYDicKo+pl3bwkoAPDX2q/u+wrxhlDMSqJRaYGZZU+4ZZH9+N5hGsW0E7pYgyRuieYhUgqhJW343oi/lTUSnMc997M/daUzNxH3N+ygMpFuDQIIgHSAoBgYiHxRiGOk/4BENAzIdAXqgAAHAB7gqWM+ZfgwU8t8xsYHgTIDYHNc+chVeIB57wwA8KdTQR7ADx/EsFireqajChYCy3/j5P8LWnKkTGsD8msyANZ2UASCAMPyBcSt9+rqHkcA4N8XF0KUDJxsFGlFrhIlCxPSIRggMSw66SephPO54GIZxbWLikmp2Di5+ARUq9Omx7BJs/x3XGUGyOwOqUooZEyfUTN35Xp3XbHQbNLrNEbiyb8j1uPiAQEIybuIt6IQaWwBuAMA/7lXlq1agYQMSbMwsKpmMRypNmb0QOqte+OhfUvIhmOkkYh5KdnZpLQsHAkl5DDJ2SxyNiOzCM1OxxXiCLhsSUHZ61LQHBwlNZ1AyU3nqEl4nLdrUh+ph9gaoV0K0lEj25G67SB1rK/7zU5ssBXgNlLfGusvTvJFRy+AmFXsQOpUl5ijFAjUnCU2NM4rj9jAap4mD3VKGAliytYGSSOs4TTEWJFVXp0p6r4WR8W6KevzwO8LJnxarRod/AdLsrYbVmPfRF7364vYLj+DcZt3FStc1xcekjjNXH/EBqbQgmkmHFeVtud9Z/sCSSvytzJ4kvp7CbL4HLZueToGj3iY2Wdrt7zResuDrltRaCuAuT3/LB+0zv3PbLn3D7KJzh1wwtOPcRAmppwfgEwT1Xxfa4Xfk5Bq/jp7s8HvNIUVBrn5y9L4rkVsAQQS+LGUlshFEN8WVAbyM3v/Ltf8SzYj9W8Mfu0Ad5l6GW5bBKD5UtgfnFof8G1sKEvJN5PP/iflElv33ACChdEcuSCug4dL7Yc8tZ9cUrfJ9Fl86XRg5AtW4DTZzq9IK4t5Nl9Thq1k6ONVJmr4ta7OvS6ovohmH/8xPJoS2czgdQdOhbB2RqiqVcylbHUorRYLG39BkmKp7a0u+/Y2+0+krniiJPDrrW4D3KT667oKIH3rZqPbYsQW9xQezmhmXV53O2JhntIkieEpGEZ4+juQNljvYIWSkQpikgxW2tGXO1JURVXUVmrMQ151XYafExndRxgO/Dcjqiyl0BreDgUt2SP9tli5aX2J1oxWbydyP8/5zcg+soDVAGEd/ef/uV/XeX8sewIZHPgCBiR0PIYd1Yex2mFQvMVVYqUDBg0G35R+0/+2z13OlX7IaD7Pboax9NibTTVf9ffXfMldxvo+7mG3tHIo1i6Pz9lu1YyHQpoJcqfP4/j+WtnsyMd94E8u/Xnu/z98O/v33yItdfVTUstQS8Q8PKaoaQF/cm24c602rNUChMTDUyndCSLO63AYHIYZNYms8MTSas1Yhxn8yc5WZZiyx5f9A67EW91zoD/05Vs1oq6EVTtZXQPMGi5ne7lmMlQjWCKP+I6xuI9EfKprdJT/ZLfDrzLoPUpXd+fXF+qUymaYmzs7oqkgznMIaX+qu9IX2F9/qkt4tE0gaL0i6IJSUt/zQ5mROJnoaKywlr6Yy+L47ZxDyxvUqE+tUYXapOWObtPZannjKT4z9XsaPc3KQnY0aqR+rckQ6VLD5dajYTR8pBWeTW3eo/pPz/cwsevn9QrLE/3tYc1NgraWJ3FJBcW/vWZNL/3E91r+t6f/351b0iQpOxzRx3lKGQjwwEwQezgK+4aFr8aT8eZnPpRbPVyxOWHWj1R51ONxe0OT6FSJTy4v8Z0UCU9yXozZT0E+QdfAN7jpYaUCmLjvWufpraC46lnL35Civ1MDYjE1uACVvr4icIp7+CBAIDhids24p8owkjCbxZ4S5ofPNceSsVcXblDaPZzCJtEpvISC7eYXdwvIBFMjT++iNSsU1IjWUyc0GGrL1M7iehmeSG3B2Hwui9BWPHfe2iX2bH8OOYtAvnP5KFPw9hkOC/q/iAcSJmOpzUrl037UM73fTGYwvmGbhgPDX0DG1r6HgxX4LPJjjTsdtVg8lltVYlLbaKwc9cPdqu31RaNCrvjJyePzC3O/oXJT6rKsNBbPNewd7jHOEMsrlWplFblGhW9JVaNVyQL1An0QpQjETpGkXijUbfjBhfY1pIMzmdC6VpbaqWWhSGvYFKe4FTa10RwKXwHHufg5ePvjK82xR7bve+SPf1eplyYTSfiZIE2We2Oa4s48gv2rWnInOM8lHnM9e+0LZrHIyUKdU9OnZF4XF7X4tJwZalmMIjK9XsK5TKlQ4eIMu8yKcjBFnSyZuE+9Emen8ugW8x3UoElXZRJcAzbLmM9nHh20udx9GY1izNZvr2gQWwUcv1KFHCtfLEmST6U8oAAca5LxV/9fKHEzxPa4XT3mrdSPXmFDNu2DV5qfpIlOvh3olMYT+n/sMw6/wlrB5VB+jEgbvyFnkReUvGwO8A7BKaoqxuNpdj3bJVOIuQzKXcXx/946v5BbHg1U61vQT9bLzpWWnC3KdS1MPX6lrUAklbrqeXABdw2qOBHX4AQvc4hfXwloJm/+EFAH4CxtpZhfZ9bGKeLIea7QWxSyHIudi/UqG5q0sP+z/c8MPDfQu+IsFP1y45erkzP/nPXnxG9Xf7sxNfX39N8wsrrtxLwN427F/62Sag6JVL7iSFo7ihLi5Eqv/xebjDVClZsaJrbLFMQOWljpqRLoWxS6CvKEN0iZ1Fco+QKql9SqUZFaaB4D0NCNmyvHWbc58kQS0MriJlskWNUoiyq1RqdJ8gPVTWpLkdMbDc4Gns7aqla32bRlHRWRcE2P55W3B8OQmxoY0VjaHVG8pcHjkTromjLOWpGLKAgypr+byWCu05UYrBakDW/UNbUrbJZWVB3S0u5u6e5e4Xthimstjw2roeYbZzC4vOn/ocjQNw377LeqVwP5vTrJwGMS6GBO908nAvRbmHjZXzj2MpDu/g/9IL5NDU0B5oQCACkkOwAQAACAGcDPTYYAwI667oVPftqWZbrGYk8CgAMvMvELfXgtrub+fT/CHkZ3xyAIyvOe4+eH2z1/28/fvaC5S9EXyuxiaL/LXyVKBFCcy6RnI0ggXKKDkvp2gFHaDc6mgoQYiFYrtUAsHspOSpxOgllmc5QOzmSAfdhI+hJbPlc484kE3YGWGBDrW5oJ+c2ColTIQAboBhEUHiQjOAC4iJIK6MxXvvPn01uSQGaGelyaBPyRGK5em+RFWMiSZhmLAUo/hNBiP4xMZ/2wLG73xI374RVH55uCn1AlBCA90zzg7c8C0f7m2UhAzKc5DBk2y6geXbqNY1GQgcobrQvQUdojZlBfpoMW1G3UkHExps+s1dDLEqjCZoK0O4pRY5nxSWKjw04YSG+zS88o3imJQyVMDJDCjBmt0X6BLjFhbNSzm3F4ia7BCLZFg6l2ux4TBoQK7Uqsn0VpJZSMnPWNPJwcqtQoQm0poSXQQA5m9Bhi2ULsGmRo1OBu1Ue9XsT0FyMhBArZjPaDPNyDi88D)} text{font-family:Plate}</style>
+<rect width="960" height="360" fill="#f8f7f4"/>
+<path d="M30 70H930M30 291H930" stroke="#e4e2dc"/>
+<path d="M30 70H84" stroke="#b8442a" stroke-width="3"/>
+<text x="30" y="52" font-size="30" fill="#141517">Partial fills and residual exposure</text>
+<text x="930" y="50" font-size="19" fill="#b8442a" text-anchor="end">arb_tensor_engine</text>
+<rect x="30" y="88" width="204" height="182" fill="#f8f7f4" stroke="#c9c7c1"/>
+<path transform="translate(183 105)" d="M2 4H5M10 4H34M2 12H5M10 12H29M2 20H5M10 20H24" stroke="#5d6169" stroke-width="1.8" fill="none"/>
+<text x="44" y="123" font-size="18" fill="#5d6169">01</text>
+<text x="44" y="166" font-size="21" fill="#141517">Order book</text>
+<text x="44" y="199" font-size="16" fill="#5d6169">Finite bid / ask depth</text>
+<text x="44" y="222" font-size="16" fill="#5d6169">Limit prices</text>
+<text x="44" y="245" font-size="16" fill="#5d6169">Synthetic orders</text>
+<path d="M238 179h19m-6 -5l6 5 -6 5" stroke="#5d6169" fill="none"/>
+<rect x="262" y="88" width="204" height="182" fill="#f8f7f4" stroke="#c9c7c1"/>
+<path transform="translate(415 105)" d="M0 12H13L24 3H36M13 12L24 21H36" stroke="#5d6169" stroke-width="1.8" fill="none"/>
+<text x="276" y="123" font-size="18" fill="#5d6169">02</text>
+<text x="276" y="166" font-size="21" fill="#141517">Reserve</text>
+<text x="276" y="199" font-size="16" fill="#5d6169">Joint across orders</text>
+<text x="276" y="222" font-size="16" fill="#5d6169">or empirical from</text>
+<text x="276" y="245" font-size="16" fill="#5d6169">past executions</text>
+<path d="M470 179h19m-6 -5l6 5 -6 5" stroke="#5d6169" fill="none"/>
+<rect x="494" y="88" width="204" height="182" fill="#f7eae4" stroke="#b8442a"/>
+<path transform="translate(647 105)" d="M0 22H9V16H18V9H27V2H36" stroke="#b8442a" stroke-width="1.8" fill="none"/>
+<text x="508" y="123" font-size="18" fill="#b8442a">03</text>
+<text x="508" y="166" font-size="21" fill="#b8442a">Replay fills</text>
+<text x="508" y="199" font-size="16" fill="#5d6169">Apply available depth</text>
+<text x="508" y="222" font-size="16" fill="#5d6169">Track unfilled legs</text>
+<text x="508" y="245" font-size="16" fill="#5d6169">Delay residual exits</text>
+<path d="M702 179h19m-6 -5l6 5 -6 5" stroke="#5d6169" fill="none"/>
+<rect x="726" y="88" width="204" height="182" fill="#f8f7f4" stroke="#c9c7c1"/>
+<path transform="translate(879 105)" d="M3 22V12M10 22V4M17 22V15M24 22V8M31 22V2" stroke="#5d6169" stroke-width="1.8" fill="none"/>
+<text x="740" y="123" font-size="18" fill="#5d6169">04</text>
+<text x="740" y="166" font-size="21" fill="#141517">Cash ledger</text>
+<text x="740" y="199" font-size="16" fill="#5d6169">Compare policies</text>
+<text x="740" y="222" font-size="16" fill="#5d6169">under base, instant</text>
+<text x="740" y="245" font-size="16" fill="#5d6169">and capped scenarios</text>
+<text x="30" y="328" font-size="18" fill="#5d6169">A10   /   Synthetic order book · cash balances</text>
+</svg>

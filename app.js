@@ -3,33 +3,29 @@
   const labels = {
     en: {
       papers: "Papers", shortNav: "Short", shortPapers: "Short Papers", notes: "Notes", technical: "Technical Notes", language: "Essays in Chinese",
-      read: "View papers", openTools: "Tools & Engines", core: "Core Monographs",
+      read: "View papers", openTools: "Tools & Engines",
       engines: "Engineering tools", toolsNav: "Tools", frontierNav: "Frontier",
-      topLink: "Top ↑", utility: "Utility · Standalone App",
+      utility: "Utility · Standalone App",
       toolsIntro: "Each tool has its own page with installation instructions. See the full benchmarks for 11 research engines or watch the Prune demo.",
       paperBrief: ["What it does", "Innovation", "Optimization"],
       noteBrief: ["Question", "Core idea", "Takeaway"],
       setup: "Install the 11 packages · Python 3.11+ / Original CPU charts",
       overviewAlt: "Eleven engines with their baselines, results and limits",
       overviewCaption: "Compare each engine with its own baseline. The tests use different tasks and units. Select any chart to open it at full size.",
-      frontier: "Frontier & Nonconvex Theory", theory: "Arithmetic Tensor Geometry: Theory",
-      applied: "Arithmetic Tensor Geometry: Applied & Systems", seeApplied: "Applied & Systems", seeTheory: "Theory ↑",
       archive: "Research archive", back: "Back to top ↑", source: "GitHub Source", show: "Interactive Showcase →",
       hint: "Scroll to vary p",
     },
     zh: {
       papers: "论文", shortNav: "短论文", shortPapers: "短论文", notes: "随笔", technical: "技术随笔", language: "中文原文",
-      read: "浏览论文", openTools: "工程工具", core: "核心专著",
+      read: "浏览论文", openTools: "工程工具",
       engines: "工程工具与引擎", toolsNav: "工具", frontierNav: "前沿",
-      topLink: "回到顶部 ↑", utility: "独立工具 · 开源应用",
+      utility: "独立工具 · 开源应用",
       toolsIntro: "每个工具都有独立页面和安装说明，可查看 11 个研究引擎的完整实测结果或 Prune 的操作演示。",
       paperBrief: ["做了什么", "核心创新", "优化与结论"],
       noteBrief: ["讨论什么", "核心观点", "实践启发"],
       setup: "安装 11 个工具包 · Python 3.11 及以上 / 原始 CPU 对照图",
       overviewAlt: "11 个引擎的对照基线、实测结果与适用边界",
       overviewCaption: "各引擎的任务与单位不同，请在同一任务内对照基线，不作跨引擎排名。点击任一图表可查看原图。",
-      frontier: "前沿与非凸理论", theory: "算术张量几何：理论",
-      applied: "算术张量几何：应用与系统", seeApplied: "应用与系统", seeTheory: "理论 ↑",
       archive: "研究与核验代码仓库", back: "返回顶部 ↑", source: "GitHub 源码", show: "交互图解 →",
       hint: "滚动页面改变 p",
     },
@@ -69,6 +65,99 @@
       `<div><dt>${headings[i]}</dt><dd>${value}</dd></div>`).join("")}</dl>`;
   }
 
+  const tabs = document.getElementById("paper-tabs");
+  const core = papers.filter(p => !p.shortPaper);
+  const series = prefix => catalog.filter(p => p.code.startsWith(prefix));
+  const groups = [
+    { key: "core", hash: "#papers", en: "Core", zh: "核心专著", items: core },
+    { key: "frontier", hash: "#frontier", en: "Frontier", zh: "前沿与非凸", items: series("F") },
+    { key: "atg-theory", hash: "#atg-theory", en: "ATG Theory", zh: "ATG 理论", items: series("T") },
+    { key: "atg-applied", hash: "#atg-applied", en: "ATG Applied", zh: "ATG 应用", items: series("A") },
+    { key: "all", hash: "#papers-all", en: "All", zh: "全部", items: [...core, ...catalog] }
+  ];
+  const linkedGroup = () => groups.find(group => group.hash === location.hash);
+  let current = linkedGroup() || groups[0];
+
+  function entry(paper) {
+    const t = zh ? labels.zh : labels.en;
+    const seriesName = { F: t.frontierNav, T: zh ? "ATG 理论" : "ATG Theory", A: zh ? "ATG 应用" : "ATG Applied" };
+    const text = key => paper[zh ? key + "_zh" : key].replace(" — ", ": ");
+    const engine = engines.find(e => e.id === paper.code);
+    const subject = paper.field ? paper.field.split(" · ")[1] : seriesName[paper.code[0]];
+    const thumb = paper.code ? paper.slug : (paper.shortPaper ? "short" : "paper") + "-" + paper.num;
+    const pages = zh ? paper.pages.replace("pp.", "页") : paper.pages;
+    const url = 'papers/' + (paper.slug || 'paper' + paper.num) + '.html';
+    return `<li><article class="home-entry">
+      <div class="home-copy">
+        <h3><a class="essay paper-title" href="${url}"><span class="num">${paper.num}</span>${text("title")}</a></h3>
+        <div class="abstract">
+          <div class="meta">${subject} · ${pages} · ${paper.date}</div>
+          ${brief(paper, t.paperBrief, text("summary"))}
+          <p class="verification">${text("check")}</p>
+          <div class="actions">
+            <a href="${url}">${t.show}</a>
+            <a class="external" href="${paper.pdf}">PDF</a>
+            <a class="external" href="${paper.repo}">${t.source}</a>
+            ${engine ? `<a class="engine-jump" href="tools/${paper.slug}.html">${engine.package} v${engine.version}</a>` : ""}
+          </div>
+        </div>
+      </div>
+      <a class="home-thumb" href="${url}" aria-label="${text("title")}">
+        <canvas class="home-thumb-canvas" data-thumb="${thumb}" aria-hidden="true"></canvas>
+      </a>
+    </article></li>`;
+  }
+
+  function renderPapers() {
+    groups.forEach((group, i) => {
+      const button = tabs.children[i];
+      button.textContent = `${zh ? group.zh : group.en} (${group.items.length})`;
+      button.tabIndex = group === current ? 0 : -1;
+      button.setAttribute("aria-selected", group === current);
+    });
+    document.getElementById("paper-panel").setAttribute("aria-labelledby", "tab-" + current.key);
+    list.innerHTML = current.items.map(entry).join("");
+    document.dispatchEvent(new Event("thumbsready"));
+  }
+
+  if (tabs) {
+    tabs.innerHTML = groups.map(({ key }) =>
+      `<button role="tab" id="tab-${key}" data-tab="${key}" aria-controls="paper-panel"></button>`).join("");
+    groups.forEach((group, i) => {
+      tabs.children[i].onclick = () => {
+        if (group === current) return;
+        current = group;
+        history.replaceState(null, "", group.hash);
+        renderPapers();
+      };
+    });
+    tabs.onkeydown = event => {
+      const i = groups.indexOf(current);
+      const n = groups.length;
+      const next = { ArrowRight: (i + 1) % n, ArrowLeft: (i + n - 1) % n, Home: 0, End: n - 1 }[event.key];
+      if (next === undefined) return;
+      event.preventDefault();
+      tabs.children[next].focus();
+      tabs.children[next].click();
+    };
+
+    // Old paper pages link to series IDs that now live inside #papers.
+    const followHash = () => {
+      const group = linkedGroup();
+      if (!group) return;
+      if (group !== current) {
+        current = group;
+        renderPapers();
+      }
+      if (group.hash !== "#papers") {
+        const behavior = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+        document.getElementById("papers").scrollIntoView({ behavior });
+      }
+    };
+    addEventListener("hashchange", followHash);
+    requestAnimationFrame(followHash);
+  }
+
   function render() {
     const t = zh ? labels.zh : labels.en;
     document.documentElement.lang = zh ? "zh-CN" : "en";
@@ -87,40 +176,7 @@
     document.querySelector("#name").textContent = zh ? "吴双" : author.name;
     byline.textContent = zh ? author.name + " · 中国银行" : "Bank of China";
     document.title = zh ? author.zh + " · 数学研究" : author.en + " · Mathematical Research";
-    const seriesName = { F: t.frontierNav, T: zh ? "ATG 理论" : "ATG Theory", A: zh ? "ATG 应用" : "ATG Applied" };
-    const entry = paper => {
-      const text = key => paper[zh ? key + "_zh" : key].replace(" — ", ": ");
-      const engine = engines.find(e => e.id === paper.code);
-      const subject = paper.field ? paper.field.split(" · ")[1] : seriesName[paper.code[0]];
-      const thumb = paper.code ? paper.slug : (paper.shortPaper ? "short" : "paper") + "-" + paper.num;
-      const pages = zh ? paper.pages.replace("pp.", "页") : paper.pages;
-      const url = 'papers/' + (paper.slug || 'paper' + paper.num) + '.html';
-      return `<li><article class="home-entry">
-        <div class="home-copy">
-          <h3><a class="essay paper-title" href="${url}"><span class="num">${paper.num}</span>${text("title")}</a></h3>
-          <div class="abstract">
-            <div class="meta">${subject} · ${pages} · ${paper.date}</div>
-            ${brief(paper, t.paperBrief, text("summary"))}
-            <p class="verification">${text("check")}</p>
-            <div class="actions">
-              <a href="${url}">${t.show}</a>
-              <a class="external" href="${paper.pdf}">PDF</a>
-              <a class="external" href="${paper.repo}">${t.source}</a>
-              ${engine ? `<a class="engine-jump" href="tools/${paper.slug}.html">${engine.package} v${engine.version}</a>` : ""}
-            </div>
-          </div>
-        </div>
-        <a class="home-thumb" href="${url}" aria-label="${text("title")}">
-          <canvas class="home-thumb-canvas" data-thumb="${thumb}" aria-hidden="true"></canvas>
-        </a>
-      </article></li>`;
-    };
-    list.innerHTML = papers.filter(p => !p.shortPaper).map(entry).join("");
     document.getElementById("short-list").innerHTML = papers.filter(p => p.shortPaper).map(entry).join("");
-    for (const [prefix, id] of [["F", "frontier"], ["T", "theory"], ["A", "applied"]]) {
-      document.getElementById(id + "-list").innerHTML =
-        catalog.filter(p => p.code.startsWith(prefix)).map(entry).join("");
-    }
     const tiers = [1, 2, 3].map(tier => {
       const group = engines.filter(e => e.tier === tier);
       const links = group.map(e =>
@@ -150,7 +206,7 @@
         <canvas class="home-thumb-canvas" data-thumb="note-${n.num}" aria-hidden="true"></canvas>
       </a>
     </article></li>`).join("");
-    document.dispatchEvent(new Event("thumbsready"));
+    renderPapers();
     document.dispatchEvent(new Event("languagechange"));
   }
   toggle.onclick = () => {

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="360" viewBox="0 0 960 360" role="img" aria-labelledby="title">
+<title id="title">skip_cayley_ssm: Exact writes and recurrent state</title>
+<style>@font-face{font-family:Plate;src:url(data:font/woff2;base64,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)} text{font-family:Plate}</style>
+<rect width="960" height="360" fill="#f8f7f4"/>
+<path d="M30 70H930M30 291H930" stroke="#e4e2dc"/>
+<path d="M30 70H84" stroke="#b8442a" stroke-width="3"/>
+<text x="30" y="52" font-size="30" fill="#141517">Exact writes and recurrent state</text>
+<text x="930" y="50" font-size="19" fill="#b8442a" text-anchor="end">skip_cayley_ssm</text>
+<rect x="30" y="88" width="204" height="182" fill="#f8f7f4" stroke="#c9c7c1"/>
+<path transform="translate(183 105)" d="M2 4H5M10 4H34M2 12H5M10 12H29M2 20H5M10 20H24" stroke="#5d6169" stroke-width="1.8" fill="none"/>
+<text x="44" y="123" font-size="18" fill="#5d6169">01</text>
+<text x="44" y="166" font-size="21" fill="#141517">Write stream</text>
+<text x="44" y="199" font-size="16" fill="#5d6169">Key and value</text>
+<text x="44" y="222" font-size="16" fill="#5d6169">Fixed byte budget</text>
+<text x="44" y="245" font-size="16" fill="#5d6169">Discrete values</text>
+<path d="M238 179h19m-6 -5l6 5 -6 5" stroke="#5d6169" fill="none"/>
+<rect x="262" y="88" width="204" height="182" fill="#f7eae4" stroke="#b8442a"/>
+<path transform="translate(415 105)" d="M0 12H13L24 3H36M13 12L24 21H36" stroke="#b8442a" stroke-width="1.8" fill="none"/>
+<text x="276" y="123" font-size="18" fill="#b8442a">02</text>
+<text x="276" y="166" font-size="21" fill="#b8442a">Admission</text>
+<text x="276" y="199" font-size="16" fill="#5d6169">Choose exact cache</text>
+<text x="276" y="222" font-size="16" fill="#5d6169">or recurrent memory</text>
+<text x="276" y="245" font-size="16" fill="#5d6169">for each write</text>
+<path d="M470 179h19m-6 -5l6 5 -6 5" stroke="#5d6169" fill="none"/>
+<rect x="494" y="88" width="204" height="182" fill="#f8f7f4" stroke="#c9c7c1"/>
+<path transform="translate(647 105)" d="M27 7A10 10 0 1 0 28 15M28 0V8H20" stroke="#5d6169" stroke-width="1.8" fill="none"/>
+<text x="508" y="123" font-size="18" fill="#5d6169">03</text>
+<text x="508" y="166" font-size="21" fill="#141517">State transition</text>
+<text x="508" y="199" font-size="16" fill="#5d6169">Cached: freeze state</text>
+<text x="508" y="222" font-size="16" fill="#5d6169">Other: recurrent write</text>
+<text x="508" y="245" font-size="16" fill="#5d6169">with Cayley rotation</text>
+<path d="M702 179h19m-6 -5l6 5 -6 5" stroke="#5d6169" fill="none"/>
+<rect x="726" y="88" width="204" height="182" fill="#f8f7f4" stroke="#c9c7c1"/>
+<path transform="translate(879 105)" d="M3 22V12M10 22V4M17 22V15M24 22V8M31 22V2" stroke="#5d6169" stroke-width="1.8" fill="none"/>
+<text x="740" y="123" font-size="18" fill="#5d6169">04</text>
+<text x="740" y="166" font-size="21" fill="#141517">Readback</text>
+<text x="740" y="199" font-size="16" fill="#5d6169">Compare vector MSE</text>
+<text x="740" y="222" font-size="16" fill="#5d6169">for hybrid and pure KV</text>
+<text x="740" y="245" font-size="16" fill="#5d6169">under both encodings</text>
+<text x="30" y="328" font-size="18" fill="#5d6169">A05   /   Fixed storage · vector MSE</text>
+</svg>
