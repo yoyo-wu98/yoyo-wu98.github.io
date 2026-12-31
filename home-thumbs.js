@@ -373,6 +373,80 @@
         dot([p,f(p)],j===1?red:ink,j===1?3.1:2);
       }
       tag("log λⱼ",0,-.065,ink,"left");tag("Hₜ",1,1.07,red,"right");
+    } else if (key === "paper-10") {
+      // Full source, p=1/5, t=1/2, q=3/4. The horizontal axis is c/(1/8).
+      const low = x => (1 + x) / 4;
+      const review = x => (.25 + .5 * low(x)) / (5 * low(x));
+      const approve = x => 1 / (5 * (1 - low(x)));
+      const height = v => .89 - 6 * (v - .27);
+      const value = x => height(max(review(x), approve(x)));
+      field((x, y) => y < value(x) || y > .93 ? 0 :
+        (.55 + .28 * cos(36 * x + 17 * y)) * bell((y - value(x)) / .36));
+      for (const f of [review, approve]) {
+        path(curve(x => min(.93, height(f(x)))), muted, .6, 1, [3, 4]);
+      }
+      path(curve(value), ink, 1, 1.6);
+      path([[0, .93], [1, .93]], ink, .6);
+      const x = .5 + .48 * phase;
+      path([[x, .93], [x, value(x)]], red, 1, 1.5);
+      dot([x, value(x)], red, 3.3);
+      tag("V(c)   q = 3/4", 0, .04, ink);
+      tag("0", 0, 1.02);
+      tag("c = 1/8", 1, 1.02, red, "right");
+    } else if (key === "short-05") {
+      // The lock and the edited definition agree at 14 but disagree at 3.
+      tag("n % 2 = 0", 0, .02, ink);
+      tag("n % 1 = 0", 0, .97, red);
+      for (let n = 0; n <= 14; n++) {
+        const x = .04 + .92 * n / 14, odd = n % 2;
+        const a = [x, .27], b = [x, .76];
+        const color = odd ? red : ink;
+        path([a, b], color, odd ? .75 : .26, 1, odd ? [3, 4] : []);
+        dot(a, ink, 3.4);
+        if (odd) dot(a, paper, 2.2);
+        dot(b, color, 3.4);
+        if (odd) {
+          const r = 4 + cos(.8 * n - t);
+          dot([x, .5], paper, 7);
+          for (const s of [-1, 1]) path([[x - r / W, .5 - s * r / H], [x + r / W, .5 + s * r / H]], red, 1, 1.5);
+        }
+        if (n === 3 || n === 14) tag(String(n), x, .14, color, "center");
+      }
+    } else if (key === "short-06") {
+      // Project onto a score bisector in screen coordinates to keep the right angle.
+      const slope = .55;
+      const point = (u, v) => [.5 + (u - slope * v) / aspect, .5 + slope * u + v];
+      field((x, y) => {
+        const d = (x - .5) * aspect + slope * (y - .5);
+        return (d < 0 ? 1 : -1) * (.58 + .28 * cos(34 * d)) * bell(d / .64);
+      });
+      path([point(0, -.5), point(0, .5)], ink, 1, 1.5);
+      const v = .13 * phase, a = point(-.46, v), b = point(0, v);
+      path([a, b], red, 1, 2);
+      path([point(-.06, v), point(-.06, v + .06), point(0, v + .06)], ink);
+      dot(a, ink, 3.3);
+      dot(b, red, 3.3);
+      tag("s₁", 0, .04, ink);
+      tag("s₂", 1, .96, red, "right");
+    } else if (key === "short-07") {
+      // The eight-vote benchmark escalates at the first disagreement.
+      const vote = (n, k) => [.04 + .115 * n, .5 + .055 * (n - 2 * k)];
+      for (let n = 0; n <= 8; n++) {
+        for (let k = 0; k <= n; k++) {
+          const a = vote(n, k), unanimous = k === 0 || k === n;
+          if (n < 8) {
+            for (const next of [k, k + 1]) {
+              path([a, vote(n + 1, next)], ink, unanimous ? .85 : .21);
+            }
+          }
+          dot(a, ink, unanimous ? 2.6 : 1.3);
+        }
+      }
+      const stop = Math.round(5 + 3 * phase), end = vote(stop, stop - 1);
+      path([vote(0, 0), vote(stop - 1, stop - 1), end], red, 1, 2);
+      dot(end, red, 3.6);
+      tag("K = 8", 0, .04, ink);
+      tag("defer", 0, .96, red);
     } else if (key.startsWith("short-")) {
       window.shortPlate(Number(key.slice(6)),t,{aspect,field,path,dot,label:tag,ink,muted,red,hero:false});
     } else if (key === "paper-01") {

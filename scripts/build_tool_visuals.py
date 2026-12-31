@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Build the 35 illustrations under assets/tools, offline.
+"""Build the 44 illustrations under assets/tools, offline.
 
 Run python3 scripts/build_tool_visuals.py [slug ...] with Node, Pillow and
 pyftsubset (pip install Pillow 'fonttools[woff]'). The small SVG font subsets
 are embedded because SVGs loaded through <img> cannot fetch external fonts.
-Only the diagrams are schematic. The terminal reads the release URLs, examples
-and benchmark tables from SITE_DATA; it does not install or run the packages.
+Diagrams are schematic. Terminal commands and engine tables use SITE_DATA;
+standalone CLI results are excerpts from each repository's benchmark report.
+The generator does not install or run the packages.
 """
 import base64
 import json
@@ -40,13 +41,30 @@ def site_data():
 
 # Titles, evaluation context, and data transformations in reading order.
 # An asterisk marks the operation being investigated, not a winning result.
-# The Prune v2.0.0 release and its quickstart both document 11 MCP tools.
 FLOW = {
     "prune": ("Review before moving files", "Local preview · simulated files", [
         ("scan", "Scan", "28 AI tools / 193 rules", "Directory audit", "Session discovery"),
         ("shield", "Gate", "Reject symlinks", "Guard protected paths", "Redact · dual consent"),
         ("*list", "Preview", "One-time plan_id", "confirm_token", "Optional AI review"),
-        ("bin", "Trash first", "Web UI · CLI", "MCP · 11 tools in v2.0", "Status bar"),
+        ("bin", "Trash first", "Web UI · CLI", "MCP · 12 tools + MCP App", "Desktop · .vsix · Status bar"),
+    ]),
+    "lean-proof-audit": ("Tracing a changed definition", "16 handwritten regression cases", [
+        ("list", "Source", "Lean 4 file or project", "Optional reference lock", "Static by default"),
+        ("fork", "Trace", "Read declarations", "Follow lexical links", "Inspect helper uses"),
+        ("*scan", "Compare", "Run four rule classes", "Check locked headers", "and definition bodies"),
+        ("check", "Review", "Rule and location", "PASS · WARN · FAIL", "CLI · JSON · MCP"),
+    ]),
+    "laguerre-steering": ("Correcting a single boundary crossing", "Synthetic prompts · 20 paired seeds", [
+        ("grid", "Geometry", "Logits to power cells", "Resolve ties by index", "Track pairwise gaps"),
+        ("steps", "Layer cut", "Read self-only suffixes", "Look for a supported", "reversal"),
+        ("*angle", "Projection", "Gate by jump size", "Minimum correction", "for one half-space"),
+        ("cycle", "Replay", "Check buffer and winner", "Revert rejected edits", "to the original output"),
+    ]),
+    "metaalign-deferral": ("Stopping before the eighth vote", "Routing simulation · 20 seeds × 500 items", [
+        ("list", "Model", "Prior on vote accuracy", "Cost per draw", "Deliberation cost"),
+        ("bars", "State", "Votes so far", "Leading label count", "Cap at eight draws"),
+        ("*fork", "Bellman policy", "Compare expected loss", "Accept the majority,", "draw again or escalate"),
+        ("check", "Evaluate", "Replay paired votes", "Compare with Fixed8", "Test shared bias"),
     ]),
     "f01": ("Four-bit scale selection", "Qwen2.5-3B · M4 Pro", [
         ("wave", "Calibration", "Layer activations", "cs_diag / bw_dkron", "Balance before rounding"),
@@ -158,6 +176,8 @@ def architecture(slug, item):
     name = item["package"] + (" + bw_mlx" if slug == "f01" else "")
     if slug == "f01":
         context += "   /   ¹ Paired NVFP4 run to fastest bw_fold run"
+    if slug == "prune":
+        context = "v" + item["version"] + "   /   " + context
     body, letters = [], []
 
     def label(x, y, text, size, color=INK, width=940, end=False):
@@ -182,8 +202,10 @@ def architecture(slug, item):
                     f'stroke="{color}" stroke-width="1.8" fill="none"/>')
         label(x+14, 123, f"{i+1:02d}", 18, color)
         label(x+14, 166, heading, 21, RED if active else INK, w-25)
+        # Leave at least 8 pixels on the right, including for the longer CLI labels.
+        size = 15 if any(font(BODY, 16).getlength(s) > w-22 for s in lines) else 16
         for j, line in enumerate(lines):
-            label(x+14, 199+23*j, line, 16, GRAY, w-24)
+            label(x+14, 199+23*j, line, size, GRAY, w-22)
     label(30, 328, item["id"] + "   /   " + context, 18, GRAY, 880)
     data = embedded_font("".join(letters))
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="960" height="360" viewBox="0 0 960 360" role="img" aria-labelledby="title">
@@ -509,6 +531,65 @@ def prune(c, t):
     c.line([(30, 98+min(1, t/2.1)*256), (503, 98+min(1, t/2.1)*256)], RED, 2)
 
 
+def proof_audit(c, t):
+    # The locked and changed EvenCount bodies in the parity fixture.
+    c.text(32, 117, "theorem evenBatch : EvenCount 14", 20)
+    for i, (name, divisor) in enumerate([("Lock", 2), ("Candidate", 1)]):
+        x = 32 + 240*i
+        c.box(x, 148, 222, 90, TINT if i and t >= 1 else PAPER, MIST)
+        c.text(x+14, 171, name, 18, GRAY, BODY)
+        c.text(x+14, 207, f"n % {divisor} = 0", 22)
+        c.line([(x+66, 224), (x+66+14*ramp(t-0.8), 224)], RED, 2)
+        for j, n in enumerate((14, 3)):
+            if t >= 0.4+1.6*j:
+                match = n % divisor == 0
+                c.text(x+14, 269+40*j, f"n = {n:2d}", 18, GRAY)
+                c.text(x+201, 269+40*j, "true" if match else "false", 18,
+                       GREEN if match else RED, align="r")
+    if t >= 1:
+        c.text(480, 171, "body_drift", 16, RED, align="r")
+
+
+def projection(c, t):
+    # README example: start at 2, add 1, project onto 4z <= 9.
+    c.text(50, 113, "s0(z) = 9", 18, RED)
+    c.text(490, 113, "s1(z) = 4z", 18, INK, align="r")
+    for x, label in [(160, "2"), (215, "9/4"), (380, "3")]:
+        c.line([(x, 135), (x, 314)], MIST)
+        c.text(x, 335, label, 17, GRAY, align="m")
+    c.line([(50, 308), (490, 308)], MIST)
+    c.line([(50, 242), (490, 242)], RED, 2)
+    c.line([(50, 308), (490, 132)], INK, 2)
+    z = 2+ramp(t-0.65)-0.75*ramp(t-1.85)
+    x = 160+220*(z-2)
+    y = 440-88*z
+    c.line([(x, 242), (x, y)], AMBER, 2)
+    c.dot(x, y, 7, INK)
+    c.dot(x, 242, 5, RED)
+    if t >= 2:
+        c.vector(380, 273, x-380, 0, GREEN)
+        c.text(298, 296, "-3/4", 17, GREEN, align="m")
+
+
+def votes(c, t):
+    # In this simulation one disagreement rules out unanimity at the cap.
+    rows = [("Fixed8", "11010110"), ("Bellman", "110"), ("Bellman", "11111111")]
+    for i, (name, path) in enumerate(rows):
+        y = 137+86*i
+        c.text(32, y, name, 17)
+        shown = min(len(path), max(0, math.ceil((t-i)*10)))
+        for j in range(8):
+            x = 121+j*35
+            c.box(x, y-18, 30, 36, PAPER, MIST)
+            if j < shown:
+                c.text(x+15, y, path[j], 21, RED if path[j] == "0" else INK, align="m")
+            elif shown == len(path):
+                c.line([(x+5, y+11), (x+25, y-11)], MIST, 2)
+        if shown == len(path):
+            c.text(503, y, "Accept" if i == 2 else "Escalate", 19,
+                   GREEN if i == 2 else AMBER, BODY, align="r")
+
+
 # Each row: plotter, the three active cues, benchmark readout and scope.
 SCENES = {
     "f01": (block, [
@@ -583,6 +664,24 @@ SCENES = {
         ("Check the winner", "Confirm before Trash"),
     ], "Trash by default   /   No silent permanent deletion",
         "Reading sessions and sending redacted summaries require separate consent."),
+    "lean-proof-audit": (proof_audit, [
+        ("Compare headers", "Both assert EvenCount 14"),
+        ("Check definitions", "The divisor changes"),
+        ("Test by hand", "The predicates differ at 3"),
+    ], "Static audit   /   12/12 positive cases flagged, 0/4 clean controls flagged",
+        "Handwritten cases developed with the rules. A pass cannot certify semantic fidelity."),
+    "laguerre-steering": (projection, [
+        ("Start at z = 2", "The first score is higher"),
+        ("Add one", "The second score leads"),
+        ("Project back", "Scores tie at z = 9/4"),
+    ], "One half-space   /   The smallest correction to the update is -3/4",
+        "The lower index owns the tie. For nonlinear continuations, check the edit by replay."),
+    "metaalign-deferral": (votes, [
+        ("Collect eight votes", "Mixed answers escalate"),
+        ("Stop at the split", "Skip five draws here"),
+        ("Check unanimity", "Accept at the cap"),
+    ], "Simulation   /   Mean fast draws   Fixed8 8.0000   Bellman 5.7312",
+        "Both routes reached 87.09% accuracy, falling to 67.09% under shared bias."),
 }
 
 
@@ -612,10 +711,38 @@ def principle(slug, item):
         yield c.finish(), 160
 
 
+# Excerpts from the standalone repositories' benchmarks/results.json.
+# Keep sample boundaries and negative controls visible on the final screen.
+CLI_TABLES = {
+    "lean-proof-audit": {
+        "columns_en": ["Primary class", "Detected", "Cases"],
+        "rows": [["Escape", "3", "3"], ["Drift", "3", "3"],
+                 ["Vacuous", "3", "3"], ["Trivial", "3", "3"]],
+        "notes": ["WARN and FAIL count as positive. No flags on the four clean controls.",
+                  "These cases were written alongside the rules. No held-out sample."],
+    },
+    "laguerre-steering": {
+        "columns_en": ["Read or edit", "Interference correct", "Clean correct"],
+        "rows": [["Greedy", "0/60", "60/60"], ["Adaptive read", "60/60", "0/60"],
+                 ["Damping, knee 2", "60/60", "60/60"], ["Damping, knee 1.2", "60/60", "25/60"]],
+        "notes": ["Jump sizes were separated by design. These scores do not measure factuality.",
+                  "Separate quantization screen: 6/6 perplexity doublings flagged, 32 false positives."],
+    },
+    "metaalign-deferral": {
+        "columns_en": ["Route", "Calibrated", "Shared bias", "Draws", "Cost"],
+        "rows": [["Fixed8", "87.09%", "67.09%", "8.0000", "0.571212"],
+                 ["Bellman", "87.09%", "67.09%", "5.7312", "0.559666"]],
+        "notes": ["The routes made the same decisions. Reversing unanimous answers preserved agreement.",
+                  "Separate trace audit on 10 constructed pairs: BlindStep flagged 9/10 leaks and 5/10 controls."],
+    },
+}
+
+
 def terminal(item, page):
     c = Canvas(440, DARK)
     c.text(26, 34, item["package"], 21, WHITE, MONO)
-    for i, (x, label) in enumerate([(387, "01 Install"), (540, "02 Python"), (678, "03 Results")]):
+    labels = ("01 Setup", "02 CLI") if item.get("slug") in CLI_TABLES else ("01 Install", "02 Python")
+    for i, (x, label) in enumerate(zip((387, 540, 678), (*labels, "03 Results"))):
         c.text(x, 34, label, 18, PROMPT if i == page else "#a9adb4")
     c.line([(26, 66), (814, 66)], "#35393f")
     return c
@@ -653,6 +780,10 @@ def benchmark_screen(slug, item, count):
     for i, row in enumerate(cells[:count+1]):
         line = "  ".join(v.ljust(w) if not j else v.rjust(w) for j, (v, w) in enumerate(zip(row, widths)))
         c.text(26, 152+i*38, line, size, PROMPT if not i else WHITE, limit=790)
+    if slug in CLI_TABLES and count == len(table["rows"]):
+        c.line([(26, 341), (814, 341)], "#35393f")
+        for i, note in enumerate(table["notes"]):
+            c.text(26, 370+i*30, note, 18, "#a8cfbd", BODY, limit=788)
     if slug == "f01" and count >= 3:
         rows = item["mlx"]["rows"]
         default = next(r for r in rows if r[:2] == ["NVFP4", "default"])
@@ -666,9 +797,15 @@ def benchmark_screen(slug, item, count):
 
 
 def usage(slug, item):
-    # Three distinct screens: these tiny Python examples do not produce the
-    # published benchmark tables. Never present the tables as their stdout.
-    commands = command_lines(item)
+    # Keep published results separate from the example commands' stdout.
+    cli = slug in CLI_TABLES
+    if cli:
+        item = dict(item, benchmark_table=CLI_TABLES[slug])
+        clone, cd, *code = item["quickstart"].splitlines()
+        commands = [clone, cd]
+    else:
+        commands = command_lines(item)
+        code = ["python3 - <<'PY'", *item["quickstart_py"].splitlines(), "PY"]
     script = "\n".join(commands)
     for k in range(1, 11):
         c = terminal(item, 0)
@@ -689,14 +826,15 @@ def usage(slug, item):
         assert y <= 438
         c.box(57+font(MONO, 2*size).getlength(line)/2, y-52, 9, 20, PROMPT)
         yield c.finish(), 150 if k < 10 else 540
-    code = ["python3 - <<'PY'", *item["quickstart_py"].splitlines(), "PY"]
     size = mono_size(max(map(len, code)), 750)
     for k in range(1, 13):
         c = terminal(item, 1)
-        c.text(26, 102, "$", size, PROMPT)
         for j, line in enumerate(code[:math.ceil(len(code)*k/12)]):
+            y = 102+j*min(52 if cli else 31, 301//max(1, len(code)-1))
+            if cli or j == 0:
+                c.text(26, y, "$", size, PROMPT)
             color = "#a8cfbd" if line.startswith(("from ", "import ")) else WHITE
-            c.text(56, 102+j*min(31, 301//(len(code)-1)), line, size, color, limit=750)
+            c.text(56, y, line, size, color, limit=750)
         c.line([(26, 428), (26+788*k/12, 428)], PROMPT, 2)
         yield c.finish(), 140 if k < 12 else 710
     n = 4 if slug == "f01" else len(item["benchmark_table"]["rows"])

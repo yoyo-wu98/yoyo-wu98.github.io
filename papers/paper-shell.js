@@ -122,7 +122,8 @@
       <div class="actions"><a class="external" href="../${paper.pdf}">PDF</a>
       <a class="external" href="${paper.repo}">${tr("GitHub Source","GitHub 源码")}</a>
       <a class="external" href="${paper.repo.replace("/tree/","/blob/")}/${file}">${tr("Certificate","核验证书")}</a></div>`;
-    const series=papers.filter(p=>!!p.shortPaper===!!paper.shortPaper);
+    // Only interactive papers have a local HTML page and a short navigation title.
+    const series=papers.filter(p=>p.standalone===paper.standalone && p.shortPaper===paper.shortPaper);
     $("footer").innerHTML = [-1,1].map(dir=>{
       const other=series[(series.indexOf(paper)+dir+series.length)%series.length];
       return `<a href="${other.slug || "paper"+other.num}.html"><span class="meta">${dir<0?tr("← Previous","← 上一篇"):tr("Next →","下一篇 →")} · ${other.num}</span>${read("short",other)}</a>`;

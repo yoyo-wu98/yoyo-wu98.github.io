@@ -71,22 +71,44 @@
     </article>`;
   }
 
-  function utilityCard(u, zh) {
-    const tr = (en, cn) => zh ? cn : en;
-    const href = `tools/${u.slug}.html`;
-    const fields = [
-      ["coverage", "What it does", "做了什么"],
-      ["review", "Innovation", "核心创新"],
-      ["interfaces", "What it improves", "优化了什么"]
+  const flags = text => escape(text).replace(/--[a-z-]+/g, "<code>$&</code>");
+  function utilityFields(u) {
+    const coverage = ["coverage", "What it does", "做了什么"];
+    const limits = ["limits", "Scope &amp; limits", "适用范围与局限", flags];
+    return u.pdf ? [
+      coverage,
+      ["method", "Method", "方法"],
+      ["results", "Test results", "测试结果"],
+      ["controls", "Controls", "对照检验"],
+      limits
+    ] : [
+      coverage,
+      ["review", "MCP App", "MCP 应用"],
+      ["interfaces", "Status bar", "状态栏"],
+      ["setup", "Integration", "工具接入", flags],
+      limits
     ];
+  }
+
+  function utilityLinks(u, zh, prefix = "") {
+    const link = (url, label) => `<a class="external" href="${escape(url)}">${label}</a>`;
+    return [
+      u.release && link(u.release, (zh ? "下载 " : "GitHub Release ") + "v" + escape(u.version)),
+      u.pdf && link(prefix + u.pdf, zh ? "论文 PDF" : "Paper PDF"),
+      link(u.repo, zh ? "GitHub 源码" : "GitHub Source"),
+      u.pr && link(u.pr, zh ? "上游仓库" : "Upstream Repo")
+    ].filter(Boolean).join("");
+  }
+
+  function utilityCard(u, zh) {
+    const href = `tools/${u.slug}.html`;
     return `<article class="engine tool-card utility-card" id="${u.slug}">
       ${toolHead(u, zh, { href })}
-      <p class="utility-tagline">${escape(tr(u.tagline_en, u.tagline_zh))}</p>
-      ${summary(u, zh, fields, "paper-brief")}
+      <p class="utility-tagline">${escape(zh ? u.tagline_zh : u.tagline_en)}</p>
+      ${summary(u, zh, utilityFields(u).slice(0, 3), "paper-brief")}
       <div class="actions">
-        <a class="tool-open" href="${href}">${tr("Demo, screenshots &amp; usage →", "查看演示、截图与用法 →")}</a>
-        <a class="external" href="${escape(u.repo)}">${tr("GitHub Source", "GitHub 源码")}</a>
-        <a class="external" href="${escape(u.pr)}">${tr("Upstream Repo", "上游仓库")}</a>
+        <a class="tool-open" href="${href}">${zh ? "演示与用法 →" : "Demo &amp; usage →"}</a>
+        ${utilityLinks(u, zh)}
       </div>
     </article>`;
   }
@@ -364,13 +386,6 @@ python3 -m bw_mlx generate --model qwen_nvfp4 --prompt "The river" --max-tokens 
   function utility(u, zh, subpage = false) {
     const prefix = subpage ? "../" : "";
     const tr = (en, cn) => zh ? cn : en;
-    const flags = text => escape(text).replace(/--[a-z-]+/g, "<code>$&</code>");
-    const fields = [
-      ["coverage", "What it does", "做了什么"],
-      ["review", "Key innovation", "核心创新"],
-      ["interfaces", "What it improves", "优化了什么", flags],
-      ["safety", "Safety & setup", "安全边界与运行"]
-    ];
     const captions = [
       tr("01 / File Tree View", "01 / 文件树明细"),
       tr("02 / Light Theme", "02 / 浅色界面"),
@@ -379,13 +394,7 @@ python3 -m bw_mlx generate --model qwen_nvfp4 --prompt "The river" --max-tokens 
     const image = (src, alt) => `<a class="chart-link" href="${escape(prefix + src)}" target="_blank" rel="noopener">
       <img src="${escape(prefix + src)}" width="1200" height="865" loading="lazy" alt="${escape(alt)}">
     </a>`;
-    const quickstart = copy(u.quickstart, tr("Copy quickstart", "复制上手命令"));
-    return `<article class="engine utility-entry" id="${u.slug}" aria-label="${escape(tr(u.title_en, u.title_zh))}">
-      ${toolHead(u, zh, { mark: prefix + u.mark, standalone: subpage })}
-      <p class="utility-tagline">${escape(tr(u.tagline_en, u.tagline_zh))}</p>
-      ${subpage === true ? visuals(u, zh) : ""}
-      ${summary(u, zh, fields)}
-      <details class="tool-bench-details" id="bench-${u.slug}" open>
+    const gallery = u.previews?.length ? `<details class="tool-bench-details" id="bench-${u.slug}" open>
         <summary>${tr("Screenshots", "界面预览")}</summary>
         <div class="prune-gallery">
           ${u.previews.map((src, i) => `<figure>
@@ -393,19 +402,21 @@ python3 -m bw_mlx generate --model qwen_nvfp4 --prompt "The river" --max-tokens 
             <figcaption>${captions[i]}</figcaption>
           </figure>`).join("")}
         </div>
-      </details>
+      </details>` : "";
+    return `<article class="engine utility-entry" id="${u.slug}" aria-label="${escape(tr(u.title_en, u.title_zh))}">
+      ${toolHead(u, zh, { mark: u.mark && prefix + u.mark, standalone: subpage })}
+      <p class="utility-tagline">${escape(tr(u.tagline_en, u.tagline_zh))}</p>
+      ${subpage ? visuals(u, zh) : ""}
+      ${summary(u, zh, utilityFields(u))}
+      ${gallery}
       <div class="actions">
-        ${quickstart}
-        <a class="external" href="${escape(u.repo)}">${tr("GitHub Source", "GitHub 源码")}</a>
-        <a class="external" href="${escape(u.pr)}">${tr("Upstream Repo", "上游仓库")}</a>
+        ${utilityLinks(u, zh, prefix)}
       </div>
-      <details id="cli-${u.slug}">
-        <summary>${tr("CLI & MCP quickstart", "CLI 与 MCP 快速上手")}</summary>
-        <div class="tool-example">
-          ${quickstart}
-          <pre><code>${escape(u.quickstart)}</code></pre>
-        </div>
-      </details>
+      <h4 class="quickstart-title" id="cli-${u.slug}">${tr("Quickstart", "快速上手")}</h4>
+      <div class="tool-example">
+        ${copy(u.quickstart, tr("Copy commands", "复制命令"))}
+        <pre><code>${escape(u.quickstart)}</code></pre>
+      </div>
     </article>`;
   }
 

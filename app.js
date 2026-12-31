@@ -5,13 +5,13 @@
       papers: "Papers", shortNav: "Short", shortPapers: "Short Papers", notes: "Notes", technical: "Technical Notes", language: "Essays in Chinese",
       read: "View papers", openTools: "Tools & Engines",
       engines: "Engineering tools", toolsNav: "Tools", frontierNav: "Frontier",
-      utility: "Utility · Standalone App",
-      toolsIntro: "Each tool has its own page with installation instructions. See the full benchmarks for 11 research engines or watch the Prune demo.",
+      utility: "Standalone tools", toolPage: "Tool Page",
+      toolsIntro: `${engines.length} research engines and ${utilities.length} standalone open-source tools. Each of the ${engines.length + utilities.length} pages includes a diagram, a demonstration and setup instructions.`,
       paperBrief: ["What it does", "Innovation", "Optimization"],
       noteBrief: ["Question", "Core idea", "Takeaway"],
       setup: "Install the 11 packages · Python 3.11+ / Original CPU charts",
-      overviewAlt: "Eleven engines with their baselines, results and limits",
-      overviewCaption: "Compare each engine with its own baseline. The tests use different tasks and units. Select any chart to open it at full size.",
+      overviewLink: "Open the CPU benchmark chart ↗",
+      overviewCaption: "Compare each engine with its own baseline. The tests use different tasks and units.",
       archive: "Research archive", back: "Back to top ↑", source: "GitHub Source", show: "Interactive Showcase →",
       hint: "Scroll to vary p",
     },
@@ -19,13 +19,13 @@
       papers: "论文", shortNav: "短论文", shortPapers: "短论文", notes: "随笔", technical: "技术随笔", language: "中文原文",
       read: "浏览论文", openTools: "工程工具",
       engines: "工程工具与引擎", toolsNav: "工具", frontierNav: "前沿",
-      utility: "独立工具 · 开源应用",
-      toolsIntro: "每个工具都有独立页面和安装说明，可查看 11 个研究引擎的完整实测结果或 Prune 的操作演示。",
+      utility: "独立开源工具", toolPage: "工具页面",
+      toolsIntro: `${engines.length} 个研究引擎和 ${utilities.length} 个独立开源工具，共 ${engines.length + utilities.length} 个独立页面。每页提供架构图、演示和安装说明。`,
       paperBrief: ["做了什么", "核心创新", "优化与结论"],
       noteBrief: ["讨论什么", "核心观点", "实践启发"],
       setup: "安装 11 个工具包 · Python 3.11 及以上 / 原始 CPU 对照图",
-      overviewAlt: "11 个引擎的对照基线、实测结果与适用边界",
-      overviewCaption: "各引擎的任务与单位不同，请在同一任务内对照基线，不作跨引擎排名。点击任一图表可查看原图。",
+      overviewLink: "打开 CPU 实测对照图 ↗",
+      overviewCaption: "各引擎的任务与单位不同，请在同一任务内对照基线，不作跨引擎排名。",
       archive: "研究与核验代码仓库", back: "返回顶部 ↑", source: "GitHub 源码", show: "交互图解 →",
       hint: "滚动页面改变 p",
     },
@@ -42,21 +42,6 @@
   }
   let zh = !list;
   try { zh = (localStorage.getItem("language") || (list ? "en" : "zh")) === "zh"; } catch {}
-
-  const overview = document.getElementById("overview-figure");
-  document.getElementById("setup-guide")?.addEventListener("toggle", event => {
-    if (!event.target.open || overview.querySelector("img")) return;
-    const link = document.createElement("a");
-    link.className = "chart-link";
-    link.href = overview.dataset.src;
-    link.target = "_blank";
-    link.rel = "noopener";
-    const chart = new Image(1040, 620);
-    chart.alt = (zh ? labels.zh : labels.en).overviewAlt;
-    chart.src = overview.dataset.src;
-    link.append(chart);
-    overview.prepend(link);
-  });
 
   function brief(item, headings, fallback) {
     const values = ["what", "innovation", "gain"].map(key => item[zh ? key + "_zh" : key]);
@@ -86,7 +71,7 @@
     const subject = paper.field ? paper.field.split(" · ")[1] : seriesName[paper.code[0]];
     const thumb = paper.code ? paper.slug : (paper.shortPaper ? "short" : "paper") + "-" + paper.num;
     const pages = zh ? paper.pages.replace("pp.", "页") : paper.pages;
-    const url = 'papers/' + (paper.slug || 'paper' + paper.num) + '.html';
+    const url = paper.standalone ? paper.pdf : 'papers/' + (paper.slug || 'paper' + paper.num) + '.html';
     return `<li><article class="home-entry">
       <div class="home-copy">
         <h3><a class="essay paper-title" href="${url}"><span class="num">${paper.num}</span>${text("title")}</a></h3>
@@ -95,9 +80,10 @@
           ${brief(paper, t.paperBrief, text("summary"))}
           <p class="verification">${text("check")}</p>
           <div class="actions">
-            <a href="${url}">${t.show}</a>
+            ${paper.standalone ? "" : `<a href="${url}">${t.show}</a>`}
             <a class="external" href="${paper.pdf}">PDF</a>
             <a class="external" href="${paper.repo}">${t.source}</a>
+            ${paper.toolSlug ? `<a class="engine-jump" href="tools/${paper.toolSlug}.html">${t.toolPage}</a>` : ""}
             ${engine ? `<a class="engine-jump" href="tools/${paper.slug}.html">${engine.package} v${engine.version}</a>` : ""}
           </div>
         </div>
@@ -190,8 +176,6 @@
     }
     document.getElementById("tier-index").innerHTML = tiers.join("");
     document.getElementById("installer").innerHTML = Release.installer(zh);
-    const chart = overview.querySelector("img");
-    if (chart) chart.alt = t.overviewAlt;
     document.getElementById("engine-list").innerHTML = engines.map(e =>
       `<li id="engine-${e.id.toLowerCase()}">${Release.engineCard(e, zh)}</li>`).join("");
     document.getElementById("utility-list").innerHTML = utilities.map(u =>
