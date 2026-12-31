@@ -452,7 +452,7 @@ math[display=block] { display: block math; overflow: auto hidden; padding: .6em 
 #package .engine { padding: 28px 0 0; }
 .engine-head {
   display: grid;
-  grid-template-columns: minmax(0, 31%) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) auto;
   gap: 18px 4%;
   align-items: baseline;
 }
@@ -468,29 +468,7 @@ math[display=block] { display: block math; overflow: auto hidden; padding: .6em 
   color: var(--secondary);
 }
 .engine h4:lang(zh), .tool-table-wrap caption:lang(zh) { font-size: 14px; }
-.engine-purpose { color: var(--secondary); font-size: 16px; }
-.engine-purpose ul { padding-inline-start: 1.15em; margin: 0; }
-.engine-purpose li::marker { color: var(--accent); }
-.tool-tagline { color: var(--ink); margin: 6px 0 8px; font-size: clamp(18px, 1.5vw, 22px); line-height: 1.35; }
-.tool-measures {
-  margin: 24px 0 14px;
-  padding-block: 14px 18px;
-  border-block: 1px solid var(--line);
-}
-.tool-metrics {
-  margin: 10px 0 0;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px 5%;
-}
-.tool-metrics dt { font-size: 15px; font-weight: 500; }
-.tool-metrics dd { margin: 0; }
-.tool-metrics dd:first-of-type {
-  margin: 3px 0;
-  font: 400 clamp(18px, 1.6vw, 24px)/1.35 var(--mono);
-  letter-spacing: -.025em;
-}
-.metric-context, .tool-verification, .tool-limit { font-size: 15px; color: var(--secondary); }
+.tool-verification { font-size: 15px; color: var(--secondary); }
 .engine strong { color: var(--ink); font-weight: 600; margin-inline-end: .5em; }
 .engine .actions { margin: 12px 0 10px; font-size: 15px; gap: 0 22px; }
 .symbols, .engine .symbols { margin: 7px 0; font-size: 14px; color: var(--secondary); }
@@ -578,17 +556,6 @@ math[display=block] { display: block math; overflow: auto hidden; padding: .6em 
   .engine .actions { font-size: 14px; gap: 9px 15px; }
 }
 @media (max-width: 660px) {
-  .tool-metrics { display: block; margin-top: 4px; }
-  .tool-metrics > div {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: baseline;
-    column-gap: 12px;
-    padding-block: 8px;
-  }
-  .tool-metrics > div + div { border-top: 1px solid var(--line); }
-  .tool-metrics .metric-context { grid-column: 1 / -1; font-size: 14px; }
-  .tool-measures { padding-bottom: 6px; }
   .tool-overview-fig figcaption { font-size: 14px; margin-block: 8px 3px; }
   .tool-table-wrap :is(th,td) { padding-inline: 10px; }
   .tool-example pre { flex-basis: 100%; }
@@ -657,4 +624,87 @@ math[display=block] { display: block math; overflow: auto hidden; padding: .6em 
   .catalog-plate figcaption { display: grid; }
   .engine-name h3 span { display: block; margin: 4px 0 0; }
   .install-line code, .engine code, .digest { font-size: 12px; }
+}
+
+/* A typeset directory and marginal labels, not a production-readiness score. */
+.track-e p:lang(zh), .engineering-summary dd:lang(zh) { text-wrap: pretty; }
+#tier-index { margin: 30px 0 0; border-bottom: 1px solid var(--line); }
+.tier-line {
+  display: grid;
+  grid-template-columns: minmax(17rem, 31%) 1fr;
+  align-items: baseline;
+  padding: 14px 0;
+  gap: 8px 18px;
+  border-top: 1px solid var(--line);
+}
+.tier-label { color: var(--accent); font: 13px/1.6 var(--mono); }
+.tier-label:lang(zh) { font-size: 14px; }
+.tier-line > div { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+.tier-line a { font: 13px/1.6 var(--mono); }
+.tier-line a span { color: var(--secondary); }
+.tier-line a:hover, #setup-guide summary:hover { color: var(--accent); }
+#setup-guide > summary { cursor: pointer; color: var(--secondary); font-size: 15px; padding: 14px 0; }
+#setup-guide + #engine-list { margin-top: 0; }
+#setup-guide[open] { margin-bottom: 32px; }
+.engine-head { margin-bottom: 20px; }
+.engine-name h3 span { display: inline; margin-inline-start: .45em; }
+.engineering-summary { margin: 0 0 20px; }
+.engineering-summary > div {
+  display: grid;
+  grid-template-columns: minmax(9rem, 18%) minmax(0, 1fr);
+  column-gap: 22px;
+  align-items: baseline;
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+}
+.engineering-summary dt { font: 13px/1.6 var(--mono); color: var(--secondary); }
+.engineering-summary dt:lang(zh) { font-size: 15px; }
+.engineering-summary dd { margin: 0; max-width: 90ch; text-wrap: pretty; }
+.engineering-summary dd:lang(zh) { line-height: 1.75; }
+.engine .track-e h4, .engine .cpu-title {
+  color: var(--ink);
+  text-transform: none;
+  font: 500 clamp(17px, 1.5vw, 22px)/1.4 "Hanken Grotesk", sans-serif;
+  letter-spacing: 0;
+  margin: 10px 0 16px;
+  text-wrap: balance;
+}
+.track-e .track-subtitle { margin: -10px 0 18px; font-size: 15px; color: var(--secondary); }
+.track-reading { margin: 20px 0 8px; }
+.track-key { color: var(--secondary); font-size: 15px; margin: 8px 0; }
+.track-tables {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 4%;
+  margin: 28px 0;
+}
+.track-tables table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.track-tables caption { font: 15px/1.5 var(--mono); padding-bottom: 9px; text-align: start; }
+.track-tables :is(th,td) {
+  border-bottom: 1px solid var(--line);
+  padding: 7px 3px;
+  font: 400 13px/1.5 var(--mono);
+  text-align: end;
+}
+.track-tables th:first-child { padding-inline-start: 0; text-align: start; }
+.track-tables thead th { border-top: 1px solid var(--ink); color: var(--secondary); }
+.track-tables tbody tr:hover { background-color: color-mix(in srgb, var(--line) 45%, transparent); }
+.track-tables .best { color: var(--accent); font-weight: 600; }
+.track-tables .collapse, .track-failure { color: #93551d; }
+:root[data-theme=dark] :is(.track-tables .collapse, .track-failure) { color: #e4ad78; }
+.track-e { padding-bottom: 24px; border-bottom: 1px solid var(--line); margin-bottom: 30px; }
+@media (max-width: 1060px) {
+  .track-tables { grid-template-columns: minmax(0, 1fr); }
+  .tier-line { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 660px) {
+  .engineering-summary > div { display: block; }
+  .engineering-summary dt { margin-bottom: 4px; }
+  .engineering-summary dd { font-size: 16px; }
+  .engine-head { row-gap: 6px; }
+  .track-tables :is(th,td) { font-size: clamp(10px, 2.85vw, 13px); padding: 7px 1px; }
+  .track-tables :is(td,thead th) { white-space: nowrap; }
+  .tool-table-wrap table { white-space: normal; font-size: 13px; }
+  .tool-table-wrap :is(th,td) { padding-inline: 5px; }
+  .tool-table-wrap td.numeric { font-size: 12px; }
 }

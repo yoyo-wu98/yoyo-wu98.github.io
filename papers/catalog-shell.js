@@ -20,7 +20,7 @@
     archive: ["Pure-pdflatex Archive (.tar.gz)", "纯 pdfLaTeX 源码包 (.tar.gz)"],
     abstract: ["Abstract", "摘要"], results: ["Key results", "主要结论"],
     verification: ["Verification scope", "核验范围"], install: ["Engine benchmarks ↓", "引擎实测 ↓"],
-    use: ["Production Engine", "工程工具与实测效果"],
+    use: ["Engineering results", "工程实测与适用边界"],
     limits: [
       "The release checks cover PDF hashes, author lines, page counts and archive builds. They do not rerun training or establish the proofs. Some research checks require files outside the public archive.",
       "发布核验涵盖 PDF 哈希、作者署名、页数和源码包编译，不含重新训练或数学证明的验证。部分研究核验还需要公开源码包以外的文件。"
@@ -84,7 +84,13 @@
       return item;
     }));
     $("#scope").textContent = read("check");
-    if (engine) $("#package").innerHTML = Release.engine(engine, zh, true);
+    if (engine) {
+      $("#package").innerHTML = Release.engine(engine, zh, true);
+      if (engine.llm_3b_chart) {
+        $('[data-i18n="install"]').textContent = tr("Qwen2.5 results & limits ↓", "Qwen2.5 整模实测与边界 ↓");
+        $('[data-i18n="use"]').textContent = tr("Qwen2.5 at 4 bits", "Qwen2.5 的 4 位量化实测");
+      }
+    }
     for (const dir of [-1, 1]) {
       const other = series[(series.indexOf(paper) + dir + series.length) % series.length];
       const link = $(dir < 0 ? '[rel="prev"]' : '[rel="next"]');

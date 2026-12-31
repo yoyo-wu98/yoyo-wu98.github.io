@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440" role="img" aria-labelledby="title desc">
+<title id="title">Separate M4 Pro GPU End-to-End W4A4 QDQ Evaluation (Track E, outside locked CPU monograph Table 1)</title>
+<desc id="desc">Qwen2.5. Five-task accuracy in percent, WikiText-2 and Python perplexity, calibration seconds. 3B MXFP4: BF16 62.16 8.03 2.74 0.00, QuaRot 57.39 12.12 4.08 4.83, SmoothQuant 58.63 9.37 3.10 6.59, bw_dkron 59.51 9.07 3.01 22.83, cs_diag 60.65 9.12 3.03 6.32, bw_shared_full 36.25 389.38 2259.55 94.82, bw_dlr64 38.81 253.86 2020.44 41.55, fisher_bw_shared 28.36 5129.24 276548.74 100.79; 0.5B NVFP4: BF16 48.48 13.08 3.55 0.00, QuaRot 43.19 17.01 4.41 0.55, SmoothQuant 45.28 15.75 4.15 1.03, bw_dkron 46.87 15.31 4.06 6.08, cs_diag 45.94 15.40 4.08 1.02, bw_shared_full 40.97 25.84 6.25 21.75, bw_dlr64 40.65 24.50 5.75 8.28, fisher_bw_shared 37.75 36.48 11.34 7.47; 3B NVFP4: BF16 62.16 8.03 2.74 0.00, QuaRot 59.56 9.39 3.88 8.47, SmoothQuant 59.65 8.88 2.97 10.97, bw_dkron 59.16 8.67 2.91 25.72, cs_diag 60.03 8.72 2.92 5.79, bw_shared_full 58.01 10.51 3.93 96.51, bw_dlr64 57.98 10.34 3.68 12.36, fisher_bw_shared 51.47 18.11 80.60 105.35</desc>
+<style>text{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}.num{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums}.cap{letter-spacing:1.55px}</style>
+<rect width="960" height="440" fill="#f8f7f4"/><rect x=".5" y=".5" width="959" height="439" rx="6" stroke="#e4e2dc" fill="none"/>
+<line x1="32" y1="26" x2="54" y2="26" stroke="#b8442a" stroke-width="4"/>
+<text x="65" y="30" fill="#b8442a" font-size="13" font-weight="600" text-anchor="start" class="num">F01   /   bw_precond   v3.10.0</text>
+<text x="928" y="30" fill="#5d6169" font-size="11" font-weight="600" text-anchor="end" class="cap">TRACK E   /   M4 PRO GPU   /   W4A4 QDQ</text>
+<text x="32" y="66" fill="#141517" font-size="28" font-weight="650" text-anchor="start" class="">Qwen2.5 at 4 bits: accuracy and perplexity</text>
+<text x="32" y="90" fill="#5d6169" font-size="14" font-weight="400" text-anchor="start" class="">Five-task mean accuracy ↑     ·     WikiText-2 and Python perplexity ↓     ·     BF16 reference     ·     No native FP4 timing</text>
+<line x1="32" y1="105" x2="928" y2="105" stroke="#141517" stroke-width="1.3"/>
+<line x1="480" y1="122" x2="480" y2="358" stroke="#e4e2dc" stroke-width="1"/>
+<text x="32" y="134" fill="#b8442a" font-size="13" font-weight="600" text-anchor="start" class="num">01</text>
+<text x="62" y="135" fill="#141517" font-size="18" font-weight="620" text-anchor="start" class="">Qwen2.5-3B  ·  MXFP4 4-bit</text>
+<text x="504" y="134" fill="#b8442a" font-size="13" font-weight="600" text-anchor="start" class="num">02</text>
+<text x="534" y="135" fill="#141517" font-size="18" font-weight="620" text-anchor="start" class="">Qwen2.5-0.5B &amp; 3B  ·  NVFP4 4-bit</text>
+<text x="32" y="160" fill="#5d6169" font-size="13" font-weight="500" text-anchor="start" class="">Method</text>
+<text x="222" y="160" fill="#5d6169" font-size="13" font-weight="500" text-anchor="middle" class="">5-task avg ↑</text>
+<text x="388" y="160" fill="#5d6169" font-size="13" font-weight="500" text-anchor="end" class="">WT2 ↓</text>
+<text x="458" y="160" fill="#5d6169" font-size="13" font-weight="500" text-anchor="end" class="">Python ↓</text>
+<text x="504" y="160" fill="#5d6169" font-size="13" font-weight="500" text-anchor="start" class="">Method</text>
+<text x="690" y="160" fill="#5d6169" font-size="13" font-weight="500" text-anchor="middle" class="">0.5B avg ↑</text>
+<text x="856" y="160" fill="#5d6169" font-size="13" font-weight="500" text-anchor="middle" class="">3B avg ↑</text>
+<line x1="145" y1="185" x2="145" y2="334" stroke="#e4e2dc" stroke-width="1"/>
+<text x="145" y="179" fill="#5d6169" font-size="11" font-weight="400" text-anchor="middle" class="num">56%</text>
+<line x1="257" y1="185" x2="257" y2="334" stroke="#e4e2dc" stroke-width="1"/>
+<text x="257" y="179" fill="#5d6169" font-size="11" font-weight="400" text-anchor="middle" class="num">63%</text>
+<line x1="616" y1="185" x2="616" y2="334" stroke="#e4e2dc" stroke-width="1"/>
+<text x="616" y="179" fill="#5d6169" font-size="11" font-weight="400" text-anchor="middle" class="num">42%</text>
+<line x1="697" y1="185" x2="697" y2="334" stroke="#e4e2dc" stroke-width="1"/>
+<text x="697" y="179" fill="#5d6169" font-size="11" font-weight="400" text-anchor="middle" class="num">49%</text>
+<line x1="786" y1="185" x2="786" y2="334" stroke="#e4e2dc" stroke-width="1"/>
+<text x="786" y="179" fill="#5d6169" font-size="11" font-weight="400" text-anchor="middle" class="num">56%</text>
+<line x1="867" y1="185" x2="867" y2="334" stroke="#e4e2dc" stroke-width="1"/>
+<text x="867" y="179" fill="#5d6169" font-size="11" font-weight="400" text-anchor="middle" class="num">63%</text>
+<text x="32" y="201" fill="#141517" font-size="14" font-weight="400" text-anchor="start" class="">BF16</text>
+<text x="504" y="201" fill="#141517" font-size="14" font-weight="400" text-anchor="start" class="">BF16</text>
+<line x1="145" y1="196" x2="257" y2="196" stroke="#e4e2dc" stroke-width="1"/>
+<circle cx="243.54" cy="196" r="4.7" fill="#8a867e"/>
+<text x="315" y="201" fill="#141517" font-size="13" font-weight="500" text-anchor="end" class="num">62.16%</text>
+<line x1="616" y1="196" x2="697" y2="196" stroke="#e4e2dc" stroke-width="1"/>
+<circle cx="690.94" cy="196" r="4.7" fill="#8a867e"/>
+<text x="761" y="201" fill="#141517" font-size="13" font-weight="500" text-anchor="end" class="num">48.48%</text>
+<line x1="786" y1="196" x2="867" y2="196" stroke="#e4e2dc" stroke-width="1"/>
+<circle cx="857.26" cy="196" r="4.7" fill="#8a867e"/>
+<text x="928" y="201" fill="#141517" font-size="13" font-weight="500" text-anchor="end" class="num">62.16%</text>
+<text x="388" y="201" fill="#141517" font-size="13" font-weight="500" text-anchor="end" class="num">8.03</text>
+<text x="458" y="201" fill="#141517" font-size="13" font-weight="500" text-anchor="end" class="num">2.74</text>
+<text x="32" y="231" fill="#141517" font-size="14" font-weight="400" text-anchor="start" class="">QuaRot</text>
+<text x="504" y="231" fill="#141517" font-size="14" font-weight="400" text-anchor="start" class="">QuaRot</text>
+<line x1="145" y1="226" x2="257" y2="226" stroke="#e4e2dc" stroke-width="1"/>
+<circle cx="167.20" cy="226" r="4.7" fill="#8a867e"/>
+<text x="315" y="231" fill="#141517" font-size="13" font-weight="500" text-anchor="end" class="num">57.39%</text>
+<line x1="616" y1="226" x2="697" y2="226" stroke="#e4e2dc" stroke-width="1"/>
+<circle cx="629.73" cy="226" r="4.7" fill="#8a867e"/>
+<text x="761" y="231" fill="#141517" font-size="13" font-weight="500" text-anchor="end" class="num">43.19%</text>
+<line x1="786" y1="226" x2="867" y2="226" stroke="#e4e2dc" stroke-width="1"/>
+<circle cx="827.24" cy="226" r="4.7" fill="#8a867e"/>
+<text x="928" y="231" fill="#141517" font-size="13" font-weight="500" text-anchor="end" class="num">59.56%</text>
+<text x="388" y="231" fill="#141517" font-size="13" font-weight="500" text-anchor="end" class="num">12.12</text>
+<text x="458" y="231" fill="#141517" font-size="13" font-weight="500" text-anchor="end" class="num">4.08</text>
+<text x="32" y="261" fill="#141517" font-size="14" font-weight="400" text-anchor="start" class="">SmoothQuant</text>
+<text x="504" y="261" fill="#141517" font-size="14" font-weight="400" text-anchor="start" class="">SmoothQuant</text>
+<line x1="145" y1="256" x2="257" y2="256" stroke="#e4e2dc" stroke-width="1"/>
+<circle cx="187.15" cy="256" r="4.7" fill="#8a867e"/>
+<text x="315" y="261" fill="#141517" font-size="13" font-weight="500" text-anchor="end" class="num">58.63%</text>
+<line x1="616" y1="256" x2="697" y2="256" stroke="#e4e2dc" stroke-width="1"/>
+<circle cx="653.90" cy="256" r="4.7" fill="#8a867e"/>
+<text x="761" y="261" fill="#141517" font-size="13" font-weight="500" text-anchor="end" class="num">45.28%</text>
+<line x1="786" y1="256" x2="867" y2="256" stroke="#e4e2dc" stroke-width="1"/>
+<circle cx="828.22" cy="256" r="4.7" fill="#8a867e"/>
+<text x="928" y="261" fill="#141517" font-size="13" font-weight="500" text-anchor="end" class="num">59.65%</text>
+<text x="388" y="261" fill="#141517" font-size="13" font-weight="500" text-anchor="end" class="num">9.37</text>
+<text x="458" y="261" fill="#141517" font-size="13" font-weight="500" text-anchor="end" class="num">3.10</text>
+<text x="32" y="291" fill="#b8442a" font-size="14" font-weight="600" text-anchor="start" class="">bw_dkron</text>
+<text x="504" y="291" fill="#b8442a" font-size="14" font-weight="600" text-anchor="start" class="">bw_dkron</text>
+<line x1="145" y1="286" x2="257" y2="286" stroke="#e4e2dc" stroke-width="1"/>
+<circle cx="201.11" cy="286" r="4.7" fill="#b8442a"/>
+<text x="315" y="291" fill="#b8442a" font-size="13" font-weight="500" text-anchor="end" class="num">59.51%</text>
+<line x1="616" y1="286" x2="697" y2="286" stroke="#e4e2dc" stroke-width="1"/>
+<circle cx="672.40" cy="286" r="4.7" fill="#b8442a"/>
+<text x="761" y="291" fill="#b8442a" font-size="13" font-weight="500" text-anchor="end" class="num">46.87%</text>
+<line x1="786" y1="286" x2="867" y2="286" stroke="#e4e2dc" stroke-width="1"/>
+<circle cx="822.60" cy="286" r="4.7" fill="#b8442a"/>
+<text x="928" y="291" fill="#b8442a" font-size="13" font-weight="500" text-anchor="end" class="num">59.16%</text>
+<text x="388" y="291" fill="#b8442a" font-size="13" font-weight="500" text-anchor="end" class="num">9.07</text>
+<text x="458" y="291" fill="#b8442a" font-size="13" font-weight="500" text-anchor="end" class="num">3.01</text>
+<text x="32" y="321" fill="#b8442a" font-size="14" font-weight="600" text-anchor="start" class="">cs_diag</text>
+<text x="504" y="321" fill="#b8442a" font-size="14" font-weight="600" text-anchor="start" class="">cs_diag</text>
+<line x1="145" y1="316" x2="257" y2="316" stroke="#e4e2dc" stroke-width="1"/>
+<circle cx="219.37" cy="316" r="4.7" fill="#b8442a"/>
+<text x="315" y="321" fill="#b8442a" font-size="13" font-weight="500" text-anchor="end" class="num">60.65%</text>
+<line x1="616" y1="316" x2="697" y2="316" stroke="#e4e2dc" stroke-width="1"/>
+<circle cx="661.63" cy="316" r="4.7" fill="#b8442a"/>
+<text x="761" y="321" fill="#b8442a" font-size="13" font-weight="500" text-anchor="end" class="num">45.94%</text>
+<line x1="786" y1="316" x2="867" y2="316" stroke="#e4e2dc" stroke-width="1"/>
+<circle cx="832.62" cy="316" r="4.7" fill="#b8442a"/>
+<text x="928" y="321" fill="#b8442a" font-size="13" font-weight="500" text-anchor="end" class="num">60.03%</text>
+<text x="388" y="321" fill="#b8442a" font-size="13" font-weight="500" text-anchor="end" class="num">9.12</text>
+<text x="458" y="321" fill="#b8442a" font-size="13" font-weight="500" text-anchor="end" class="num">3.03</text>
+<text x="32" y="352" fill="#141517" font-size="14" font-weight="500" text-anchor="start" class="">3B calibration: cs_diag 6.3 s   /   bw_dkron 22.8 s</text>
+<text x="504" y="352" fill="#141517" font-size="13.5" font-weight="500" text-anchor="start" class="">3B · Lowest 4-bit PPL: bw_dkron   8.67 WT2   /   2.91 Python</text>
+<line x1="32" y1="369" x2="928" y2="369" stroke="#141517" stroke-width="1.2"/>
+<text x="32" y="394" fill="#a66321" font-size="12" font-weight="600" text-anchor="start" class="cap">3B MXFP4   /   COLLAPSE</text>
+<text x="32" y="419" fill="#a66321" font-size="13" font-weight="600" text-anchor="start" class="">bw_shared_full   36.25%  ·  WT2 389.38</text>
+<text x="342" y="419" fill="#a66321" font-size="13" font-weight="600" text-anchor="start" class="">bw_dlr64   38.81%  ·  WT2 253.86</text>
+<text x="628" y="419" fill="#a66321" font-size="13" font-weight="600" text-anchor="start" class="">fisher_bw_shared   28.36%  ·  WT2 5129.24</text>
+</svg>

@@ -19,6 +19,61 @@
         ${copy(script + " -s -- --release", zh ? "复制发布版命令" : "Copy release command")}</div>`;
   }
 
+  function badge(e, zh) {
+    const short = ["", "Practical Gain", "Conditional Prototype", "Diagnostic / Pitfall Audit"];
+    return `<span class="tier-label" title="${escape(zh ? e.tier_zh : e.tier_en)}">Tier ${e.tier} · ${zh ? e.tier_zh : short[e.tier]}</span>`;
+  }
+
+  function summary(e, zh) {
+    const fields = [
+      ["replaces", "Targets", "对标现有工具"],
+      ["what_changed", "What changed", "具体改了什么"],
+      ["tangible_gain", "Real effect", "实测体感变化"],
+      ["gap", "Current gap", "当前短板与边界"]
+    ];
+    return `<dl class="engineering-summary">${fields.map(([key, en, cn]) =>
+      `<div><dt>${zh ? cn : en}</dt><dd>${escape(e[key + (zh ? "_zh" : "_en")])}</dd></div>`).join("")}</dl>`;
+  }
+
+  function trackE(e, zh, onPaper) {
+    const tr = (en, cn) => zh ? cn : en;
+    const read = key => escape(e[key + (zh ? "_zh" : "_en")]);
+    const path = (onPaper ? "../" : "") + e.llm_3b_chart;
+    const tables = e.llm_table.map(({ size, format, rows }) => {
+      const columns = [tr("Method", "方案"), tr("Avg ↑", "平均 ↑"), "WT2 ↓", "PY ↓", tr("Cal (s)", "校准 (秒)")];
+      // BF16 is the reference. Mark the best displayed 4-bit result per quality column.
+      const best = [0, 1, 2].map(i => {
+        const col = rows.slice(1).map(row => Number(row[i + 1]));
+        return i === 0 ? Math.max(...col) : Math.min(...col);
+      });
+      const body = rows.map(([name, ...scores]) => {
+        const failed = size === "3B" && format === "MXFP4" &&
+          ["bw_shared_full", "bw_dlr64", "fisher_bw_shared"].includes(name);
+        const cells = scores.map((score, i) => {
+          const win = name !== "BF16" && Number(score) === best[i];
+          return `<td${win ? ' class="best"' : ""}>${escape(score)}${i === 0 ? "%" : ""}</td>`;
+        }).join("");
+        return `<tr${failed ? ' class="collapse"' : ""}><th scope="row">${escape(name)}</th>${cells}</tr>`;
+      }).join("");
+      return `<table><caption>Qwen2.5-${size} · ${format}</caption>
+        <thead><tr>${columns.map(label => `<th scope="col">${label}</th>`).join("")}</tr></thead>
+        <tbody>${body}</tbody></table>`;
+    }).join("");
+    return `<div class="track-e">
+      <h4 lang="en">${escape(e.track_e_title_en)}</h4>
+      ${zh ? `<p class="track-subtitle">${read("track_e_title")}</p>` : ""}
+      <a class="chart-link" href="${path}" target="_blank" rel="noopener" title="${tr("Open full-size chart", "查看原图")}">
+        <img src="${path}" width="960" height="440" alt="${tr("Qwen2.5 3B and 0.5B: MXFP4 and NVFP4 accuracy and perplexity", "Qwen2.5 两种规模的 MXFP4 与 NVFP4 准确率和困惑度")}">
+      </a>
+      <p class="track-reading">${read("reading")}</p>
+      <p class="track-key">${read("protocol")}</p>
+      <div class="track-tables">${tables}</div>
+      <p class="track-failure">${read("failure")}</p>
+      <p class="track-key">${read("timing")}</p>
+      <p class="track-key">Track E · ${escape(e.track_e_source)} &nbsp; / &nbsp; Track D · ${escape(e.track_d_source)}</p>
+    </div>`;
+  }
+
   function benchmark(e, zh, onPaper) {
     const tr = (en, cn) => zh ? cn : en;
     const table = e.benchmark_table;
@@ -36,6 +91,9 @@
         `<td${align(i + 1)}>${cell(v)}</td>`).join("")}</tr>`).join("");
 
     return `<div class="tool-benchmark">
+      ${e.llm_3b_chart ? trackE(e, zh, onPaper) + `<h4 class="cpu-title">${tr(
+        "Locked CPU monograph Table 1 · Gaussian rounding error only",
+        "锁定的 CPU 专著表 1 · 仅核验高斯数据的舍入误差")}</h4>` : ""}
       <a class="chart-link" href="${path}" target="_blank" rel="noopener"
          title="${tr("Open full-size chart", "查看原图")}">
         <img src="${path}" width="960" height="400" loading="lazy" alt="${escape(alt)}">
@@ -55,15 +113,6 @@
   function engine(e, zh, onPaper = false) {
     const tr = (en, cn) => zh ? cn : en;
     const slug = e.id.toLowerCase();
-    const cases = tr(e.use_cases_en, e.use_cases_zh).map(escape);
-    const usage = onPaper
-      ? `<ul>${cases.map(line => `<li>${line}</li>`).join("")}</ul>`
-      : `<p>${cases.join(tr(" ", ""))}</p>`;
-    const metrics = e.headline_metrics.map(m => `<div>
-      <dt>${escape(tr(m.label_en, m.label_zh))}</dt>
-      <dd>${escape(m.value)}</dd>
-      <dd class="metric-context">${escape(tr(m.context_en, m.context_zh))}</dd>
-    </div>`).join("");
     const results = benchmark(e, zh, onPaper);
     const quickstart = tr("Python quickstart", "Python 快速上手");
     const example = `<div class="tool-example">
@@ -77,20 +126,12 @@
           <span class="meta">${e.id}</span>
           <h3>${e.package} <span>v${e.version}</span></h3>
         </div>
-        <div class="engine-purpose">
-          <h4>${tr(onPaper ? "What it does" : "What it solves", "核心用途")}</h4>
-          <p class="tool-tagline">${escape(tr(e.tagline_en, e.tagline_zh))}</p>
-          ${usage}
-        </div>
+        ${badge(e, zh)}
       </div>
-      <div class="tool-measures">
-        <h4>${tr("Verified metrics", "实测核心指标")}</h4>
-        <dl class="tool-metrics">${metrics}</dl>
-      </div>
+      ${summary(e, zh)}
       ${onPaper ? results : `
-        <p class="tool-limit"><strong>${tr("Scope", "适用边界")}</strong> ${escape(tr(e.limit_en, e.limit_zh))}</p>
-        <details class="tool-bench-details" id="bench-${slug}"${e.id === "F01" || e.id === "A01" ? " open" : ""}>
-          <summary>${tr("Visual benchmark & evaluation table", "实测图表与评估数据")}</summary>
+        <details class="tool-bench-details" id="bench-${slug}"${e.id === "F01" ? " open" : ""}>
+          <summary>${e.llm_3b_chart ? tr("Qwen2.5 · 3B and 0.5B results", "Qwen2.5 · 3B 与 0.5B 整模实测") : tr("Visual benchmark & evaluation table", "实测图表与评估数据")}</summary>
           ${results}
         </details>`}
       <div class="actions">
@@ -141,5 +182,5 @@
     button.textContent = zh ? "已复制" : "Copied";
     timers.set(button, setTimeout(() => { button.textContent = button.dataset.label; }, 1800));
   });
-  window.Release = { engine, installer };
+  window.Release = { engine, installer, badge };
 })();

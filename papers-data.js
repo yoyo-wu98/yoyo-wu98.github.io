@@ -367,16 +367,18 @@ window.SITE_DATA = {
       "title_zh": "微尺度量化双线性映射的 Bures–Wasserstein 输运",
       "short": "Bures–Wasserstein transport",
       "short_zh": "Bures–Wasserstein 输运",
-      "summary": "A dual coordinate change preserves the inner product. Which parts of that advantage survive block rounding?",
-      "summary_zh": "对偶坐标变换保持内积。分块舍入之后，这种变换还能带来哪些好处？",
+      "summary": "Can a lower error in one layer guarantee better predictions? No. In a separate Qwen2.5-3B MXFP4 test, cs_diag improved five-task accuracy by 3.26 percentage points over QuaRot, while several more complex methods failed.",
+      "summary_zh": "单层误差更小，能保证整模预测更准吗？不能。在独立的 Qwen2.5-3B MXFP4 评测中，cs_diag 比 QuaRot 的五项平均准确率高 3.26 个百分点，几种更复杂的方案却出现严重退化。",
       "abstract_zh": "对偶坐标变换保持内积，但量化后它优化的究竟是什么？我们将度量、输出分块方式和有限码本分开考察。在闭 Bures–Wasserstein 球内，迹乘积最优度量是标称输运矩阵加上单位阵的标量倍数。对等大分块，我们刻画了所有极小解，包括各块独立缩放的情形。即便尚未舍入，少做一次旋转也可能颠倒排序。我们给出依赖于谱的高斯双消息逆定理，并用区间算术认证有限网格误差。在独立标准正态块上，壳层极小极大均方根策略在 MXFP4 下优于最大值缩放，在单位增益 NVFP4 下则落后。在 Qwen2.5-0.5B 的历史 CPU 回放中，两种格式下的秩 64 近似都在全部 168 个英文投影上优于带符号的局部旋转。未经重新拟合的改进量预测对应的 R² 分别为 −0.2174 和 0.9019。排序与校准的差异至关重要：迹乘积小或信息论逆界紧，都不足以保证部署时的损失。",
       "results": [
         "Inside a closed Bures–Wasserstein ball, the optimal trace-product metric adds a scalar multiple of the identity to the nominal transport.",
-        "In the historical CPU replay, rank 64 improved all 168 English projections in each format, but the two prediction scores were R² = −0.2174 and 0.9019."
+        "In the historical CPU replay, rank 64 improved all 168 English projections in each format, but the two prediction scores were R² = −0.2174 and 0.9019.",
+        "A smaller trace product can rank individual layers without predicting whole-model loss. In the separate Track E test on Qwen2.5-3B MXFP4, closed-form diagonal scaling (cs_diag) and Kronecker balancing (bw_dkron) both beat QuaRot and SmoothQuant on five-task accuracy and both perplexities. The shared full-matrix and low-rank variants collapsed."
       ],
       "results_zh": [
         "在闭 Bures–Wasserstein 球内，迹乘积最优度量等于标称输运矩阵加上单位阵的标量倍数。",
-        "在历史 CPU 回放中，秩 64 近似在两种格式的 168 个英文投影上均有改进，但预测的 R² 分别为 −0.2174 和 0.9019。"
+        "在历史 CPU 回放中，秩 64 近似在两种格式的 168 个英文投影上均有改进，但预测的 R² 分别为 −0.2174 和 0.9019。",
+        "单层迹乘积更小，不能保证整模损失更低。Track E 独立测试了 Qwen2.5-3B 的 MXFP4 量化：闭式对角缩放（cs_diag）与克罗内克平衡（bw_dkron）的五项平均准确率和两项困惑度均优于 QuaRot、SmoothQuant，共享全矩阵和低秩方案却出现严重退化。"
       ],
       "check_zh": "度量、编解码器与区间证书",
       "pdf": "assets/papers/bures_wasserstein_unified.pdf",
@@ -1464,7 +1466,283 @@ window.SITE_DATA = {
       "verification_summary_zh": "B3 · Table 1 已与 unified_certificate.json（native_table.cells）核对。归档 R12 pytest 通过 450 项。CPU 示例另用本地 wheel 验证。",
       "chart_site_path": "assets/charts/bw_precond_bench.svg",
       "limit_en": "On Gaussian blocks, RMS helps MXFP4 but hurts unit-gain NVFP4.",
-      "limit_zh": "在高斯分块上，RMS 降低 MXFP4 误差，却增大单位增益 NVFP4 误差。"
+      "limit_zh": "在高斯分块上，RMS 降低 MXFP4 误差，却增大单位增益 NVFP4 误差。",
+      "tier": 1,
+      "tier_en": "Practical Gain Verified",
+      "tier_zh": "已有明确实测工程增益",
+      "replaces_en": "QuaRot and SmoothQuant for 4-bit weights and activations (W4A4); FlatQuant and SpinQuant for layer calibration.",
+      "replaces_zh": "QuaRot、SmoothQuant 的权重与激活 4 位量化（W4A4），以及 FlatQuant、SpinQuant 的逐层校准。",
+      "what_changed_en": "Before rounding, cs_diag uses sample inputs and weights to calculate a scale for each channel, then rescales the two in opposite directions. bw_dkron balances groups of channels with two small matrices instead of fitting one large matrix.",
+      "what_changed_zh": "cs_diag 根据样本算出各通道的缩放比例，在舍入前反向调整输入和权重。bw_dkron 用两个小矩阵分组调整通道，省去拟合大矩阵的步骤。",
+      "tangible_gain_en": "On Qwen2.5-3B MXFP4 (Track E), cs_diag raised five-task accuracy from 57.39% to 60.65% vs QuaRot (+3.26 percentage points, 6.3 s calibration); bw_dkron cut WikiText-2 perplexity from 12.12 to 9.07 and Python from 4.08 to 3.01 (22.8 s). Separately, across six CPU layers (Track D), FlatQuant took 75.09× as long to calibrate as zero-step Kron at the median, but had lower reconstruction error on both splits in every layer.",
+      "tangible_gain_zh": "Track E 中，Qwen2.5-3B 用 MXFP4 量化时，相比 QuaRot，cs_diag 将五项平均准确率从 57.39% 提至 60.65%（+3.26 个百分点，校准 6.3 秒）；bw_dkron 将维基文本困惑度从 12.12 降至 9.07，Python 代码从 4.08 降至 3.01（校准 22.8 秒）。Track D 另测了六层 CPU 校准：FlatQuant 用时是免训练 Kron 的 75.09 倍（逐层比值的中位数），但两组数据上每一层的重建误差都是 FlatQuant 更低。",
+      "gap_en": "This tests quality after simulated rounding (QDQ), not faster inference; the native MLX/CUDA bridge is in development.",
+      "gap_zh": "当前用量化再反量化（QDQ）模拟舍入，测的是质量，尚未验证推理提速，原生 MLX/CUDA 推理接口仍在开发。",
+      "llm_3b_chart": "assets/charts/bw_precond_llm3b_bench.svg",
+      "llm_table": [
+        {
+          "size": "3B",
+          "format": "MXFP4",
+          "rows": [
+            [
+              "BF16",
+              "62.16",
+              "8.03",
+              "2.74",
+              "0.00"
+            ],
+            [
+              "QuaRot",
+              "57.39",
+              "12.12",
+              "4.08",
+              "4.83"
+            ],
+            [
+              "SmoothQuant",
+              "58.63",
+              "9.37",
+              "3.10",
+              "6.59"
+            ],
+            [
+              "bw_dkron",
+              "59.51",
+              "9.07",
+              "3.01",
+              "22.83"
+            ],
+            [
+              "cs_diag",
+              "60.65",
+              "9.12",
+              "3.03",
+              "6.32"
+            ],
+            [
+              "bw_shared_full",
+              "36.25",
+              "389.38",
+              "2259.55",
+              "94.82"
+            ],
+            [
+              "bw_dlr64",
+              "38.81",
+              "253.86",
+              "2020.44",
+              "41.55"
+            ],
+            [
+              "fisher_bw_shared",
+              "28.36",
+              "5129.24",
+              "276548.74",
+              "100.79"
+            ]
+          ]
+        },
+        {
+          "size": "3B",
+          "format": "NVFP4",
+          "rows": [
+            [
+              "BF16",
+              "62.16",
+              "8.03",
+              "2.74",
+              "0.00"
+            ],
+            [
+              "QuaRot",
+              "59.56",
+              "9.39",
+              "3.88",
+              "8.47"
+            ],
+            [
+              "SmoothQuant",
+              "59.65",
+              "8.88",
+              "2.97",
+              "10.97"
+            ],
+            [
+              "bw_dkron",
+              "59.16",
+              "8.67",
+              "2.91",
+              "25.72"
+            ],
+            [
+              "cs_diag",
+              "60.03",
+              "8.72",
+              "2.92",
+              "5.79"
+            ],
+            [
+              "bw_shared_full",
+              "58.01",
+              "10.51",
+              "3.93",
+              "96.51"
+            ],
+            [
+              "bw_dlr64",
+              "57.98",
+              "10.34",
+              "3.68",
+              "12.36"
+            ],
+            [
+              "fisher_bw_shared",
+              "51.47",
+              "18.11",
+              "80.60",
+              "105.35"
+            ]
+          ]
+        },
+        {
+          "size": "0.5B",
+          "format": "MXFP4",
+          "rows": [
+            [
+              "BF16",
+              "48.48",
+              "13.08",
+              "3.55",
+              "0.00"
+            ],
+            [
+              "QuaRot",
+              "41.53",
+              "19.84",
+              "4.84",
+              "0.72"
+            ],
+            [
+              "SmoothQuant",
+              "43.26",
+              "17.74",
+              "4.53",
+              "0.85"
+            ],
+            [
+              "bw_dkron",
+              "44.73",
+              "16.59",
+              "4.32",
+              "5.33"
+            ],
+            [
+              "cs_diag",
+              "44.45",
+              "16.77",
+              "4.39",
+              "0.74"
+            ],
+            [
+              "bw_shared_full",
+              "35.13",
+              "34.38",
+              "7.09",
+              "8.18"
+            ],
+            [
+              "bw_dlr64",
+              "36.73",
+              "32.22",
+              "6.66",
+              "8.74"
+            ],
+            [
+              "fisher_bw_shared",
+              "31.52",
+              "151.97",
+              "33.24",
+              "13.75"
+            ]
+          ]
+        },
+        {
+          "size": "0.5B",
+          "format": "NVFP4",
+          "rows": [
+            [
+              "BF16",
+              "48.48",
+              "13.08",
+              "3.55",
+              "0.00"
+            ],
+            [
+              "QuaRot",
+              "43.19",
+              "17.01",
+              "4.41",
+              "0.55"
+            ],
+            [
+              "SmoothQuant",
+              "45.28",
+              "15.75",
+              "4.15",
+              "1.03"
+            ],
+            [
+              "bw_dkron",
+              "46.87",
+              "15.31",
+              "4.06",
+              "6.08"
+            ],
+            [
+              "cs_diag",
+              "45.94",
+              "15.40",
+              "4.08",
+              "1.02"
+            ],
+            [
+              "bw_shared_full",
+              "40.97",
+              "25.84",
+              "6.25",
+              "21.75"
+            ],
+            [
+              "bw_dlr64",
+              "40.65",
+              "24.50",
+              "5.75",
+              "8.28"
+            ],
+            [
+              "fisher_bw_shared",
+              "37.75",
+              "36.48",
+              "11.34",
+              "7.47"
+            ]
+          ]
+        }
+      ],
+      "track_e_title_en": "Separate M4 Pro GPU End-to-End W4A4 QDQ Evaluation (Track E, outside locked CPU monograph Table 1)",
+      "track_e_title_zh": "独立 M4 Pro GPU 端到端 W4A4 量化回放（Track E，不属于锁定的 CPU 专著表 1）",
+      "track_e_source": "bw_flagship_results.json",
+      "track_e_sha256": "46b1a920ec621ff2e9cc3f49cfbd8de08276e67f92afc5ab909310614c6d508f",
+      "track_d_source": "SUMMARY_D.md",
+      "track_d_sha256": "46af9bbaef81815e1d4b45f6febc0a1100ffc08532f0097e1dee489ef66a4da2",
+      "reading_en": "On 3B MXFP4, cs_diag had the highest five-task average accuracy among 4-bit runs. bw_dkron gave the lowest perplexity on both text and code. On 3B NVFP4 it still led 4-bit perplexity, but its 59.16% accuracy trailed both QuaRot and SmoothQuant.",
+      "reading_zh": "3B 的 MXFP4 测试中，cs_diag 的五项平均准确率在 4 位方案中最高，bw_dkron 在文本和代码上的困惑度最低。换成 NVFP4 后，bw_dkron 的两项困惑度仍是 4 位方案中最低的，但准确率 59.16% 低于 QuaRot 和 SmoothQuant。",
+      "failure_en": "Why test the whole model? On fixed WikiText inputs, bw_shared_full had a lower median error across 252 isolated projections than cs_diag (0.00944 vs 0.00969). In the full model each layer receives earlier rounding errors, and WikiText-2 perplexity reversed: 389.38 vs 9.12. The shared run mixes full, low-rank and Kronecker transforms; this comparison does not isolate a single cause.",
+      "failure_zh": "为什么要测整模？固定维基文本输入，单独测 252 个投影，bw_shared_full 的误差中位数比 cs_diag 低（0.00944 对 0.00969）。整模运行时，后层接收的输入已带有前层的舍入误差，维基文本困惑度反而是 389.38 对 9.12。共享方案混用了全矩阵、低秩和克罗内克变换，无法把失效归因于某一种变换。",
+      "protocol_en": "Accuracy ↑ is the unweighted mean of ARC-E, ARC-C, HellaSwag, LAMBADA and WinoGrande. Lower perplexity (PPL ↓) means better next-token prediction on WikiText-2 (WT2) and Python code (PY). QuaRot = quarot_h32; SmoothQuant = sq_h32. BF16 is the unquantized reference.",
+      "protocol_zh": "准确率 ↑ 是 ARC-E、ARC-C、HellaSwag、LAMBADA 和 WinoGrande 的等权平均。维基文本 WikiText-2（WT2）与 Python 代码（PY）的困惑度 PPL ↓ 越低，预测下一个词元越准。QuaRot 对应 quarot_h32，SmoothQuant 对应 sq_h32，BF16 为未量化参照。",
+      "timing_en": "Track E uses FP32 quantization and dequantization followed by BF16 matrix multiplication, with no KV quantization. Seconds are setup.calibration_s, not generation time. The 0.5B MXFP4 bw_dlr64 row combines tasks from two attempts and reports the final setup time. Track D compares local layer implementations, excluding search, replay, packing and evaluation.",
+      "timing_zh": "Track E 用 FP32 模拟量化和反量化，再以 BF16 做矩阵乘法，键值缓存未量化。秒数取自 setup.calibration_s，不是生成用时。0.5B MXFP4 的 bw_dlr64 汇总两次运行的任务，计时取最后一次校准。Track D 对照本地逐层实现，不计搜索、回放、打包和评估用时。"
     },
     {
       "id": "A01",
@@ -1571,7 +1849,18 @@ window.SITE_DATA = {
       "verification_summary_zh": "§4 · test / earlier, N = 8192 已与 a01_certificate.json（tex_rows.test / earlier）核对。归档发布版 pytest 通过 63 项。CPU 示例另用本地 wheel 验证。",
       "chart_site_path": "assets/charts/a01_kv_geom_cache_bench.svg",
       "limit_en": "Geom4 loses to KIVI4 on the earlier trace. Lower test error does not imply faster decoding.",
-      "limit_zh": "较早轨迹上 Geom4 落后于 KIVI4。测试误差更低不代表解码更快。"
+      "limit_zh": "较早轨迹上 Geom4 落后于 KIVI4。测试误差更低不代表解码更快。",
+      "tier": 2,
+      "tier_en": "Conditional Prototype",
+      "tier_zh": "特定条件见效的研究原型",
+      "replaces_en": "KIVI4, a 4-bit key and value cache for attention.",
+      "replaces_zh": "KIVI4 注意力键值缓存的 4 位量化。",
+      "what_changed_en": "Geom4 rescales keys and refits the range used to store each group of values. It measures the error after attention reads the cache.",
+      "what_changed_zh": "Geom4 调整键的尺度，重新拟合分组量化范围，再检查注意力读取缓存后的输出误差。",
+      "tangible_gain_en": "On the 8,192-token test trace, average squared output error fell from 0.0009585157 with KIVI4 to 0.0004520981 with Geom4.",
+      "tangible_gain_zh": "在 8,192 个词元的测试轨迹上，注意力输出的均方误差从 KIVI4 的 0.0009585157 降到 Geom4 的 0.0004520981。",
+      "gap_en": "On the earlier trace Geom4 lost (0.001329766 vs 0.001074914); neither faster decoding nor lower memory use follows from this test.",
+      "gap_zh": "早期轨迹上 Geom4 误差更高（0.001329766 对 0.001074914），也没有证据表明解码更快或内存更省。"
     },
     {
       "id": "A02",
@@ -1680,7 +1969,18 @@ window.SITE_DATA = {
       "verification_summary_zh": "Table 16 · C0 and D 已与 a02_certificate.json（results.round3.cells）核对。归档发布版 pytest 通过 115 项。CPU 示例另用本地 wheel 验证。",
       "chart_site_path": "assets/charts/a02_cheby_muon_bench.svg",
       "limit_en": "Cheby trails Gate and AdamW on C0 and Pure on D. These tests do not measure language model training.",
-      "limit_zh": "Cheby 在 C0 上落后于 Gate 和 AdamW，在 D 上落后于 Pure。未测试语言模型训练。"
+      "limit_zh": "Cheby 在 C0 上落后于 Gate 和 AdamW，在 D 上落后于 Pure。未测试语言模型训练。",
+      "tier": 2,
+      "tier_en": "Conditional Prototype",
+      "tier_zh": "特定条件见效的研究原型",
+      "replaces_en": "Muon matrix updates, with AdamW as a training baseline.",
+      "replaces_zh": "Muon 的矩阵更新步骤，以 AdamW 作训练对照。",
+      "what_changed_en": "Split a batch in two and compare the suggested updates. Cheby uses their disagreement to filter out noisy directions before updating the weights.",
+      "what_changed_zh": "把一批样本分成两半，各算一次更新方向。Cheby 根据两次结果的分歧，在更新权重前削弱噪声。",
+      "tangible_gain_en": "On the controlled D problem, Cheby reduced squared error from AdamW’s 0.61776 to 0.23879, but Pure did better at 0.19951.",
+      "tangible_gain_zh": "在受控问题 D 上，Cheby 将平方误差从 AdamW 的 0.61776 降至 0.23879，但 Pure 更低，为 0.19951。",
+      "gap_en": "On noisy C0, Cheby lost to AdamW (0.13926 vs 0.13323); neither test measures language model training speed.",
+      "gap_zh": "含噪任务 C0 上 Cheby 落后于 AdamW（0.13926 对 0.13323），两项测试均未测量语言模型训练速度。"
     },
     {
       "id": "A03",
@@ -1799,7 +2099,18 @@ window.SITE_DATA = {
       "verification_summary_zh": "Table 6 · math-native 已与 a03_certificate.json（tables.bootstrap）核对。归档发布版 pytest 通过 73 项。CPU 示例另用本地 wheel 验证。",
       "chart_site_path": "assets/charts/a03_lambert_rlvr_bench.svg",
       "limit_en": "Early stopping saves checks but passes less often than full ranking in this replay.",
-      "limit_zh": "本次回放中，提前停止减少了核验次数，但通过率低于完整排序。"
+      "limit_zh": "本次回放中，提前停止减少了核验次数，但通过率低于完整排序。",
+      "tier": 1,
+      "tier_en": "Practical Gain Verified",
+      "tier_zh": "已有明确实测工程增益",
+      "replaces_en": "Best-of-N selection with full RLVR verification of candidate answers.",
+      "replaces_zh": "Best-of-N 选答及 RLVR 对候选答案的逐一验证。",
+      "what_changed_en": "Check answers one at a time. Stop when the verifier scores give enough evidence to choose, instead of always ranking every answer.",
+      "what_changed_zh": "逐个检查候选答案。验证器的分数足以支持选择时就停止，无需每次都给所有答案打分。",
+      "tangible_gain_en": "On replayed math questions, early stopping used 11.40 checks per request instead of 16.00. The pass rate fell from 33.47% to 32.48%.",
+      "tangible_gain_zh": "回放数学题时，提前停止把每题平均验证次数从 16.00 次降至 11.40 次，通过率从 33.47% 降至 32.48%。",
+      "gap_en": "The saving depends on reliable scores; replay does not establish a speedup or a training gain online.",
+      "gap_zh": "节省调用依赖可靠的评分，回放无法证明在线提速或训练效果提升。"
     },
     {
       "id": "A04",
@@ -1932,7 +2243,18 @@ window.SITE_DATA = {
       "verification_summary_zh": "Tables 2–3 · N = 2048 已与 a04_certificate.json（rows.context / stress）核对。归档发布版 pytest 通过 112 项。CPU 示例另用本地 wheel 验证。",
       "chart_site_path": "assets/charts/a04_geom_stabilizer_bench.svg",
       "limit_en": "At high gain, the guard reduces attention peaks but raises perplexity.",
-      "limit_zh": "初始增益高时，保护机制减少了注意力过度集中的行数，但提高了困惑度。"
+      "limit_zh": "初始增益高时，保护机制减少了注意力过度集中的行数，但提高了困惑度。",
+      "tier": 1,
+      "tier_en": "Practical Gain Verified",
+      "tier_zh": "已有明确实测工程增益",
+      "replaces_en": "Standard Transformer QK-Norm and fixed attention clipping.",
+      "replaces_zh": "标准 Transformer 的 QK-Norm 和固定阈值注意力裁剪。",
+      "what_changed_en": "Learn how much to limit the strength of attention scores so that one token is less likely to take most of the weight.",
+      "what_changed_zh": "让模型学习该把注意力分数的放大幅度限制到什么程度，减少单个词元拿走大部分权重的情况。",
+      "tangible_gain_en": "Under high gain, one token took over half the weight in 990 of 55,296 rows with the guard, down from 21,096 with QK-Norm.",
+      "tangible_gain_zh": "高增益压力测试共 55,296 行。单个词元占权重过半的行数从 QK-Norm 的 21,096 行降至 990 行。",
+      "gap_en": "Prediction quality fell under stress (perplexity 25.6828 to 26.9718), and unguarded QK-Norm still won on ordinary data.",
+      "gap_zh": "压力下预测变差（困惑度从 25.6828 升至 26.9718），常规数据上也未超过原版 QK-Norm。"
     },
     {
       "id": "A05",
@@ -2046,7 +2368,18 @@ window.SITE_DATA = {
       "verification_summary_zh": "Prefix budget / simplex · N=24, D=0 已与 a05_certificate.json（analysis.storage.simplex/24/0/early）核对。归档发布版 pytest 通过 63 项。CPU 示例另用本地 wheel 验证。",
       "chart_site_path": "assets/charts/a05_skip_cayley_ssm_bench.svg",
       "limit_en": "Pure KV wins when lossless indexing fits more values from the finite alphabet.",
-      "limit_zh": "仅限离散取值。无损索引让缓存容纳更多值后，纯 KV 胜出。"
+      "limit_zh": "仅限离散取值。无损索引让缓存容纳更多值后，纯 KV 胜出。",
+      "tier": 2,
+      "tier_en": "Conditional Prototype",
+      "tier_zh": "特定条件见效的研究原型",
+      "replaces_en": "A fixed-size KV cache versus recurrent state-space memory.",
+      "replaces_zh": "固定容量的键值缓存与递归状态空间记忆。",
+      "what_changed_en": "Keep selected key and value pairs intact. Skip those writes in the recurrent memory, which summarizes the rest within the same byte budget.",
+      "what_changed_zh": "选中的键值对原样保留，不再写入递归状态；其余内容压缩进状态，总字节预算不变。",
+      "tangible_gain_en": "With full-precision values on a finite test alphabet, hybrid H8 reduced mean squared error from 0.4583 for KV13 to 0.3181.",
+      "tangible_gain_zh": "在取值有限的全精度测试中，混合方案 H8 将均方误差从纯缓存 KV13 的 0.4583 降到 0.3181。",
+      "gap_en": "When lossless indexing fit more entries, pure KV won (0.20833 vs 0.21762 for PH11); continuous values remain untested here.",
+      "gap_zh": "无损索引能存更多条目时，纯缓存反超（0.20833，混合 PH11 为 0.21762），结论不能直接用于连续取值。"
     },
     {
       "id": "A06",
@@ -2164,7 +2497,18 @@ window.SITE_DATA = {
       "verification_summary_zh": "Table 12 · confirm / joint 已与 a06_certificate.json（observations.interventions.confirm）核对。归档发布版 pytest 通过 118 项。CPU 示例另用本地 wheel 验证。",
       "chart_site_path": "assets/charts/a06_tri_quant_bench.svg",
       "limit_en": "The V/O swap raises perplexity to 5528.22 in a CPU simulation. No kernel speeds were measured.",
-      "limit_zh": "CPU 模拟中，仅替换 V/O 就使困惑度升至 5528.22。未测内核速度。"
+      "limit_zh": "CPU 模拟中，仅替换 V/O 就使困惑度升至 5528.22。未测内核速度。",
+      "tier": 3,
+      "tier_en": "Diagnostic & Pitfall Audit",
+      "tier_zh": "避坑诊断与负面证伪工具",
+      "replaces_en": "Round-to-nearest (RTN) weight quantization in a Transformer decoder.",
+      "replaces_zh": "Transformer 解码器的权重就近舍入量化（RTN）。",
+      "what_changed_en": "Balance three linked weight matrices before rounding. Swap one pair of projections at a time to locate the source of prediction failures.",
+      "what_changed_zh": "舍入前先平衡三个相连的权重矩阵。每次只替换一对投影，查出哪一处使预测失效。",
+      "tangible_gain_en": "Perplexity was 18.16 with RTN and 18.11 after swapping queries and keys. Swapping only values and outputs sent it to 5528.22.",
+      "tangible_gain_zh": "直接舍入时困惑度为 18.16；只换查询和键投影为 18.11，只换值和输出投影则飙升至 5528.22。",
+      "gap_en": "Preserving the product before rounding did not protect the decoder; this CPU diagnostic does not measure kernel speed.",
+      "gap_zh": "舍入前保持矩阵乘积不变仍可能破坏解码，这项 CPU 诊断没有测量内核速度。"
     },
     {
       "id": "A07",
@@ -2284,7 +2628,18 @@ window.SITE_DATA = {
       "verification_summary_zh": "Held-out Alice / Austen · test 已与 a07_certificate.json（tables.Alice / Austen）核对。归档发布版 pytest 通过 65 项。CPU 示例另用本地 wheel 验证。",
       "chart_site_path": "assets/charts/a07_dyadic_muon_bench.svg",
       "limit_en": "Full trails Cheap on Austen. Both paired intervals include zero.",
-      "limit_zh": "Full 在 Austen 上落后于 Cheap，两组配对区间均包含零。"
+      "limit_zh": "Full 在 Austen 上落后于 Cheap，两组配对区间均包含零。",
+      "tier": 2,
+      "tier_en": "Conditional Prototype",
+      "tier_zh": "特定条件见效的研究原型",
+      "replaces_en": "Muon with full-precision momentum or a low-cost update (Cheap).",
+      "replaces_zh": "使用全精度动量的 Muon，以及简化更新方案 Cheap。",
+      "what_changed_en": "Simulate storing the running update in fewer bits. Compare a cheap correction with a fuller one that checks how many independent directions remain.",
+      "what_changed_zh": "模拟用更少的位数保存累积更新，比较简化修正和会检查剩余独立方向数量的完整修正。",
+      "tangible_gain_en": "On Alice, Full lowered prediction loss from 2.2612 to 2.2478 nats vs Cheap. On Austen it raised loss from 2.2390 to 2.2467.",
+      "tangible_gain_zh": "与 Cheap 相比，Full 在 Alice 上把预测损失从 2.2612 降至 2.2478 纳特，在 Austen 上却从 2.2390 升至 2.2467 纳特。",
+      "gap_en": "Both paired intervals include zero, so the CPU simulation shows neither a reliable win nor a hardware speedup.",
+      "gap_zh": "两组配对差值区间都包含零，CPU 模拟未证实稳定优势或硬件提速。"
     },
     {
       "id": "A08",
@@ -2391,7 +2746,18 @@ window.SITE_DATA = {
       "verification_summary_zh": "Terminal selection · matched grid 已与 certificate.json（tables.sensitivity）核对。归档发布版 pytest 通过 95 项。CPU 示例另用本地 wheel 验证。",
       "chart_site_path": "assets/charts/a08_tt_shampoo_bench.svg",
       "limit_en": "Neither fitted method hits the target on these controlled quadratics.",
-      "limit_zh": "在受控二次问题中，两种拟合方案均未达到目标。"
+      "limit_zh": "在受控二次问题中，两种拟合方案均未达到目标。",
+      "tier": 3,
+      "tier_en": "Diagnostic & Pitfall Audit",
+      "tier_zh": "避坑诊断与负面证伪工具",
+      "replaces_en": "Shampoo, an optimizer that rescales updates using past gradients.",
+      "replaces_zh": "用历史梯度调整更新幅度的 Shampoo 优化器。",
+      "what_changed_en": "Break the scaling calculation into smaller factors. Compare factors estimated from recent gradients with factors supplied from the known test problem.",
+      "what_changed_zh": "把缩放计算拆成多个小因子，对比从近期梯度估出的因子和由测试问题直接给出的因子。",
+      "tangible_gain_en": "With supplied factors the solver reached the target in 30 of 40 trials. With fitted factors it reached it in 0 of 40, even after rescaling the step.",
+      "tangible_gain_zh": "给定因子时，40 次试验有 30 次达标；自行拟合时为 0 次，即使调整步长也没有达标。",
+      "gap_en": "The reference depends on information the fitted method failed to recover, so this is not a demonstrated training improvement.",
+      "gap_zh": "参考方案依赖拟合方法未能恢复的信息，尚无神经网络训练收益证据。"
     },
     {
       "id": "A09",
@@ -2519,7 +2885,18 @@ window.SITE_DATA = {
       "verification_summary_zh": "Study A quality / B intervals 已与 a09_certificate.json（results.decision.A / B）核对。归档发布版 pytest 通过 77 项。CPU 示例另用本地 wheel 验证。",
       "chart_site_path": "assets/charts/a09_ultrametric_router_bench.svg",
       "limit_en": "No sparse path justified its CPU cost. Three feedback steps worsened load balance.",
-      "limit_zh": "离线对照中，稀疏路径未能抵消 CPU 成本，三步反馈加剧了负载不均。"
+      "limit_zh": "离线对照中，稀疏路径未能抵消 CPU 成本，三步反馈加剧了负载不均。",
+      "tier": 3,
+      "tier_en": "Diagnostic & Pitfall Audit",
+      "tier_zh": "避坑诊断与负面证伪工具",
+      "replaces_en": "Fixed-budget attention and flat mixture-of-experts routing.",
+      "replaces_zh": "固定读取预算的注意力和扁平混合专家路由（MoE）。",
+      "what_changed_en": "Let each query choose which earlier tokens to read. Separately, feed expert loads back into a tree router to try to distribute work more evenly.",
+      "what_changed_zh": "让每次查询自行选择要读的历史词元。另在树形路由中反馈各专家的负载，检验能否分配得更均匀。",
+      "tangible_gain_en": "At 64 reads the fixed rule had lower mean squared error than per-query selection (0.00419 vs 0.00515). Three feedback steps increased load variation by 0.07688 vs one.",
+      "tangible_gain_zh": "同样读取 64 次，固定规则的均方误差低于逐查询选择（0.00419 对 0.00515）。反馈从一步增至三步，负载变异系数反而增加 0.07688。",
+      "gap_en": "The sparse paths did not justify their CPU cost, and extra feedback made the imbalance worse.",
+      "gap_zh": "减少读取未抵消额外 CPU 开销，增加反馈还加剧了负载不均。"
     },
     {
       "id": "A10",
@@ -2620,7 +2997,18 @@ window.SITE_DATA = {
       "verification_summary_zh": "Original suffix / capped burst 已与 a10_certificate.json（results.scenarios）核对。归档发布版 pytest 通过 94 项。CPU 示例另用本地 wheel 验证。",
       "chart_site_path": "assets/charts/a10_arb_tensor_engine_bench.svg",
       "limit_en": "Synthetic scenarios only. Both rules lose money with capped, delayed exits.",
-      "limit_zh": "仅限合成情景。延迟退出且剩余损失封顶时，两种规则均亏损。"
+      "limit_zh": "仅限合成情景。延迟退出且剩余损失封顶时，两种规则均亏损。",
+      "tier": 3,
+      "tier_en": "Diagnostic & Pitfall Audit",
+      "tier_zh": "避坑诊断与负面证伪工具",
+      "replaces_en": "Order-book backtests that assume every leg of a hedge fills immediately.",
+      "replaces_zh": "假定对冲各笔订单都能立即成交的订单簿回测。",
+      "what_changed_en": "Replay partial fills and delayed exits. Compare a joint reserve rule with one based on observed fills when one side remains open.",
+      "what_changed_zh": "回放部分成交和延迟退出，检查单边未成交时，联合预留规则和按经验预留的规则各剩多少现金。",
+      "tangible_gain_en": "In the base simulation, final cash was 22.19585 for the joint rule and 22.59440 for the empirical rule. Capped, delayed exits pushed both below zero (−11.654 and −7.385).",
+      "tangible_gain_zh": "基础模拟中，联合规则和经验规则的期末现金分别为 22.19585 和 22.59440；限量且延迟退出时，两者均转负（−11.654 和 −7.385）。",
+      "gap_en": "These are synthetic cash balances, not market returns; the engine has no live exchange connection.",
+      "gap_zh": "这里只报告模拟现金余额，不代表市场收益，也没有接入实盘交易所。"
     }
   ],
 
