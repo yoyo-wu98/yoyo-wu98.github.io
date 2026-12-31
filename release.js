@@ -47,9 +47,12 @@
         const col = rows.slice(1).map(row => Number(row[i + 1]));
         return i === 0 ? Math.max(...col) : Math.min(...col);
       });
-      const body = rows.map(([name, ...scores]) => {
-        const failed = size === "3B" && format === "MXFP4" &&
-          ["bw_shared_full", "bw_dlr64", "fisher_bw_shared"].includes(name);
+      const retiredNames = new Set(["bw_shared_full", "bw_dlr64", "fisher_bw_shared"]);
+      const mainRows = rows.filter(([name]) => !retiredNames.has(name));
+      const retiredRows = rows.filter(([name]) => retiredNames.has(name));
+      const renderRow = ([name, ...scores]) => {
+        const failed = size === "3B" && format === "MXFP4" && retiredNames.has(name);
+        const isRetired = retiredNames.has(name);
         const avgNum = Number(scores[0]);
         const delta = name === "BF16"
           ? tr("Ref", "参照")
@@ -57,9 +60,16 @@
         const avgWin = name !== "BF16" && avgNum === best[0];
         const wtWin = name !== "BF16" && Number(scores[1]) === best[1];
         const pyWin = name !== "BF16" && Number(scores[2]) === best[2];
-        const rowClass = failed ? ' class="collapse"' : (name === "BF16" ? ' class="ref-row"' : "");
+        const rowClass = failed ? ' class="collapse"' : (name === "BF16" ? ' class="ref-row"' : (isRetired ? ' class="retired-row"' : ""));
         return `<tr${rowClass}><th scope="row">${escape(name)}</th><td${avgWin ? ' class="best"' : ""}>${escape(scores[0])}%</td><td${avgWin ? ' class="best"' : ""}>${delta}</td><td${wtWin ? ' class="best"' : ""}>${escape(scores[1])}</td><td${pyWin ? ' class="best"' : ""}>${escape(scores[2])}</td><td>${escape(scores[3])}</td></tr>`;
-      }).join("");
+      };
+      const divider = retiredRows.length
+        ? `<tr class="table-divider"><th colspan="6" scope="colgroup">${tr(
+            "Retired negative controls · high-condition full/low-rank transforms (do not deploy)",
+            "淘汰对照组 · 高条件数全矩阵/低秩变换（整模易雪崩，勿用于部署）"
+          )}</th></tr>`
+        : "";
+      const body = mainRows.map(renderRow).join("") + divider + retiredRows.map(renderRow).join("");
       return `<table><caption>Qwen2.5-${size} · ${format}</caption>
         <thead><tr>${columns.map(label => `<th scope="col">${label}</th>`).join("")}</tr></thead>
         <tbody>${body}</tbody></table>`;
