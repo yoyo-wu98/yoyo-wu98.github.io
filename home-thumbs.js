@@ -509,6 +509,18 @@
       });
       tag("K_code + T_comp", 0, .02, red, "left");
       tag("B_param", 1, 1.02, muted, "right");
+    } else if (key === "note-04") {
+      const front = .54 + .16 * phase;
+      field((x, y) => {
+        if (y < .11 || y > .89 || abs(x - .21) * W < 6) return 0;
+        const d = x - front - .055 * sin(7 * y + .5) - .025 * cos(15 * y);
+        const bands = .5 + .5 * cos(44 * d + 2 * sin(9 * y));
+        if (abs(d) < .038) return -.95;
+        return d < 0 ? .28 + .54 * bands : .15 + .13 * sin(90 * x + 73 * y);
+      });
+      path([[.21, .08], [.21, .92]], muted, .8, .85, [3, 4]);
+      tag("E_t", 0, .02, ink, "left");
+      tag("R_t = Ω ∖ E_t", 1, .02, muted, "right");
     }
   }
 

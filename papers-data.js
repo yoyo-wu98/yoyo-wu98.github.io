@@ -3377,6 +3377,21 @@ window.SITE_DATA = {
       gain: "Reported top-1 accuracy was 66.0% versus 56.5% for AlexNet, a difference of 9.5 percentage points. The comparison does not isolate the contribution of each resource.",
       gain_zh: "报告的首选类别准确率为 66.0%，比 AlexNet 的 56.5% 高 9.5 个百分点。该比较不能单独确定各项资源对准确率的贡献。",
     },
+    {
+      num: "04",
+      en: "Residuals, Specification Gaps, and Interpretive Authority",
+      summary: "A test can establish less than its readers infer. The note asks how to define what was measured, check the formal claim and let readers verify the result.",
+      title: "残差、规范缺口与解释权：关于 AI 意识边界、形式化伪证明与认知鸿沟的笔记",
+      href: "notes/note4.html",
+      date: "2026-12-31",
+      desc: "从模型纠错到形式化证明，讨论测试实际测量了什么、形式陈述是否忠实于原题，以及读者如何独立核验结果。",
+      what: "What does a model’s ability to correct mistakes tell us about consciousness? What does a proof checker establish when it accepts a proof of 1 = 0?",
+      what_zh: "模型能纠正自己的错误，能否据此判断它有意识？一份关于 1 = 0 的证明通过了检查，内核究竟确认了什么？",
+      innovation: "The equality holds in the zero ring but fails in the natural numbers. A summary that omits the domain can hide that change of question from the reader.",
+      innovation_zh: "同一个等式在零环里成立，在自然数中不成立。摘要若只写“证明通过”，读者就看不到题目在哪一步变了。",
+      gain: "Define a measurable task, compare the formal statement with the original question and publish the code and proof certificates so readers can repeat the checks.",
+      gain_zh: "把概念拆成可测的任务，逐条对照形式陈述与原题，公开可复现的代码、证明证书和审计工具，降低读者独立核验的成本。",
+    },
   ],
 };
 

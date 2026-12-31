@@ -6,18 +6,19 @@
   <meta name="author" content="Shuang (Yoyo) Wu · Bank of China">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath stroke='%23b8442a' stroke-width='3' d='M16 2v28M4 9l24 14M4 23L28 9'/%3E%3C/svg%3E">
   <title>237 行纯代码击败 AlexNet 背后：模型参数量、结构代码先验、测试时算力与数据质量的“四元能力边界” · Shuang (Yoyo) Wu</title>
-  <link rel="stylesheet" href="../styles.css?v=20261228r16">
-  <script src="../theme.js?v=20261228r16"></script>
-  <link rel="stylesheet" href="note-page.css?v=20261228r16">
+  <link rel="stylesheet" href="../styles.css?v=20261231v44">
+  <script src="../theme.js?v=20261231v44"></script>
+  <link rel="stylesheet" href="note-page.css?v=20261231v44">
 </head>
 <body>
   <canvas id="note-bg-canvas" aria-hidden="true"></canvas>
   <header class="bar">
     <a class="brand" href="../">Shuang (Yoyo) Wu</a>
     <nav>
-      <a href="../#papers">论文</a>
+      <a href="../#papers" data-i18n="papers">Papers</a>
+      <a href="../#tools" data-i18n="toolsNav">Tools</a>
       <a href="../#short-papers" data-i18n="shortNav">Short</a>
-      <a href="../#notes">全部随笔</a>
+      <a href="../#notes" data-i18n="notes">Notes</a>
       <button id="lang-toggle">EN</button>
       <button id="theme-toggle"></button>
     </nav>
@@ -114,14 +115,14 @@
 <p>从定理里直接导出一套<strong>紧凑结构代码先验 + 极小残差参数 / 循环计算头</strong>的可执行架构，在真实视觉（极限小参数 ImageNet / CIFAR-100）或小参数推理任务上画出实测的 <strong>Code–Param–Compute–DataQuality 帕累托前沿</strong>，正面与同参数量纯神经基线打擂台。</p>
 <p><strong>把数学做到能精准预言极限，把工程做到能直接改写帕累托前沿，这才是既在学界领先、又真正能撼动业界的硬仗。</strong></p>
     </article>
-    <footer><a rel="prev" href="note2.html"></a><a rel="next" href="note1.html"></a></footer>
+    <footer><a rel="prev" href="note2.html"></a><a rel="next" href="note4.html"></a></footer>
   </main>
   </div>
-  <script defer src="../assets/katex/katex.min.js?v=20261228r16"></script>
-  <script defer src="../assets/katex/auto-render.min.js?v=20261228r16" onload="renderMathInElement(document.querySelector('article'), {output: 'mathml', delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
-  <script src="../papers-data.js?v=20261228r16"></script>
-  <script src="../app.js?v=20261228r16"></script>
-  <script src="note-ascii.js?v=20261228r16"></script>
-  <script defer src="../live-toc.js?v=20261228r16"></script>
+  <script defer src="../assets/katex/katex.min.js?v=20261231v44"></script>
+  <script defer src="../assets/katex/auto-render.min.js?v=20261231v44" onload="renderMathInElement(document.querySelector('article'), {output: 'mathml', delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+  <script src="../papers-data.js?v=20261231v44"></script>
+  <script src="../app.js?v=20261231v44"></script>
+  <script src="note-ascii.js?v=20261231v44"></script>
+  <script defer src="../live-toc.js?v=20261231v44"></script>
 </body>
 </html>

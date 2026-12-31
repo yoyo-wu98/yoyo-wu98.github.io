@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Shuang (Yoyo) Wu · Bank of China">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath stroke='%23b8442a' stroke-width='3' d='M16 2v28M4 9l24 14M4 23L28 9'/%3E%3C/svg%3E">
+  <meta name="date" content="2026-12-31">
+  <title>残差、规范缺口与解释权：关于 AI 意识边界、形式化伪证明与认知鸿沟的笔记 · Shuang (Yoyo) Wu</title>
+  <link rel="stylesheet" href="../styles.css?v=20261231v44">
+  <script src="../theme.js?v=20261231v44"></script>
+  <link rel="stylesheet" href="note-page.css?v=20261231v44">
+</head>
+<body>
+  <canvas id="note-bg-canvas" aria-hidden="true"></canvas>
+  <header class="bar">
+    <a class="brand" href="../">Shuang (Yoyo) Wu</a>
+    <nav>
+      <a href="../#papers" data-i18n="papers">Papers</a>
+      <a href="../#tools" data-i18n="toolsNav">Tools</a>
+      <a href="../#short-papers" data-i18n="shortNav">Short</a>
+      <a href="../#notes" data-i18n="notes">Notes</a>
+      <button id="lang-toggle">EN</button>
+      <button id="theme-toggle"></button>
+    </nav>
+  </header>
+  <div class="reading-grid">
+    <aside class="live-toc" aria-label="Contents"></aside>
+  <main class="note-shell">
+    <p class="meta affiliation">吴双（Shuang (Yoyo) Wu） · 中国银行</p>
+    <article class="note-article" lang="zh-CN">
+      <h1>残差、规范缺口与解释权：关于 AI 意识边界、形式化伪证明与认知鸿沟的笔记</h1>
+<figure class="note-hero">
+  <canvas data-ascii-figure="note4-hero" aria-hidden="true"></canvas>
+  <figcaption>残差收缩与边界迁移。虚线标出起初的边界。已解释的范围 $E_t$ 向右扩张时，余下的 $R_t$ 随之缩小。</figcaption>
+</figure>
+<blockquote>
+<p><strong>写作边界</strong>：这是一篇关于方法与问题界定的笔记，不对机器是否有意识作哲学裁决。下文分开讨论三个问题：用排除法界定意识，边界会怎样移动？形式化证明通过了检查，怎样知道它回答了原题？当少数人能复核高能力模型的输出时，谁有权解释结果？</p>
+</blockquote>
+<hr>
+<h2>一、作为“未知残差”的意识定义与可拆解边界</h2>
+<p>模型把一道题答错了，随后指出错在哪里，改对了答案。这算不算它“知道自己错了”？假如后来发现，系统每次作答后都调用另一个程序检查结果，你对它是否“知道自己错了”的判断会改变吗？</p>
+<p>有些讨论用排除法界定意识：先把能用神经机制、条件反射或计算流程解释的现象逐一排除，把余下的统称为“意识”。这个<strong>排他性残差集合</strong>的划分标准只有一条：目前还没有解释。借数系扩张作类比，“非整数”可以指有理数 $1/2$，也可以指无理数 $\sqrt{2}$。把讨论范围扩到复数，还会包括 $i$。只说它们都不属于整数，无法说明各自的性质。</p>
+<p>固定要讨论的现象集合 $\Omega$，记时刻 $t$ 已有机制解释或统计解释的部分为 $E_t \subseteq \Omega$。按这种定义，意识的外延就是补集：</p>
+<p>$$R_t = \Omega \setminus E_t.$$</p>
+<p>如果解释标准不变，旧解释也仍然成立，那么 $E_t \subseteq E_{t+1}$ 就意味着 $R_{t+1} \subseteq R_t$。缩小的是我们尚未解释的范围。单凭这个变化，推不出系统的主观体验有所增减。</p>
+<p><a href="https://plato.stanford.edu/entries/turing-test/">图灵测试</a>考察特定对话条件下人能否分辨机器与人。即使模型通过测试，人们也可能转而要求它在陌生任务上主动纠错。行为门槛可以随工程进展上移，用它判定意识的做法也就失去了稳定的标准。</p>
+<p>工程上，可以固定题集和计算预算，逐项改变提示词、多轮推理和工具调度流程（Harness），记录模型改对了多少错题，又改错了多少对题。理论上，则可以追问：在不同实现中，是否有同一种涌现结构能预测这种纠错行为？这两个问题都比“还有什么解释不了”更具体。</p>
+<p><a href="https://plato.stanford.edu/entries/goedel-incompleteness/">哥德尔第一不完备定理</a>也有明确的适用范围。一个一致、可有效公理化且能表达足够多初等算术的形式系统，存在系统内既不能证明也不能否证的命题。由此不能断定某种经验现象永远无法解释，或某项工程能力无法实现。</p>
+<hr>
+<h2>二、形式化通过不等于语义忠实：从“证明 $1=0$”看规范缺口</h2>
+<p><a href="note1.html">笔记 01</a>讨论了怎样用外部核验器打破模型自产自评的循环。设想给模型一道题：“在自然数中证明 $1=0$。”评分只看 Lean 4 是否接受提交的证明。如果允许模型自行编写定理声明，它只要把自然数换成只有一个元素的环，就可以交出一份内核认可的证明。等式没变，题目已经变了。</p>
+<p>原题要求与验收条件之间的差距，称为<strong>规范缺口（Specification Gap）</strong>。审计一份形式化结果时，可以沿着四条线索回查。</p>
+<ol>
+<li><strong>公理与内核“逃逸”。</strong><code>sorry</code> 留下证明空缺，<code>axiom</code> 引入假设。两者都可通过<a href="https://lean-lang.org/doc/reference/latest/Axioms/">公理依赖</a>检查发现。<code>native_decide</code> 还要求信任编译器和实际执行的代码。<code>unsafe</code> 定义不能直接用作安全定理的证明。审计时要分清新增假设与扩大信任范围，不能把它们都视为内核出错。</li>
+<li><strong>定义漂移与退化结构。</strong>零环 $R=\{0\}$ 中的加法单位元与乘法单位元是同一元素，因而 $1=0$。重载数字字面量或记号也可能改变题意。正如 $10_2=2_{10}$，省去进制标记，读者就可能按另一套规则读数。</li>
+<li><strong>空前提坍缩（Ex Falso Quodlibet）。</strong>若要求整数 $n$ 同时满足 $n&lt;0$ 和 $n&gt;0$，就能从这组矛盾前提推出任意结论。要求给出一个空类型的元素也有同样的问题。可以先请证明者给出一例满足全部前提的对象。</li>
+<li><strong>目标平凡化。</strong>把 $1=0$ 弱化为“若 $1=0$，则 $1=0$”，就得到了恒真命题。关键词和等号都在，原本要证明的结论却已成了假设。</li>
+</ol>
+<figure class="note-fig">
+  <canvas data-ascii-figure="note4-fig1" aria-hidden="true"></canvas>
+  <figcaption>从数学意图到形式陈述，再到证明内核。四行依次标出信任依赖、定义、前提和目标。红线表示原题的约束可能在哪一步丢失。</figcaption>
+</figure>
+<p><a href="https://lean-lang.org/doc/reference/latest/ValidatingProofs/">内核检查</a>确认的是给定定义和公理下的推导。要核实它是否忠实于原题，应先锁定类型、定义、前提和目标，再核对证明依赖，并为前提提供非空模型的见证。注意，零环也非空。如果原题要求环非平凡，还须明确写出 $0 \ne 1$。静态规范审计工具 <code>lean-proof-audit</code> 的设计出发点，就是把这些检查与证明生成分开。</p>
+<hr>
+<h2>三、模型能力跃升后的验证门槛与“解释权分层”</h2>
+<p>把上一节的结果压缩成一句“证明已通过 Lean 4 检查”，这句话可能完全属实。可读者若没看到定理声明，便无从知道等式在哪个环里成立。即便拿到声明，也要知道该查什么，才会想到追问这个环有几个元素。</p>
+<p>当推理工具变得容易调用，提出这个问题和独立核验答案，可能比生成一份流畅的报告更费力。沿着信息传递的路径，可以看到<strong>解释权分层</strong>的过程：信号源掌握原始计算和证明记录；转译者在有限篇幅内选择呈现哪些信息；接收者依据摘要作决策，只有有限的时间和算力回查原始记录。</p>
+<figure class="note-fig">
+  <canvas data-ascii-figure="note4-fig2" aria-hidden="true"></canvas>
+  <figcaption>三方信息链。上方是从信号源经转译者送达接收者的摘要。下方红线表示接收者能回查的范围。预算固定时，核验成本 $c$ 越高，能追溯的环节越少。</figcaption>
+</figure>
+<p><a href="../papers/paper05.html">论文 05</a>用后验协方差区分信号揭示了多少信息、还留下多少不确定性。沿着这个思路，可以把转译者如何写摘要、接收者是否回查原文纳入一个核验能力不对称的多阶段贝叶斯说服博弈。这里多了一项决策：若核验预计能减少的损失为 $\Delta L$，一次核验的成本为 $c$，只考虑这两项的风险中性接收者会在 $\Delta L &gt; c$ 时核验。</p>
+<p>如果默认采纳摘要中的建议，随着 $c$ 上升，一些原本会被复查的建议就可能直接付诸实施。若转译者与接收者的利益不一致，接收者又缺少其他信息来源，转译者便可能从选择性披露中获得信息租金。这里的租金来自<strong>核验能力的不对称</strong>。这是一项有待检验的推论，并非论文 05 的既有结论。</p>
+<p>同样一行摘要，写成“在零环中，$1=0$ 通过了检查”，读者无需运行 Lean 就能发现它没有回答自然数问题。再附上原始声明、证明证书、可复现的代码和开源审计工具，读者还可以自行复查证明。</p>
+<hr>
+<h2>四、小结：把模糊争论拆回可检验的问题</h2>
+<ol>
+<li><strong>先定测量对象。</strong>研究纠错能力时，同时报告改对和改错的比例，分别以原先答错和答对的题目为分母。</li>
+<li><strong>分开验收两件事。</strong>一项记录内核接受了什么推导，另一项逐条核对声明与原题的差异。</li>
+<li><strong>让接收者能复查。</strong>摘要保留会改变结论的限定条件，公开证书、代码和审计工具，用独立复现所需的时间衡量核验门槛。</li>
+</ol>
+    </article>
+    <footer><a rel="prev" href="note3.html"></a><a rel="next" href="note1.html"></a></footer>
+  </main>
+  </div>
+  <script defer src="../assets/katex/katex.min.js?v=20261231v44"></script>
+  <script defer src="../assets/katex/auto-render.min.js?v=20261231v44" onload="renderMathInElement(document.querySelector('article'), {output: 'mathml', delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+  <script src="../papers-data.js?v=20261231v44"></script>
+  <script src="../app.js?v=20261231v44"></script>
+  <script src="note-ascii.js?v=20261231v44"></script>
+  <script defer src="../live-toc.js?v=20261231v44"></script>
+</body>
+</html>

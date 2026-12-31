@@ -18,6 +18,7 @@
   footer();
   document.addEventListener("languagechange",footer);
 
+  const cuts=[.81,.345,.47,.595];
   function paint(canvas,t) {
     const key=canvas.dataset.asciiFigure;
     const w=canvas.clientWidth,h=canvas.clientHeight,dpr=devicePixelRatio;
@@ -39,6 +40,7 @@
     const breathing=sin(t*.65);
     const phase=.5+.5*breathing;
     const ridge=x=>.19+.57*exp(-3*x)+.052*sin(8*x-t*.5);
+    const frontier=y=>.38+.32*phase+.055*sin(7*y+.5)+.025*cos(15*y);
     const shellEdge=(w-shell.offsetWidth)/2;
     // Sample a continuous scalar field. A stationary dither keeps motion coherent.
     for(let i=step/2;i<w;i+=step) {
@@ -127,6 +129,40 @@
             accent=!b;
             break;
           }
+          case "note4-hero": {
+            // A fixed reference and a moving frontier partition the same field.
+            if(x<.025||x>.975||y<.17||y>.86||abs(i-.21*w)<step) break;
+            const d=x-frontier(y);
+            const bands=.5+.5*cos(62*d+3*sin(9*y));
+            f=d<0 ? .27+.48*bands+.12*wave : .08+.24*noise*noise;
+            f+=.69*bell(d/.028);
+            accent=abs(d)<.023;
+            break;
+          }
+          case "note4-fig1": {
+            if(x<.26||x>.965) break;
+            const row=Math.round((y-.26)/.18);
+            if(row<0||row>=cuts.length) break;
+            const d=x-cuts[row], offset=y-(.26+.18*row);
+            const ripple=.012*sin(25*x-2*t+row);
+            f=bell((offset-ripple)/.04)*(d<0?.69+.28*wave:.18);
+            f+=.87*bell(d/.027)*bell(offset/.067);
+            accent=abs(d)<.034;
+            break;
+          }
+          case "note4-fig2": {
+            if(x<.03||x>.97) break;
+            // Many source streams share a single, bandwidth-limited channel.
+            const spread=clamp((.47-x)/.4);
+            const center=.46+.034*sin(13*x-1.6*t);
+            for(let k=-3;k<=3;k++){
+              const offset=k*.081+.032*sin(15*x+k-1.3*t);
+              f+=bell((y-center-spread*offset)/.032);
+            }
+            f*=.85/(1+6*(1-spread)**3);
+            accent=abs(x-.5)<.055;
+            break;
+          }
           default: {
             const r=hypot(u+.2*sin(7*y+t*.25),v+.16*cos(8*u-t*.32));
             f=(.37+.25*cos(13*r-t*.47)+.15*cos(20*y+t*.6))*edge*edge*(3-2*edge);
@@ -189,6 +225,31 @@
         line(.18,.75,.18,.38,red); label(.18,.38,"↑",red);
         line(.5,.34,.75,.56,red); label(.75,.56,"↘",red);
         label(.96,.93,"K_code + ΔB_param",muted,"right");line(.05,.2,.05,.86);line(.05,.86,.95,.86);
+        break;
+      case "note4-hero":
+        label(.025,.08,"E_t",ink,"left");
+        label(.975,.08,"R_t = Ω ∖ E_t",muted,"right");
+        line(.21,.15,.21,.88,muted,true);
+        label(.21,.935,"t₀");label(frontier(.86),.935,"t",red);
+        break;
+      case "note4-fig1":
+        label(.025,.08,"Intent",ink,"left");label(.47,.08,"Statement");label(.97,.08,"Kernel",ink,"right");
+        label(.265,.08,"→");label(.705,.08,"→");
+        ["Trust","Domain","Premise","Goal"].forEach((name,i)=>{
+          const y=.26+.18*i;
+          label(.025,y,"0"+(i+1)+" / "+name,muted,"left");
+          line(cuts[i],y-.068,cuts[i],y+.068,red);
+        });
+        break;
+      case "note4-fig2": {
+        label(.03,.08,"Source",ink,"left");label(.5,.08,"Relay",red);label(.97,.08,"Receiver",ink,"right");
+        label(.265,.08,"→");label(.705,.08,"→");
+        line(.5,.18,.5,.36,muted,true);line(.5,.56,.5,.75,muted,true);
+        const reach=.08+.59*phase;
+        line(.035,.83,reach,.83,muted,true);line(reach,.83,.965,.83,red);
+        label(reach,.83,"←",red);label(.965,.925,"Audit / c ↑",red,"right");
+        break;
+      }
     }
   }
   const visible=new Set();
