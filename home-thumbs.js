@@ -517,8 +517,9 @@
     phaseOffset = Number(e.target.value) * tau / 46;
     kick();
   });
-  let visible = new Set();
-  let observer, frame = 0, last = 0;
+  const visible = new Set();
+  let observed = [], frame = 0, last = 0;
+  let resizeTimer;
 
   function drawAll(t) {
     for (const c of visible) paintThumb(c, t);
@@ -540,33 +541,32 @@
     if (!reduced.matches && visible.size && !document.hidden) frame = requestAnimationFrame(tick);
   }
 
+  const observer = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (isIntersecting) visible.add(target);
+      else visible.delete(target);
+    }
+    kick();
+  }, { rootMargin: "200px" });
+
   function bind() {
-    if (observer) observer.disconnect();
-    visible.clear();
     const list = [...document.querySelectorAll(".home-thumb-canvas, .catalog-canvas")];
-    if (!list.length) return;
-    observer = new IntersectionObserver(entries => {
-      for (const e of entries) {
-        if (e.isIntersecting) {
-          visible.add(e.target);
-          paintThumb(e.target, reduced.matches ? 0 : performance.now() / 1000);
-        } else {
-          visible.delete(e.target);
-        }
-      }
-      kick();
-    }, { rootMargin: "120px" });
-    list.forEach(c => {
-      paintThumb(c, reduced.matches ? 0 : performance.now() / 1000);
-      observer.observe(c);
-    });
+    if (list.length === observed.length && list.every((c, i) => c === observed[i])) return;
+    observer.disconnect();
+    observer.takeRecords();
+    visible.clear();
+    observed = list;
+    list.forEach(c => observer.observe(c));
   }
 
   document.addEventListener("thumbsready", bind);
   document.addEventListener("themechange", kick);
   document.addEventListener("visibilitychange", kick);
   reduced.addEventListener("change", kick);
-  addEventListener("resize", kick);
-  document.fonts.ready.then(() => { bind(); kick(); });
+  addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(kick, 120);
+  });
+  document.fonts.ready.then(kick);
   bind();
 })();

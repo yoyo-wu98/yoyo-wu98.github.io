@@ -670,10 +670,34 @@ math[display=block] { display: block math; overflow: auto hidden; padding: .6em 
 #results li + li { margin-top: 16px; }
 #scope { border-bottom: 1px solid; }
 #limits { color: var(--secondary); margin: 15px 0; font-size: 16px; }
-.catalog-page footer { margin: 0; align-items: start; gap: 22px; }
+:is(.catalog-page, .tool-page) footer { margin: 0; align-items: start; gap: 22px; }
 .catalog-page footer a { max-width: 46%; }
-.catalog-page footer span { display: block; margin-bottom: 8px; }
-.catalog-page footer a:last-child { text-align: right; }
+:is(.catalog-page, .tool-page) footer span { display: block; margin-bottom: 8px; }
+:is(.catalog-page, .tool-page) footer a:last-child { text-align: right; }
+
+.tool-page {
+  width: min(1080px, 100% - 2 * var(--edge));
+  margin: clamp(12px, 3vh, 44px) auto 0;
+  overflow-wrap: anywhere;
+}
+.tool-page h1 { font: 400 clamp(20px, 2.4vw, 34px)/1.35 var(--mono); }
+.tool-page h1 span { color: var(--secondary); font-size: 14px; white-space: nowrap; }
+.tool-page .tool-benchmark { border-bottom: 1px solid var(--line); }
+.tool-page footer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+}
+.tool-page footer a { justify-self: start; }
+.tool-page footer a[rel="next"] { justify-self: end; }
+.tool-page footer a:hover { color: var(--accent); }
+@media (max-width: 1159px) {
+  .tool-page footer { padding-bottom: 84px; }
+}
+@media (max-width: 640px) {
+  .tool-page footer { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tool-page footer a:not([rel]) { grid-area: 1 / 1 / 2 / -1; }
+  .tool-page footer span { font-size: 12px; }
+}
 @media (max-width: 880px) {
   .catalog-page { display: block; }
   .catalog-plate { margin: 32px 0 0; }
@@ -713,6 +737,13 @@ math[display=block] { display: block math; overflow: auto hidden; padding: .6em 
 #setup-guide[open] { margin-bottom: 32px; }
 .engine-head { margin-bottom: 20px; }
 .engine-name h3 span { display: inline; margin-inline-start: .45em; }
+.tool-card { padding: 24px 0; scroll-margin-top: 18px; }
+.tool-card .engine-head, .tool-card .utility-tagline { margin-bottom: 12px; }
+.tool-card h3 a:is(:hover, :focus-visible), .tool-card .tool-open { color: var(--accent); }
+.tool-card h3 a::after { content: " →"; font-size: .8em; opacity: 0; }
+.tool-card h3 a:is(:hover, :focus-visible)::after { opacity: 1; }
+.tool-card .actions { margin: 12px 0 0; row-gap: 8px; }
+.tool-card .tool-open:hover { color: var(--ink); }
 .engineering-summary { margin: 0 0 20px; }
 .engineering-summary > div {
   display: grid;

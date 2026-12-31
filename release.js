@@ -1,4 +1,4 @@
-// Shared by the index and the eleven companion pages. Only copies, never executes.
+// Shared by the index, tool pages and companion papers. Only copies, never executes.
 (() => {
   const script = "curl -fsSL https://raw.githubusercontent.com/yoyo-wu98/mathematical-monographs/main/wheels/install_all.sh | bash";
   const guide = "https://github.com/yoyo-wu98/mathematical-monographs/blob/main/wheels/README.md";
@@ -20,6 +20,7 @@
   }
 
   function badge(e, zh) {
+    if (e.badge_en) return `<span class="tier-label">${escape(zh ? e.badge_zh : e.badge_en)}</span>`;
     const short = ["", "Practical Gain", "Conditional Prototype", "Diagnostic / Pitfall Audit"];
     return `<span class="tier-label" title="${escape(zh ? e.tier_zh : e.tier_en)}">Tier ${e.tier} · ${zh ? e.tier_zh : short[e.tier]}</span>`;
   }
@@ -31,15 +32,69 @@
     ["gap", "Limits & caveats", "局限与适用边界"]
   ];
 
-  function summary(e, zh, fields = engineFields) {
-    return `<dl class="engineering-summary">${fields.map(([key, en, cn, format = escape]) =>
+  function summary(e, zh, fields = engineFields, className = "engineering-summary") {
+    return `<dl class="${className}">${fields.map(([key, en, cn, format = escape]) =>
       `<div><dt>${zh ? cn : en}</dt><dd>${format(e[key + (zh ? "_zh" : "_en")])}</dd></div>`).join("")}</dl>`;
   }
 
-  function trackE(e, zh, onPaper) {
+  function toolHead(item, zh, { href, mark, standalone } = {}) {
+    const tag = standalone ? "h1" : "h3";
+    const icon = mark ? `<img class="utility-mark" src="${escape(mark)}" width="20" height="20" alt=""> ` : "";
+    const name = `${icon}${escape(item.package)}${href && item.mlx ? " + bw_mlx" : ""} <span>v${escape(item.version)}</span>`;
+    return `<div class="engine-head">
+      <div class="engine-name">
+        <span class="meta">${item.id}</span>
+        <${tag}>${href ? `<a href="${href}">${name}</a>` : name}</${tag}>
+      </div>
+      ${badge(item, zh)}
+    </div>`;
+  }
+
+  function engineCard(e, zh) {
+    const tr = (en, cn) => zh ? cn : en;
+    const slug = e.id.toLowerCase();
+    const href = `tools/${slug}.html`;
+    // F01 leads with the hardware result; its per-format breakdown stays on the tool page.
+    const fields = [
+      ["replaces", "What it does", "做了什么"],
+      ["what_changed", "Innovation", "核心创新"],
+      ["tangible_gain", "Measured gain", "优化效果", value => escape(e.mlx ? value.split("\n", 1)[0] : value)]
+    ];
+    return `<article class="engine tool-card">
+      ${toolHead(e, zh, { href })}
+      ${summary(e, zh, fields, "paper-brief")}
+      <div class="actions">
+        <a class="tool-open" href="${href}">${tr("Details &amp; benchmarks →", "查看详情与实测 →")}</a>
+        <a href="papers/${slug}.html">${tr("Paper", "论文")}</a>
+        <a class="external" href="${escape(e.repo)}">${tr("GitHub Source", "GitHub 源码")}</a>
+      </div>
+    </article>`;
+  }
+
+  function utilityCard(u, zh) {
+    const tr = (en, cn) => zh ? cn : en;
+    const href = `tools/${u.slug}.html`;
+    const fields = [
+      ["coverage", "What it does", "做了什么"],
+      ["review", "Innovation", "核心创新"],
+      ["interfaces", "What it improves", "优化了什么"]
+    ];
+    return `<article class="engine tool-card utility-card" id="${u.slug}">
+      ${toolHead(u, zh, { href })}
+      <p class="utility-tagline">${escape(tr(u.tagline_en, u.tagline_zh))}</p>
+      ${summary(u, zh, fields, "paper-brief")}
+      <div class="actions">
+        <a class="tool-open" href="${href}">${tr("Demo, screenshots &amp; usage →", "查看演示、截图与用法 →")}</a>
+        <a class="external" href="${escape(u.repo)}">${tr("GitHub Source", "GitHub 源码")}</a>
+        <a class="external" href="${escape(u.pr)}">${tr("Upstream Repo", "上游仓库")}</a>
+      </div>
+    </article>`;
+  }
+
+  function trackE(e, zh, prefix) {
     const tr = (en, cn) => zh ? cn : en;
     const read = key => escape(e[key + (zh ? "_zh" : "_en")]);
-    const path = (onPaper ? "../" : "") + e.llm_3b_chart;
+    const path = prefix + e.llm_3b_chart;
     const tables = e.llm_table.map(({ size, format, rows }) => {
       const columns = [tr("Method", "方案"), tr("Avg ↑", "平均 ↑"), tr("Δ vs BF16 (pp)", "较 BF16 (百分点)"), "WT2 ↓", "PY ↓", tr("Cal (s)", "校准 (秒)")];
       const bf16Avg = Number(rows[0][1]);
@@ -101,11 +156,11 @@
     </div>`;
   }
 
-  function mlxPanel(mlx, zh, onPaper) {
+  function mlxPanel(mlx, zh, prefix) {
     const tr = (en, cn) => zh ? cn : en;
-    const path = (onPaper ? "../" : "") + mlx.chart;
-    const nvPath = mlx.nvfp4_chart ? (onPaper ? "../" : "") + mlx.nvfp4_chart : "";
-    const mxPath = mlx.mxfp4_chart ? (onPaper ? "../" : "") + mlx.mxfp4_chart : "";
+    const path = prefix + mlx.chart;
+    const nvPath = mlx.nvfp4_chart ? prefix + mlx.nvfp4_chart : "";
+    const mxPath = mlx.mxfp4_chart ? prefix + mlx.mxfp4_chart : "";
     const repo = "https://github.com/yoyo-wu98/mathematical-monographs/tree/main/engines/bw_mlx";
     const command = `python3 -m pip install https://raw.githubusercontent.com/yoyo-wu98/mathematical-monographs/main/wheels/bw_mlx-0.3.0-py3-none-any.whl
 # Lowest 4-bit WT2 perplexity in this test: 1.74 GB NVFP4 (max κ = 1.0, 5.5 s):
@@ -203,11 +258,11 @@ python3 -m bw_mlx generate --model qwen_nvfp4 --prompt "The river" --max-tokens 
     </section>`;
   }
 
-  function benchmark(e, zh, onPaper) {
+  function benchmark(e, zh, prefix) {
     const tr = (en, cn) => zh ? cn : en;
     const table = e.benchmark_table;
     const columns = tr(table.columns_en, table.columns_zh);
-    const path = (onPaper ? "../" : "") + e.chart_site_path;
+    const path = prefix + e.chart_site_path;
     const alt = e.id + " · " + tr(e.short + " benchmark", e.short_zh + "实测对照图");
     const caption = e.id + " · " + tr("Evaluation table", "实测对照表");
     // A09 reports intervals only for Study B. Keep missing entries distinct from zero.
@@ -220,8 +275,8 @@ python3 -m bw_mlx generate --model qwen_nvfp4 --prompt "The river" --max-tokens 
         `<td${align(i + 1)}>${cell(v)}</td>`).join("")}</tr>`).join("");
 
     return `<div class="tool-benchmark">
-      ${e.mlx ? mlxPanel(e.mlx, zh, onPaper) : ""}
-      ${e.llm_3b_chart ? trackE(e, zh, onPaper) + `<h4 class="cpu-title">${tr(
+      ${e.mlx ? mlxPanel(e.mlx, zh, prefix) : ""}
+      ${e.llm_3b_chart ? trackE(e, zh, prefix) + `<h4 class="cpu-title">${tr(
         "Locked CPU monograph Table 1 · Gaussian rounding error only",
         "锁定的 CPU 专著表 1 · 仅核验高斯数据的舍入误差")}</h4>` : ""}
       <a class="chart-link" href="${path}" target="_blank" rel="noopener"
@@ -240,10 +295,13 @@ python3 -m bw_mlx generate --model qwen_nvfp4 --prompt "The river" --max-tokens 
     </div>`;
   }
 
-  function engine(e, zh, onPaper = false) {
+  function engine(e, zh, mode = "home") {
+    const onPaper = mode === true || mode === "paper";
+    const subpage = onPaper || mode === "tool";
+    const prefix = subpage ? "../" : "";
     const tr = (en, cn) => zh ? cn : en;
     const slug = e.id.toLowerCase();
-    const results = benchmark(e, zh, onPaper);
+    const results = benchmark(e, zh, prefix);
     const quickstart = tr("Python quickstart", "Python 快速上手");
     const example = `<div class="tool-example">
       ${copy(e.quickstart_py, tr("Copy Python", "复制 Python"))}
@@ -251,15 +309,9 @@ python3 -m bw_mlx generate --model qwen_nvfp4 --prompt "The river" --max-tokens 
     </div>`;
 
     return `<article class="engine" aria-label="${escape(tr(e.title, e.title_zh))}">
-      <div class="engine-head">
-        <div class="engine-name">
-          <span class="meta">${e.id}</span>
-          <h3>${e.package} <span>v${e.version}</span></h3>
-        </div>
-        ${badge(e, zh)}
-      </div>
+      ${toolHead(e, zh, { standalone: mode === "tool" })}
       ${summary(e, zh)}
-      ${onPaper ? results : `
+      ${subpage ? results : `
         <details class="tool-bench-details" id="bench-${slug}"${e.id === "F01" ? " open" : ""}>
           <summary>${e.llm_3b_chart ? tr("Qwen2.5 · 3B and 0.5B results", "Qwen2.5 · 3B 与 0.5B 整模实测") : tr("Visual benchmark & evaluation table", "实测图表与评估数据")}</summary>
           ${results}
@@ -267,11 +319,11 @@ python3 -m bw_mlx generate --model qwen_nvfp4 --prompt "The river" --max-tokens 
       <div class="actions">
         ${copy("pip install " + e.release_download_url, tr("Copy pip install", "复制 pip install"))}
         <a class="external" href="${e.release_download_url}">Wheel (.whl)</a>
-        ${onPaper ? "" : `<a href="papers/${slug}.html">${tr("Paper", "论文")}</a>`}
+        ${onPaper ? "" : `<a href="${prefix}papers/${slug}.html">${tr("Paper", "论文")}</a>`}
         <a class="external" href="${e.showcase_repo_url}">${tr("Visual Showcase", "可视化展示")}</a>
         <a class="external" href="${e.repo}">${tr("GitHub Source", "GitHub 源码")}</a>
       </div>
-      ${onPaper ? `<h4 class="quickstart-title">${quickstart}</h4>${example}` :
+      ${subpage ? `<h4 class="quickstart-title">${quickstart}</h4>${example}` :
         `<details id="python-${slug}"><summary>${quickstart}</summary>${example}</details>`}
       <details id="api-${slug}">
         <summary>${tr("Public API", "公开 API")} (${e.public_api.length}) · SHA-256</summary>
@@ -282,7 +334,8 @@ python3 -m bw_mlx generate --model qwen_nvfp4 --prompt "The river" --max-tokens 
     </article>`;
   }
 
-  function utility(u, zh) {
+  function utility(u, zh, subpage = false) {
+    const prefix = subpage ? "../" : "";
     const tr = (en, cn) => zh ? cn : en;
     const flags = text => escape(text).replace(/--[a-z-]+/g, "<code>$&</code>");
     const fields = [
@@ -296,18 +349,12 @@ python3 -m bw_mlx generate --model qwen_nvfp4 --prompt "The river" --max-tokens 
       tr("02 / Light Theme", "02 / 浅色界面"),
       tr("03 / Session & Draft Review", "03 / 历史对话与草稿筛选")
     ];
-    const image = (src, alt) => `<a class="chart-link" href="${escape(src)}" target="_blank" rel="noopener">
-      <img src="${escape(src)}" width="1200" height="865" loading="lazy" alt="${escape(alt)}">
+    const image = (src, alt) => `<a class="chart-link" href="${escape(prefix + src)}" target="_blank" rel="noopener">
+      <img src="${escape(prefix + src)}" width="1200" height="865" loading="lazy" alt="${escape(alt)}">
     </a>`;
     const quickstart = copy(u.quickstart, tr("Copy quickstart", "复制上手命令"));
     return `<article class="engine utility-entry" id="${u.slug}" aria-label="${escape(tr(u.title_en, u.title_zh))}">
-      <div class="engine-head">
-        <div class="engine-name">
-          <span class="meta">${u.id}</span>
-          <h3><img class="utility-mark" src="${escape(u.mark)}" width="20" height="20" alt=""> ${escape(u.package)} <span>v${escape(u.version)}</span></h3>
-        </div>
-        <span class="tier-label">${escape(tr(u.badge_en, u.badge_zh))}</span>
-      </div>
+      ${toolHead(u, zh, { mark: prefix + u.mark, standalone: subpage })}
       <p class="utility-tagline">${escape(tr(u.tagline_en, u.tagline_zh))}</p>
       ${summary(u, zh, fields)}
       <details class="tool-bench-details" id="bench-${u.slug}" open>
@@ -368,5 +415,5 @@ python3 -m bw_mlx generate --model qwen_nvfp4 --prompt "The river" --max-tokens 
     button.textContent = zh ? "已复制" : "Copied";
     timers.set(button, setTimeout(() => { button.textContent = button.dataset.label; }, 1800));
   });
-  window.Release = { engine, installer, badge, utility };
+  window.Release = { engine, engineCard, utility, utilityCard, installer, badge };
 })();

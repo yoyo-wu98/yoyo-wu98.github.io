@@ -6,7 +6,7 @@
       read: "View papers", openTools: "Tools & Engines", core: "Core Monographs",
       engines: "Engineering tools", toolsNav: "Tools", frontierNav: "Frontier",
       topLink: "Top ↑", utility: "Utility · Standalone App",
-      toolsIntro: "Compare 11 research engines or jump to Prune to free up disk space. Tier 1 means a gain on a specific test, not a guarantee for your workload.",
+      toolsIntro: "Each tool has its own page with installation instructions. See the full benchmarks for 11 research engines or watch the Prune demo.",
       paperBrief: ["What it does", "Innovation", "Optimization"],
       noteBrief: ["Question", "Core idea", "Takeaway"],
       setup: "Install the 11 packages · Python 3.11+ / Original CPU charts",
@@ -22,7 +22,7 @@
       read: "浏览论文", openTools: "工程工具", core: "核心专著",
       engines: "工程工具与引擎", toolsNav: "工具", frontierNav: "前沿",
       topLink: "回到顶部 ↑", utility: "独立工具 · 开源应用",
-      toolsIntro: "想腾出硬盘空间，可以直接看独立清理工具 Prune。其余 11 个研究引擎按测试结果分级。一级引擎在指定测试中有实测收益，换模型或数据仍需复测。",
+      toolsIntro: "每个工具都有独立页面和安装说明，可查看 11 个研究引擎的完整实测结果或 Prune 的操作演示。",
       paperBrief: ["做了什么", "核心创新", "优化与结论"],
       noteBrief: ["讨论什么", "核心观点", "实践启发"],
       setup: "安装 11 个工具包 · Python 3.11 及以上 / 原始 CPU 对照图",
@@ -47,16 +47,20 @@
   let zh = !list;
   try { zh = (localStorage.getItem("language") || (list ? "en" : "zh")) === "zh"; } catch {}
 
-  function renderToolList(id, html) {
-    const tools = document.getElementById(id);
-    // Apply the default disclosures only once, then keep the reader's choices.
-    const firstRender = !tools.childElementCount;
-    const expanded = new Set([...tools.querySelectorAll("details[open]")].map(el => el.id));
-    tools.innerHTML = html;
-    if (!firstRender) {
-      tools.querySelectorAll("details").forEach(el => { el.open = expanded.has(el.id); });
-    }
-  }
+  const overview = document.getElementById("overview-figure");
+  document.getElementById("setup-guide")?.addEventListener("toggle", event => {
+    if (!event.target.open || overview.querySelector("img")) return;
+    const link = document.createElement("a");
+    link.className = "chart-link";
+    link.href = overview.dataset.src;
+    link.target = "_blank";
+    link.rel = "noopener";
+    const chart = new Image(1040, 620);
+    chart.alt = (zh ? labels.zh : labels.en).overviewAlt;
+    chart.src = overview.dataset.src;
+    link.append(chart);
+    overview.prepend(link);
+  });
 
   function brief(item, headings, fallback) {
     const values = ["what", "innovation", "gain"].map(key => item[zh ? key + "_zh" : key]);
@@ -102,7 +106,7 @@
               <a href="${url}">${t.show}</a>
               <a class="external" href="${paper.pdf}">PDF</a>
               <a class="external" href="${paper.repo}">${t.source}</a>
-              ${engine ? `<a class="engine-jump" href="#engine-${paper.slug}">${engine.package} v${engine.version}</a>` : ""}
+              ${engine ? `<a class="engine-jump" href="tools/${paper.slug}.html">${engine.package} v${engine.version}</a>` : ""}
             </div>
           </div>
         </div>
@@ -120,21 +124,22 @@
     const tiers = [1, 2, 3].map(tier => {
       const group = engines.filter(e => e.tier === tier);
       const links = group.map(e =>
-        `<a href="#engine-${e.id.toLowerCase()}"><span>${e.id}</span> ${e.package}${e.mlx ? " + bw_mlx" : ""}</a>`).join("");
+        `<a href="tools/${e.id.toLowerCase()}.html"><span>${e.id}</span> ${e.package}${e.mlx ? " + bw_mlx" : ""}</a>`).join("");
       return `<div class="tier-line">${Release.badge(group[0], zh)}<div>${links}</div></div>`;
     });
     if (utilities.length) {
       const links = utilities.map(u =>
-        `<a href="#utility-${u.slug}"><span>${u.id}</span> ${u.package} · ${zh ? u.name_zh : u.name_en}</a>`).join("");
+        `<a href="tools/${u.slug}.html"><span>${u.id}</span> ${u.package} · ${zh ? u.name_zh : u.name_en}</a>`).join("");
       tiers.push(`<div class="tier-line"><span class="tier-label">${t.utility}</span><div>${links}</div></div>`);
     }
     document.getElementById("tier-index").innerHTML = tiers.join("");
     document.getElementById("installer").innerHTML = Release.installer(zh);
-    document.querySelector(".tool-overview-fig img").alt = t.overviewAlt;
-    renderToolList("engine-list", engines.map(e =>
-      `<li id="engine-${e.id.toLowerCase()}">${Release.engine(e, zh)}</li>`).join(""));
-    renderToolList("utility-list", utilities.map(u =>
-      `<li id="utility-${u.slug}">${Release.utility(u, zh)}</li>`).join(""));
+    const chart = overview.querySelector("img");
+    if (chart) chart.alt = t.overviewAlt;
+    document.getElementById("engine-list").innerHTML = engines.map(e =>
+      `<li id="engine-${e.id.toLowerCase()}">${Release.engineCard(e, zh)}</li>`).join("");
+    document.getElementById("utility-list").innerHTML = utilities.map(u =>
+      `<li id="utility-${u.slug}">${Release.utilityCard(u, zh)}</li>`).join("");
     essays.innerHTML = notes.map(n => `<li><article class="home-entry home-entry-note">
       <div class="home-copy">
         <a class="essay" href="${n.href}"><span class="num">${n.num}</span>${zh ? n.title : n.en}</a>
