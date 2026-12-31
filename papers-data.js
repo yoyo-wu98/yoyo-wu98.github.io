@@ -3031,6 +3031,47 @@ window.SITE_DATA = {
     }
   ],
 
+  utilities: [
+    {
+      id: "U01",
+      slug: "prune",
+      package: "Prune",
+      name_zh: "AI 空间修剪",
+      version: "2.0.0",
+      badge_en: "Utility · Open-Source App",
+      badge_zh: "独立工具 · 开源应用",
+      title_en: "Prune: Cross-Platform AI Cache, Artifact & Session Auditor",
+      title_zh: "Prune · AI 空间修剪：跨平台 AI 缓存、产物与会话审计",
+      tagline_en: "Zero-dependency disk cartography, stale artifact audit, and privacy-first session review for 28 AI coding tools.",
+      tagline_zh: "零依赖跨平台空间测绘、旧版产物审计与隐私优先的跨会话评审，覆盖 28 类 AI 工具。",
+      coverage_en: "28 AI tools and 193 rules across Windows, macOS, and Linux (Claude Code/Desktop, Codex, Cursor, Windsurf, Trae & TRAE SOLO, Antigravity, DeepSeek Harness, Kimi, WorkBuddy, Doubao Work, Ollama, Hugging Face, MCP/dev caches).",
+      coverage_zh: "覆盖 Windows / macOS / Linux 上 28 类 AI 工具、193 条内置规则（Claude Code/桌面版、Codex、Cursor、Windsurf、Trae 与 TRAE SOLO、Antigravity、DeepSeek Harness、Kimi、WorkBuddy、豆包 Work、Ollama、Hugging Face 及 MCP/依赖缓存）。",
+      review_en: "Three layers: built-in cache rules, directory audit for superseded versions and backups (re-verified at apply time), and cross-tool session review with secret redaction and dual consent. Optional semantic review auto-scans local Ollama/LM Studio, installed AI CLIs, or custom OpenAI-compatible APIs.",
+      review_zh: "三层审计：内置缓存规则、目录旧版与备份审计（执行前复核保留新版）、跨工具会话产物与脱敏 Review。默认纯离线规则初筛，并可按需自动扫描本机 Ollama / LM Studio、已装 AI CLI 或自定义 OpenAI 兼容 API 做语义重要性评估。",
+      interfaces_en: "Minimalist ASCII Cartography Web UI (BLOCK treemap, interactive ASCII tree, dual dark/light themes), Agent-Native structured CLI (--format agent / agent-md, --ai-backends), and an 11-tool zero-dependency MCP stdio server.",
+      interfaces_zh: "极简 ASCII 测绘 Web 界面（BLOCK 块图、交互式 ASCII 树图、深浅双主题）、Agent-Native 结构化 CLI（--format agent / agent-md、--ai-backends），以及零依赖 11 工具 MCP stdio 服务。",
+      safety_en: "Python 3.10+ standard library only (zero third-party runtime packages). Trash-first (never silently falls back to permanent delete), symlink/junction rejection, one-time plan_id + confirm_token, and strict protection for credentials, databases, and ~/WorkBuddy.",
+      safety_zh: "纯 Python 3.10+ 标准库与原生前端（零第三方运行依赖）。优先移入回收站/废纸篓且绝不静默改永久删除，拒绝穿越软链接，执行须一次性 plan_id + confirm_token，严格保护凭证、数据库与 ~/WorkBuddy 用户产出。",
+      repo: "https://github.com/yoyo-wu98/390_ai-cache-cleaner/tree/feat/optimize-v2",
+      pr: "https://github.com/suye0620/390_ai-cache-cleaner/pull/1",
+      quickstart: [
+        "git clone -b feat/optimize-v2 https://github.com/yoyo-wu98/390_ai-cache-cleaner.git",
+        "cd 390_ai-cache-cleaner",
+        "python3 tools/preview.py        # isolated demo (no real files touched)",
+        "python3 app.py --browser        # local Web UI",
+        "python3 app.py --ai-backends    # scan available local/API AI reviewers",
+        "python3 app.py --mcp            # 11-tool MCP stdio server"
+      ].join("\n"),
+      demo: "assets/prune/demo.gif",
+      previews: [
+        "assets/prune/preview-ascii.png",
+        "assets/prune/preview-light.png",
+        "assets/prune/preview-sessions.png"
+      ],
+      mark: "assets/prune/mark.svg"
+    }
+  ],
+
   notes: [
     {
       num: "01",

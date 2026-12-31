@@ -1,10 +1,11 @@
 (() => {
-  const { papers, notes, author, catalog, engines } = window.SITE_DATA;
+  const { papers, notes, author, catalog, engines, utilities = [] } = window.SITE_DATA;
   const labels = {
     en: {
       papers: "Papers", shortNav: "Short", shortPapers: "Short Papers", notes: "Notes", technical: "Technical Notes", language: "Essays in Chinese",
       read: "View papers", openTools: "Tools & Engines", core: "Core Monographs",
       engines: "Engineering tools", toolsNav: "Tools", frontierNav: "Frontier",
+      utility: "Utility · Standalone App",
       toolsIntro: "Choose a tool by the evidence behind it. Tier 1 means a measured gain on a specific task, not a guarantee for your workload.",
       setup: "Install the 11 packages · Python 3.11+ / Original CPU charts",
       overviewAlt: "Eleven engines with their baselines, results and limits",
@@ -18,6 +19,7 @@
       papers: "论文", shortNav: "短论文", shortPapers: "短论文", notes: "随笔", technical: "技术随笔", language: "中文原文",
       read: "浏览论文", openTools: "工程工具", core: "核心专著",
       engines: "工程工具与引擎", toolsNav: "工具", frontierNav: "前沿",
+      utility: "独立工具 · 开源应用",
       toolsIntro: "一级工具在指定任务上有实测收益，换模型或数据仍需复测。",
       setup: "安装 11 个工具包 · Python 3.11 及以上 / 原始 CPU 对照图",
       overviewAlt: "11 个引擎的对照基线、实测结果与适用边界",
@@ -40,6 +42,17 @@
   }
   let zh = !list;
   try { zh = (localStorage.getItem("language") || (list ? "en" : "zh")) === "zh"; } catch {}
+
+  function renderToolList(id, html) {
+    const tools = document.getElementById(id);
+    // Apply the default disclosures only once, then keep the reader's choices.
+    const firstRender = !tools.childElementCount;
+    const expanded = new Set([...tools.querySelectorAll("details[open]")].map(el => el.id));
+    tools.innerHTML = html;
+    if (!firstRender) {
+      tools.querySelectorAll("details").forEach(el => { el.open = expanded.has(el.id); });
+    }
+  }
 
   function render() {
     const t = zh ? labels.zh : labels.en;
@@ -93,23 +106,24 @@
       document.getElementById(id + "-list").innerHTML =
         catalog.filter(p => p.code.startsWith(prefix)).map(entry).join("");
     }
-    document.getElementById("tier-index").innerHTML = [1, 2, 3].map(tier => {
+    const tiers = [1, 2, 3].map(tier => {
       const group = engines.filter(e => e.tier === tier);
       const links = group.map(e =>
         `<a href="#engine-${e.id.toLowerCase()}"><span>${e.id}</span> ${e.package}${e.mlx ? " + bw_mlx" : ""}</a>`).join("");
       return `<div class="tier-line">${Release.badge(group[0], zh)}<div>${links}</div></div>`;
-    }).join("");
+    });
+    if (utilities.length) {
+      const links = utilities.map(u =>
+        `<a href="#utility-${u.slug}"><span>${u.id}</span> ${u.package} · ${u.name_zh}</a>`).join("");
+      tiers.push(`<div class="tier-line"><span class="tier-label">${t.utility}</span><div>${links}</div></div>`);
+    }
+    document.getElementById("tier-index").innerHTML = tiers.join("");
     document.getElementById("installer").innerHTML = Release.installer(zh);
     document.querySelector(".tool-overview-fig img").alt = t.overviewAlt;
-    const tools = document.getElementById("engine-list");
-    // A language switch should not close the comparison someone is reading.
-    const expanded = [...tools.querySelectorAll("details[open]")].map(el => el.id);
-    const firstRender = !tools.childElementCount;
-    tools.innerHTML = engines.map(e =>
-      `<li id="engine-${e.id.toLowerCase()}">${Release.engine(e, zh)}</li>`).join("");
-    if (!firstRender) {
-      tools.querySelectorAll("details").forEach(el => { el.open = expanded.includes(el.id); });
-    }
+    renderToolList("engine-list", engines.map(e =>
+      `<li id="engine-${e.id.toLowerCase()}">${Release.engine(e, zh)}</li>`).join(""));
+    renderToolList("utility-list", utilities.map(u =>
+      `<li id="utility-${u.slug}">${Release.utility(u, zh)}</li>`).join(""));
     essays.innerHTML = notes.map(n => `<li><article class="home-entry home-entry-note">
       <div class="home-copy">
         <a class="essay" href="${n.href}"><span class="num">${n.num}</span>${zh ? n.title : n.en}</a>

@@ -24,15 +24,16 @@
     return `<span class="tier-label" title="${escape(zh ? e.tier_zh : e.tier_en)}">Tier ${e.tier} · ${zh ? e.tier_zh : short[e.tier]}</span>`;
   }
 
-  function summary(e, zh) {
-    const fields = [
-      ["replaces", "Targets", "对标现有工具"],
-      ["what_changed", "What changed", "具体改了什么"],
-      ["tangible_gain", "Real effect", "实测体感变化"],
-      ["gap", "Current gap", "当前短板与边界"]
-    ];
-    return `<dl class="engineering-summary">${fields.map(([key, en, cn]) =>
-      `<div><dt>${zh ? cn : en}</dt><dd>${escape(e[key + (zh ? "_zh" : "_en")])}</dd></div>`).join("")}</dl>`;
+  const engineFields = [
+    ["replaces", "Targets", "对标现有工具"],
+    ["what_changed", "What changed", "具体改了什么"],
+    ["tangible_gain", "Real effect", "实测体感变化"],
+    ["gap", "Current gap", "当前短板与边界"]
+  ];
+
+  function summary(e, zh, fields = engineFields) {
+    return `<dl class="engineering-summary">${fields.map(([key, en, cn, format = escape]) =>
+      `<div><dt>${zh ? cn : en}</dt><dd>${format(e[key + (zh ? "_zh" : "_en")])}</dd></div>`).join("")}</dl>`;
   }
 
   function trackE(e, zh, onPaper) {
@@ -281,6 +282,62 @@ python3 -m bw_mlx generate --model qwen_nvfp4 --prompt "The river" --max-tokens 
     </article>`;
   }
 
+  function utility(u, zh) {
+    const tr = (en, cn) => zh ? cn : en;
+    const flags = text => escape(text).replace(/--[a-z-]+/g, "<code>$&</code>");
+    const fields = [
+      ["coverage", "Coverage", "覆盖范围"],
+      ["review", "Audit & Review", "产物与会话评审"],
+      ["interfaces", "Interfaces", "交互形态", flags],
+      ["safety", "Safety & Stack", "安全边界与技术栈"]
+    ];
+    const captions = [
+      tr("01 / ASCII Tree", "01 / ASCII 树图"),
+      tr("02 / Light Drafting Theme", "02 / 浅色制图主题"),
+      tr("03 / Cross-Session Review", "03 / 跨会话评审")
+    ];
+    const image = (src, alt) => `<a class="chart-link" href="${escape(src)}" target="_blank" rel="noopener">
+      <img src="${escape(src)}" width="1200" height="865" loading="lazy" alt="${escape(alt)}">
+    </a>`;
+    const quickstart = copy(u.quickstart, tr("Copy quickstart", "复制上手命令"));
+    return `<article class="engine utility-entry" id="${u.slug}" aria-label="${escape(tr(u.title_en, u.title_zh))}">
+      <div class="engine-head">
+        <div class="engine-name">
+          <span class="meta">${u.id}</span>
+          <h3><img class="utility-mark" src="${escape(u.mark)}" width="20" height="20" alt=""> ${escape(u.package)} <span>v${escape(u.version)}</span></h3>
+        </div>
+        <span class="tier-label">${escape(tr(u.badge_en, u.badge_zh))}</span>
+      </div>
+      <p class="utility-tagline">${escape(tr(u.tagline_en, u.tagline_zh))}</p>
+      ${summary(u, zh, fields)}
+      <details class="tool-bench-details" id="bench-${u.slug}" open>
+        <summary>${tr("Demo & screenshots", "演示与界面预览")}</summary>
+        <figure class="prune-demo">
+          ${image(u.demo, tr("Prune disk map and session review", "Prune 空间测绘与会话评审"))}
+          <figcaption>${tr("Isolated demo · synthetic data, no deletion executed", "本机隔离演示 · 合成数据，未执行清理")}</figcaption>
+        </figure>
+        <div class="prune-gallery">
+          ${u.previews.map((src, i) => `<figure>
+            ${image(src, captions[i])}
+            <figcaption>${captions[i]}</figcaption>
+          </figure>`).join("")}
+        </div>
+      </details>
+      <div class="actions">
+        ${quickstart}
+        <a class="external" href="${escape(u.repo)}">${tr("GitHub Source", "GitHub 源码")}</a>
+        <a class="external" href="${escape(u.pr)}">${tr("Pull Request #1", "合并请求 #1")}</a>
+      </div>
+      <details id="cli-${u.slug}">
+        <summary>${tr("CLI & MCP quickstart", "CLI 与 MCP 快速上手")}</summary>
+        <div class="tool-example">
+          ${quickstart}
+          <pre><code>${escape(u.quickstart)}</code></pre>
+        </div>
+      </details>
+    </article>`;
+  }
+
   const timers = new WeakMap();
   document.addEventListener("click", async event => {
     const button = event.target.closest("[data-copy]");
@@ -311,5 +368,5 @@ python3 -m bw_mlx generate --model qwen_nvfp4 --prompt "The river" --max-tokens 
     button.textContent = zh ? "已复制" : "Copied";
     timers.set(button, setTimeout(() => { button.textContent = button.dataset.label; }, 1800));
   });
-  window.Release = { engine, installer, badge };
+  window.Release = { engine, installer, badge, utility };
 })();
