@@ -1379,7 +1379,92 @@ window.SITE_DATA = {
       "short": "Dual FP4 calibration",
       "short_zh": "对偶 FP4 校准",
       "abstract": "Compare Bures–Wasserstein metrics with measured MXFP4 and NVFP4 rounding losses. A ranking need not predict the size of the gain.",
-      "abstract_zh": "比较 Bures–Wasserstein 度量与 MXFP4、NVFP4 的实测舍入损失。排序正确不代表能预测改进幅度。"
+      "abstract_zh": "比较 Bures–Wasserstein 度量与 MXFP4、NVFP4 的实测舍入损失。排序正确不代表能预测改进幅度。",
+      "paper_code": "F01",
+      "paper_slug": "F01_bures_wasserstein_unified",
+      "chart_repo_path": "mathematical-monographs/frontier_papers/F01_bures_wasserstein_unified/bw_precond/docs/benchmark_chart.svg",
+      "chart_site_filename": "bw_precond_bench.svg",
+      "showcase_repo_url": "https://github.com/yoyo-wu98/mathematical-monographs/blob/main/frontier_papers/F01_bures_wasserstein_unified/bw_precond/README.md",
+      "tagline_en": "Choose a scale for grouped FP4 rounding before deploying a linear layer.",
+      "use_cases_en": [
+        "Compare maximum and RMS scales on calibration tensors.",
+        "Check how a dual coordinate change affects a rounded dot product."
+      ],
+      "tagline_zh": "在线性层部署前，比较分组 FP4 舍入的缩放策略。",
+      "use_cases_zh": [
+        "在校准张量上比较最大值与均方根缩放。",
+        "检查对偶坐标变换对舍入后点积的影响。"
+      ],
+      "headline_metrics": [
+        {
+          "label_en": "MX RMS error",
+          "label_zh": "MX RMS 误差",
+          "value": "0.0126931777",
+          "context_en": "MX32 max: 0.0132187623",
+          "context_zh": "MX32 最大值：0.0132187623"
+        },
+        {
+          "label_en": "NV RMS (1) error",
+          "label_zh": "NV RMS (1) 误差",
+          "value": "0.0121325674",
+          "context_en": "NV16 max: 0.0090452628",
+          "context_zh": "NV16 最大值：0.0090452628"
+        },
+        {
+          "label_en": "NV RMS (2) error",
+          "label_zh": "NV RMS (2) 误差",
+          "value": "0.0121323313",
+          "context_en": "NV16, unit gain",
+          "context_zh": "NV16，单位增益"
+        }
+      ],
+      "benchmark_table": {
+        "columns_en": [
+          "Format",
+          "Scale",
+          "Scalar MSE ↓"
+        ],
+        "columns_zh": [
+          "格式",
+          "缩放",
+          "标量均方误差 ↓"
+        ],
+        "rows": [
+          [
+            "MXFP4 / 32",
+            "Max",
+            "0.0132187623"
+          ],
+          [
+            "MXFP4 / 32",
+            "RMS",
+            "0.0126931777"
+          ],
+          [
+            "NVFP4 / 16",
+            "Max",
+            "0.0090452628"
+          ],
+          [
+            "NVFP4 / 16",
+            "RMS (1)",
+            "0.0121325674"
+          ],
+          [
+            "NVFP4 / 16",
+            "RMS (2)",
+            "0.0121323313"
+          ]
+        ]
+      },
+      "boundaries_en": "Use these certified integrals for independent standard Gaussian blocks. RMS reduces MXFP4 error but increases unit-gain NVFP4 error; neither predicts model perplexity or hardware throughput.",
+      "boundaries_zh": "这些认证积分仅适用于独立标准高斯分块。RMS 降低 MXFP4 误差，却增大单位增益 NVFP4 误差；不能据此推断模型困惑度或硬件吞吐量。",
+      "quickstart_py": "import torch\nfrom bw_precond import quantize_mxfp4\n\nx = torch.linspace(-2, 2, 64).reshape(2, 32)\nfor mode in (\"ocp\", \"rms\"):\n    restored = quantize_mxfp4(x, mode=mode)\n    print(mode, (restored - x).square().mean().item())",
+      "verification_summary_en": "B3 · Table 1 checked against unified_certificate.json (native_table.cells). Archived R12 pytest: 450 passed. CPU example checked separately against the local wheel.",
+      "verification_summary_zh": "B3 · Table 1 已与 unified_certificate.json（native_table.cells）核对。归档 R12 pytest 通过 450 项。CPU 示例另用本地 wheel 验证。",
+      "chart_site_path": "assets/charts/bw_precond_bench.svg",
+      "limit_en": "On Gaussian blocks, RMS helps MXFP4 but hurts unit-gain NVFP4.",
+      "limit_zh": "在高斯分块上，RMS 降低 MXFP4 误差，却增大单位增益 NVFP4 误差。"
     },
     {
       "id": "A01",
@@ -1406,7 +1491,87 @@ window.SITE_DATA = {
       "short": "KV cache compression",
       "short_zh": "KV 缓存压缩",
       "abstract": "Allocate bits to keys and values and compare gauges and codecs. Track the bytes held in memory separately from the rows read.",
-      "abstract_zh": "为键和值分配比特，比较规范变换与编解码器。分别记录驻留字节数和读取行数。"
+      "abstract_zh": "为键和值分配比特，比较规范变换与编解码器。分别记录驻留字节数和读取行数。",
+      "paper_code": "A01",
+      "paper_slug": "A01_kv_geom_cache_engine",
+      "chart_repo_path": "mathematical-monographs/atg_applied/A01_kv_geom_cache_engine/docs/benchmark_chart.svg",
+      "chart_site_filename": "a01_kv_geom_cache_bench.svg",
+      "showcase_repo_url": "https://github.com/yoyo-wu98/mathematical-monographs/blob/main/atg_applied/A01_kv_geom_cache_engine/README.md",
+      "tagline_en": "Store attention keys and values in fewer bits and measure what changes when the model reads them.",
+      "use_cases_en": [
+        "Check attention error before extending a decoder context.",
+        "Account for codes, metadata and scratch separately under a memory cap."
+      ],
+      "tagline_zh": "用更少的位数存储注意力键和值，测量模型读取时产生的误差。",
+      "use_cases_zh": [
+        "扩展解码器上下文前检查注意力误差。",
+        "在内存上限下分别核算编码、元数据与临时空间。"
+      ],
+      "headline_metrics": [
+        {
+          "label_en": "Test MSE",
+          "label_zh": "测试误差",
+          "value": "0.0004520981",
+          "context_en": "Geom4 vs KIVI4 0.0009585157",
+          "context_zh": "Geom4 对照 KIVI4 0.0009585157"
+        },
+        {
+          "label_en": "Earlier MSE",
+          "label_zh": "早期验证误差",
+          "value": "0.001329766",
+          "context_en": "Geom4 vs KIVI4 0.001074914",
+          "context_zh": "Geom4 对照 KIVI4 0.001074914"
+        },
+        {
+          "label_en": "Earlier baseline",
+          "label_zh": "早期基线",
+          "value": "0.001074914",
+          "context_en": "KIVI4 at 8192",
+          "context_zh": "长度 8192 的 KIVI4"
+        }
+      ],
+      "benchmark_table": {
+        "columns_en": [
+          "Trace",
+          "Codec",
+          "Coordinate MSE ↓"
+        ],
+        "columns_zh": [
+          "轨迹",
+          "编码",
+          "坐标均方误差 ↓"
+        ],
+        "rows": [
+          [
+            "Test · 测试",
+            "KIVI4",
+            "0.0009585157"
+          ],
+          [
+            "Test · 测试",
+            "Geom4",
+            "0.0004520981"
+          ],
+          [
+            "Earlier · 早期验证",
+            "KIVI4",
+            "0.001074914"
+          ],
+          [
+            "Earlier · 早期验证",
+            "Geom4",
+            "0.001329766"
+          ]
+        ]
+      },
+      "boundaries_en": "Use for trace-level comparisons. On the earlier validation trace Geom4 is worse than KIVI4; lower output MSE on the matched test does not guarantee better retrieval, fewer resident bytes or faster decoding.",
+      "boundaries_zh": "适合按轨迹比较。在较早的验证轨迹上 Geom4 落后于 KIVI4；匹配测试的输出误差较低，不能保证检索更准、常驻内存更少或解码更快。",
+      "quickstart_py": "import torch\nfrom kv_geom_cache import KVGeomCache\n\ncache = KVGeomCache(bits=4, group=32, residual=32)\nx = torch.linspace(-1, 1, 96 * 64).reshape(1, 1, 96, 64)\nkeys, values = cache.update(x, x.flip(-1), layer_idx=0)\nprint(keys.shape, cache.storage())",
+      "verification_summary_en": "§4 · test / earlier, N = 8192 checked against a01_certificate.json (tex_rows.test / earlier). Archived release pytest: 63 passed. CPU example checked separately against the local wheel.",
+      "verification_summary_zh": "§4 · test / earlier, N = 8192 已与 a01_certificate.json（tex_rows.test / earlier）核对。归档发布版 pytest 通过 63 项。CPU 示例另用本地 wheel 验证。",
+      "chart_site_path": "assets/charts/a01_kv_geom_cache_bench.svg",
+      "limit_en": "Geom4 loses to KIVI4 on the earlier trace. Lower test error does not imply faster decoding.",
+      "limit_zh": "较早轨迹上 Geom4 落后于 KIVI4。测试误差更低不代表解码更快。"
     },
     {
       "id": "A02",
@@ -1430,7 +1595,92 @@ window.SITE_DATA = {
       "short": "Matrix update filtering",
       "short_zh": "矩阵更新滤波",
       "abstract": "Use split gradients to estimate noise, then compare Chebyshev filtering with a change in update scale.",
-      "abstract_zh": "用分半梯度估计噪声，比较 Chebyshev 滤波与单独调整更新尺度的效果。"
+      "abstract_zh": "用分半梯度估计噪声，比较 Chebyshev 滤波与单独调整更新尺度的效果。",
+      "paper_code": "A02",
+      "paper_slug": "A02_cheby_muon_engine",
+      "chart_repo_path": "mathematical-monographs/atg_applied/A02_cheby_muon_engine/docs/benchmark_chart.svg",
+      "chart_site_filename": "a02_cheby_muon_bench.svg",
+      "showcase_repo_url": "https://github.com/yoyo-wu98/mathematical-monographs/blob/main/atg_applied/A02_cheby_muon_engine/README.md",
+      "tagline_en": "Filter noisy matrix gradients before an optimizer step using two gradient estimates.",
+      "use_cases_en": [
+        "Compare split-batch updates against AdamW on noisy regression.",
+        "Test whether a spectral filter helps recover a low-rank target."
+      ],
+      "tagline_zh": "利用两份梯度估计，在优化器更新前过滤矩阵梯度中的噪声。",
+      "use_cases_zh": [
+        "在含噪回归上比较分批更新与 AdamW。",
+        "测试谱滤波能否改善低秩目标的恢复。"
+      ],
+      "headline_metrics": [
+        {
+          "label_en": "Cheby on D",
+          "label_zh": "Cheby 在 D 上",
+          "value": "0.23879",
+          "context_en": "Squared error vs AdamW 0.61776",
+          "context_zh": "距离平方，对照 AdamW 0.61776"
+        },
+        {
+          "label_en": "Cheby on C0",
+          "label_zh": "Cheby 在 C0 上",
+          "value": "0.13926",
+          "context_en": "MSE vs Gate 0.11963",
+          "context_zh": "均方误差，对照 Gate 0.11963"
+        },
+        {
+          "label_en": "Pure on D",
+          "label_zh": "Pure 在 D 上",
+          "value": "0.19951",
+          "context_en": "Lower than Cheby",
+          "context_zh": "低于 Cheby"
+        }
+      ],
+      "benchmark_table": {
+        "columns_en": [
+          "Method",
+          "C0 MSE ↓",
+          "D squared error ↓"
+        ],
+        "columns_zh": [
+          "方法",
+          "C0 均方误差 ↓",
+          "D 距离平方 ↓"
+        ],
+        "rows": [
+          [
+            "Raw",
+            "0.15193",
+            "0.89692"
+          ],
+          [
+            "AdamW",
+            "0.13323",
+            "0.61776"
+          ],
+          [
+            "Gate",
+            "0.11963",
+            "0.59452"
+          ],
+          [
+            "Pure",
+            "0.16763",
+            "0.19951"
+          ],
+          [
+            "Cheby",
+            "0.13926",
+            "0.23879"
+          ]
+        ]
+      },
+      "boundaries_en": "Use on dense CPU matrices with meaningful noise estimates. Cheby trails Gate and AdamW on C-noisy-0 and trails Pure on D; D is a controlled quadratic, not language-model training.",
+      "boundaries_zh": "适用于能可靠估计噪声的稠密 CPU 矩阵。Cheby 在 C-noisy-0 上落后于 Gate 和 AdamW，在 D 上落后于 Pure；D 是受控二次问题，不能代表语言模型训练。",
+      "quickstart_py": "import torch\nfrom cheby_muon import ChebySoftPolarMuon\n\ntorch.manual_seed(7)\nw = torch.nn.Parameter(torch.eye(16))\nopt = ChebySoftPolarMuon([w], noise_estimator=\"split\")\na, b = torch.randn_like(w), torch.randn_like(w)\nw.grad = (a + b) / 2\nopt.step(split_grads={w: (a, b)})\nprint(w.detach().norm().item())",
+      "verification_summary_en": "Table 16 · C0 and D checked against a02_certificate.json (results.round3.cells). Archived release pytest: 115 passed. CPU example checked separately against the local wheel.",
+      "verification_summary_zh": "Table 16 · C0 and D 已与 a02_certificate.json（results.round3.cells）核对。归档发布版 pytest 通过 115 项。CPU 示例另用本地 wheel 验证。",
+      "chart_site_path": "assets/charts/a02_cheby_muon_bench.svg",
+      "limit_en": "Cheby trails Gate and AdamW on C0 and Pure on D. These tests do not measure language model training.",
+      "limit_zh": "Cheby 在 C0 上落后于 Gate 和 AdamW，在 D 上落后于 Pure。未测试语言模型训练。"
     },
     {
       "id": "A03",
@@ -1469,7 +1719,87 @@ window.SITE_DATA = {
       "short": "Verification scheduling",
       "short_zh": "验证调度",
       "abstract": "Compare finite-budget search schedules and examine how the choice of reference affects drift alarms.",
-      "abstract_zh": "比较有限预算下的搜索调度，考察参照的选择如何影响漂移告警。"
+      "abstract_zh": "比较有限预算下的搜索调度，考察参照的选择如何影响漂移告警。",
+      "paper_code": "A03",
+      "paper_slug": "A03_lambert_rlvr_engine",
+      "chart_repo_path": "mathematical-monographs/atg_applied/A03_lambert_rlvr_engine/docs/benchmark_chart.svg",
+      "chart_site_filename": "a03_lambert_rlvr_bench.svg",
+      "showcase_repo_url": "https://github.com/yoyo-wu98/mathematical-monographs/blob/main/atg_applied/A03_lambert_rlvr_engine/BENCHMARK_SHOWCASE.md",
+      "tagline_en": "Decide how many candidates to check before selecting one answer under a fixed budget.",
+      "use_cases_en": [
+        "Compute exact risk for a small serial search budget.",
+        "Compare stopping policies on already scored traces."
+      ],
+      "tagline_zh": "在固定预算下决定检查多少个候选，再选出一个答案。",
+      "use_cases_zh": [
+        "为小预算串行搜索计算精确风险。",
+        "在已有评分轨迹上比较停止策略。"
+      ],
+      "headline_metrics": [
+        {
+          "label_en": "Early checks",
+          "label_zh": "提前停止检查次数",
+          "value": "11.40",
+          "context_en": "Per request vs ranked 16.00",
+          "context_zh": "每请求，对照完整排序 16.00"
+        },
+        {
+          "label_en": "Early pass",
+          "label_zh": "提前停止通过率",
+          "value": "32.48%",
+          "context_en": "Ranked 33.47%",
+          "context_zh": "完整排序 33.47%"
+        },
+        {
+          "label_en": "Prefix-8 pass",
+          "label_zh": "前缀通过率",
+          "value": "32.41%",
+          "context_en": "8.00 checks per request",
+          "context_zh": "每请求 8.00 次检查"
+        }
+      ],
+      "benchmark_table": {
+        "columns_en": [
+          "Policy",
+          "Pass (%) ↑",
+          "Checks/request ↓"
+        ],
+        "columns_zh": [
+          "策略",
+          "通过率 (%) ↑",
+          "次/请求 ↓"
+        ],
+        "rows": [
+          [
+            "BoN-1",
+            "29.74",
+            "16.00"
+          ],
+          [
+            "Ranked",
+            "33.47",
+            "16.00"
+          ],
+          [
+            "Prefix-8",
+            "32.41",
+            "8.00"
+          ],
+          [
+            "LLR-early",
+            "32.48",
+            "11.40"
+          ]
+        ]
+      },
+      "boundaries_en": "Use when the verifier score has been calibrated. Early stopping trails full ranking here; the native code syntax proxy cannot distinguish mixed pools. Replay is not an online training gain.",
+      "boundaries_zh": "适合验证分数已校准的场景。这里提前停止的通过率低于完整排序；原生代码语法代理无法区分混合候选池。回放结果不能当作在线训练收益。",
+      "quickstart_py": "from lambert_rlvr import Rates, bellman\n\nrates = Rates(p=0.9, e=0.15, q=0.1)\nrisk, actions = bellman(6, rates)\nprint(float(risk), len(actions))",
+      "verification_summary_en": "Table 6 · math-native checked against a03_certificate.json (tables.bootstrap). Archived release pytest: 73 passed. CPU example checked separately against the local wheel.",
+      "verification_summary_zh": "Table 6 · math-native 已与 a03_certificate.json（tables.bootstrap）核对。归档发布版 pytest 通过 73 项。CPU 示例另用本地 wheel 验证。",
+      "chart_site_path": "assets/charts/a03_lambert_rlvr_bench.svg",
+      "limit_en": "Early stopping saves checks but passes less often than full ranking in this replay.",
+      "limit_zh": "本次回放中，提前停止减少了核验次数，但通过率低于完整排序。"
     },
     {
       "id": "A04",
@@ -1510,7 +1840,99 @@ window.SITE_DATA = {
       "short": "Gain and damping controls",
       "short_zh": "增益与阻尼控制",
       "abstract": "Inspect attention concentration, residual depth scaling and curvature triggers separately from prediction loss.",
-      "abstract_zh": "将注意力集中度、残差深度缩放与曲率触发条件同预测损失分开检查。"
+      "abstract_zh": "将注意力集中度、残差深度缩放与曲率触发条件同预测损失分开检查。",
+      "paper_code": "A04",
+      "paper_slug": "A04_geom_stabilizer_engine",
+      "chart_repo_path": "mathematical-monographs/atg_applied/A04_geom_stabilizer_engine/docs/benchmark_chart.svg",
+      "chart_site_filename": "a04_geom_stabilizer_bench.svg",
+      "showcase_repo_url": "https://github.com/yoyo-wu98/mathematical-monographs/blob/main/atg_applied/A04_geom_stabilizer_engine/BENCHMARK_SHOWCASE.md",
+      "tagline_en": "Limit extreme attention weights and check whether the guard helps the model predict the next byte.",
+      "use_cases_en": [
+        "Compare a learned gain guard with fixed clipping.",
+        "Inspect peak attention on long causal windows."
+      ],
+      "tagline_zh": "限制极端注意力权重，并检查这种约束能否改善下一字节预测。",
+      "use_cases_zh": [
+        "比较可学习增益保护和固定截断。",
+        "检查长因果窗口中的注意力峰值。"
+      ],
+      "headline_metrics": [
+        {
+          "label_en": "Learned PPL",
+          "label_zh": "可学习保护困惑度",
+          "value": "23.3749",
+          "context_en": "Ordinary vs fixed 23.6273",
+          "context_zh": "常规组对照固定 23.6273"
+        },
+        {
+          "label_en": "QK PPL",
+          "label_zh": "QK 困惑度",
+          "value": "23.3636",
+          "context_en": "Ordinary, unguarded",
+          "context_zh": "常规组，无保护"
+        },
+        {
+          "label_en": "Learned-8 PPL",
+          "label_zh": "高增益保护困惑度",
+          "value": "26.9718",
+          "context_en": "Stress vs QK-8 25.6828",
+          "context_zh": "压力组对照 QK-8 25.6828"
+        }
+      ],
+      "benchmark_table": {
+        "columns_en": [
+          "Split",
+          "Method",
+          "Test PPL ↓",
+          "Any / rows"
+        ],
+        "columns_zh": [
+          "分组",
+          "方法",
+          "测试困惑度 ↓",
+          "过半行数 / 总行数"
+        ],
+        "rows": [
+          [
+            "Ordinary · 常规",
+            "QK",
+            "23.3636",
+            "0 / 27,648"
+          ],
+          [
+            "Ordinary · 常规",
+            "Fixed",
+            "23.6273",
+            "0 / 27,648"
+          ],
+          [
+            "Ordinary · 常规",
+            "Learned",
+            "23.3749",
+            "0 / 27,648"
+          ],
+          [
+            "Stress · 压力",
+            "QK-8",
+            "25.6828",
+            "21,096 / 55,296"
+          ],
+          [
+            "Stress · 压力",
+            "Learned-8",
+            "26.9718",
+            "990 / 55,296"
+          ]
+        ]
+      },
+      "boundaries_en": "Use with both prediction and concentration metrics. At high initial gain the guard reduces majority rows from 21,096 to 990 but raises perplexity. On ordinary data it trails unguarded QK-Norm.",
+      "boundaries_zh": "应同时观察预测质量和注意力集中度。初始增益高时，保护机制把过半权重行数从 21,096 降到 990，却提高了困惑度；在常规数据上也没有超过无保护的 QK-Norm。",
+      "quickstart_py": "import torch\nfrom geom_stabilizer import LearnedSafeQKNormGuard\n\ntorch.manual_seed(7)\nguard = LearnedSafeQKNormGuard(num_heads=2)\nx = torch.randn(1, 2, 16, 8)\ny, weights = guard(x, x, x, is_causal=True, need_weights=True)\nprint(y.shape, weights[0, 0, -1].max().item())",
+      "verification_summary_en": "Tables 2–3 · N = 2048 checked against a04_certificate.json (rows.context / stress). Archived release pytest: 112 passed. CPU example checked separately against the local wheel.",
+      "verification_summary_zh": "Tables 2–3 · N = 2048 已与 a04_certificate.json（rows.context / stress）核对。归档发布版 pytest 通过 112 项。CPU 示例另用本地 wheel 验证。",
+      "chart_site_path": "assets/charts/a04_geom_stabilizer_bench.svg",
+      "limit_en": "At high gain, the guard reduces attention peaks but raises perplexity.",
+      "limit_zh": "初始增益高时，保护机制减少了注意力过度集中的行数，但提高了困惑度。"
     },
     {
       "id": "A05",
@@ -1534,7 +1956,97 @@ window.SITE_DATA = {
       "short": "Hybrid memory routing",
       "short_zh": "混合记忆路由",
       "abstract": "Compare skipping a recurrent write with muting its payload when a token enters an exact cache.",
-      "abstract_zh": "当词元进入精确缓存时，比较跳过循环写入与仅将写入载荷置零的效果。"
+      "abstract_zh": "当词元进入精确缓存时，比较跳过循环写入与仅将写入载荷置零的效果。",
+      "paper_code": "A05",
+      "paper_slug": "A05_skip_cayley_ssm_engine",
+      "chart_repo_path": "mathematical-monographs/atg_applied/A05_skip_cayley_ssm_engine/docs/benchmark_chart.svg",
+      "chart_site_filename": "a05_skip_cayley_ssm_bench.svg",
+      "showcase_repo_url": "https://github.com/yoyo-wu98/mathematical-monographs/blob/main/atg_applied/A05_skip_cayley_ssm_engine/README.md",
+      "tagline_en": "Keep selected key–value pairs exactly while a recurrent state summarizes other writes.",
+      "use_cases_en": [
+        "Choose how to divide a fixed byte budget between slots and recurrent state.",
+        "Test a lossless code for a known, finite value alphabet."
+      ],
+      "tagline_zh": "精确保留选中的键值对，其他写入由递归状态汇总。",
+      "use_cases_zh": [
+        "在固定字节预算下分配缓存槽和递归状态。",
+        "为已知有限取值集合测试无损编码。"
+      ],
+      "headline_metrics": [
+        {
+          "label_en": "FP32 hybrid MSE",
+          "label_zh": "FP32 混合误差",
+          "value": "0.3181",
+          "context_en": "H8 vs KV13 0.4583",
+          "context_zh": "H8 对照 KV13 0.4583"
+        },
+        {
+          "label_en": "Indexed hybrid MSE",
+          "label_zh": "索引混合误差",
+          "value": "0.21762",
+          "context_en": "PH11 vs PK19 0.20833",
+          "context_zh": "PH11 对照 PK19 0.20833"
+        },
+        {
+          "label_en": "Indexed KV MSE",
+          "label_zh": "索引 KV 误差",
+          "value": "0.20833",
+          "context_en": "Pure KV, 19 slots",
+          "context_zh": "纯 KV，19 槽"
+        }
+      ],
+      "benchmark_table": {
+        "columns_en": [
+          "Store",
+          "Prefix arm",
+          "Vector MSE ↓"
+        ],
+        "columns_zh": [
+          "存储",
+          "前缀方案",
+          "向量均方误差 ↓"
+        ],
+        "rows": [
+          [
+            "FP32",
+            "KV13",
+            "0.4583"
+          ],
+          [
+            "FP32",
+            "H4",
+            "0.3420"
+          ],
+          [
+            "FP32",
+            "H8",
+            "0.3181"
+          ],
+          [
+            "Indexed · 索引",
+            "PK19",
+            "0.20833"
+          ],
+          [
+            "Indexed · 索引",
+            "PH5",
+            "0.31118"
+          ],
+          [
+            "Indexed · 索引",
+            "PH11",
+            "0.21762"
+          ]
+        ]
+      },
+      "boundaries_en": "Use this comparison for a discrete simplex alphabet only. Once a lossless index fits more values, pure KV beats the hybrid. Do not extrapolate to continuous values, learned bindings or arbitrary delays.",
+      "boundaries_zh": "该比较仅适用于离散单纯形取值。无损索引使缓存能容纳更多值后，纯 KV 超过混合方案。不能外推到连续值、学习得到的绑定或任意延迟。",
+      "quickstart_py": "import torch\nfrom skip_cayley_ssm import SkipCayleyHybridBlock\n\ntorch.manual_seed(7)\nlayer = SkipCayleyHybridBlock(d_model=16, num_heads=2, cache_size=4)\ny, state = layer(torch.randn(1, 12, 16), return_state=True)\nprint(y.shape, state.memory.shape)",
+      "verification_summary_en": "Prefix budget / simplex · N=24, D=0 checked against a05_certificate.json (analysis.storage.simplex/24/0/early). Archived release pytest: 63 passed. CPU example checked separately against the local wheel.",
+      "verification_summary_zh": "Prefix budget / simplex · N=24, D=0 已与 a05_certificate.json（analysis.storage.simplex/24/0/early）核对。归档发布版 pytest 通过 63 项。CPU 示例另用本地 wheel 验证。",
+      "chart_site_path": "assets/charts/a05_skip_cayley_ssm_bench.svg",
+      "limit_en": "Pure KV wins when lossless indexing fits more values from the finite alphabet.",
+      "limit_zh": "仅限离散取值。无损索引让缓存容纳更多值后，纯 KV 胜出。"
     },
     {
       "id": "A06",
@@ -1562,7 +2074,97 @@ window.SITE_DATA = {
       "short": "Low-bit projection balance",
       "short_zh": "低比特投影平衡",
       "abstract": "Compare basis choices for quantized projections and isolate the effect of changes to the value space.",
-      "abstract_zh": "比较量化投影的基选择，单独考察值空间变化带来的影响。"
+      "abstract_zh": "比较量化投影的基选择，单独考察值空间变化带来的影响。",
+      "paper_code": "A06",
+      "paper_slug": "A06_tri_quant_engine",
+      "chart_repo_path": "mathematical-monographs/atg_applied/A06_tri_quant_engine/docs/benchmark_chart.svg",
+      "chart_site_filename": "a06_tri_quant_bench.svg",
+      "showcase_repo_url": "https://github.com/yoyo-wu98/mathematical-monographs/blob/main/atg_applied/A06_tri_quant_engine/BENCHMARK_SHOWCASE.md",
+      "tagline_en": "Balance three matrix factors and isolate which low-bit projection changes break a decoder.",
+      "use_cases_en": [
+        "Verify a linear product before rounding the factors.",
+        "Swap query/key and value/output projections separately during a decoder audit."
+      ],
+      "tagline_zh": "平衡三个矩阵因子，定位哪些低比特投影改动会破坏解码质量。",
+      "use_cases_zh": [
+        "量化因子前检查线性乘积。",
+        "审计解码器时分别替换查询与键、值与输出投影。"
+      ],
+      "headline_metrics": [
+        {
+          "label_en": "Q/K only",
+          "label_zh": "仅 Q/K",
+          "value": "18.11",
+          "context_en": "PPL vs RTN 18.16",
+          "context_zh": "困惑度，对照 RTN 18.16"
+        },
+        {
+          "label_en": "V/O only",
+          "label_zh": "仅 V/O",
+          "value": "5528.22",
+          "context_en": "PPL on confirmation articles",
+          "context_zh": "确认集困惑度"
+        },
+        {
+          "label_en": "Full joint",
+          "label_zh": "完整联合方案",
+          "value": "6482.26",
+          "context_en": "PPL on the same split",
+          "context_zh": "同一划分困惑度"
+        }
+      ],
+      "benchmark_table": {
+        "columns_en": [
+          "Intervention",
+          "Policy",
+          "PPL ↓"
+        ],
+        "columns_zh": [
+          "干预",
+          "方案",
+          "困惑度 ↓"
+        ],
+        "rows": [
+          [
+            "RTN",
+            "Direct · 直接",
+            "18.16"
+          ],
+          [
+            "Q/K",
+            "Joint · 联合",
+            "18.11"
+          ],
+          [
+            "MLP",
+            "Joint · 联合",
+            "18.42"
+          ],
+          [
+            "Attention · 注意力",
+            "Joint · 联合",
+            "4395.83"
+          ],
+          [
+            "V/O",
+            "Joint · 联合",
+            "5528.22"
+          ],
+          [
+            "All · 全部",
+            "Joint · 联合",
+            "6482.26"
+          ]
+        ]
+      },
+      "boundaries_en": "Use block swaps to localize failures. The value/output swap alone raises perplexity to 5528.22. Linear product preservation gives no decoder guarantee; these are dense CPU simulations, not kernel timings.",
+      "boundaries_zh": "用分块替换定位故障。仅替换值与输出投影就使困惑度升至 5528.22。保持线性乘积并不能保证解码质量；这是稠密 CPU 模拟，未测内核速度。",
+      "quickstart_py": "import numpy as np\nfrom tri_quant import balance_qkv\n\nq = np.diag([1., 2., 4., 8.])\nk = v = np.eye(4)\na, b, c = balance_qkv(q, k, v).factors\nprint(np.allclose(a @ b @ c, q @ k.T @ v))",
+      "verification_summary_en": "Table 12 · confirm / joint checked against a06_certificate.json (observations.interventions.confirm). Archived release pytest: 118 passed. CPU example checked separately against the local wheel.",
+      "verification_summary_zh": "Table 12 · confirm / joint 已与 a06_certificate.json（observations.interventions.confirm）核对。归档发布版 pytest 通过 118 项。CPU 示例另用本地 wheel 验证。",
+      "chart_site_path": "assets/charts/a06_tri_quant_bench.svg",
+      "limit_en": "The V/O swap raises perplexity to 5528.22 in a CPU simulation. No kernel speeds were measured.",
+      "limit_zh": "CPU 模拟中，仅替换 V/O 就使困惑度升至 5528.22。未测内核速度。"
     },
     {
       "id": "A07",
@@ -1597,7 +2199,92 @@ window.SITE_DATA = {
       "short": "Muon storage audit",
       "short_zh": "Muon 存储审计",
       "abstract": "Separate the effects of quantizing momentum and weights when comparing polar updates in a simulator.",
-      "abstract_zh": "在模拟器中比较极更新时，分别考察动量量化与权重量化的影响。"
+      "abstract_zh": "在模拟器中比较极更新时，分别考察动量量化与权重量化的影响。",
+      "paper_code": "A07",
+      "paper_slug": "A07_dyadic_muon_engine",
+      "chart_repo_path": "mathematical-monographs/atg_applied/A07_dyadic_muon_engine/docs/benchmark_chart.svg",
+      "chart_site_filename": "a07_dyadic_muon_bench.svg",
+      "showcase_repo_url": "https://github.com/yoyo-wu98/mathematical-monographs/blob/main/atg_applied/A07_dyadic_muon_engine/BENCHMARK_SHOWCASE.md",
+      "tagline_en": "Simulate low-precision momentum and compare polar-update repairs before choosing an optimizer state format.",
+      "use_cases_en": [
+        "Compare a short polynomial schedule with rank checks.",
+        "Track logical packed bytes separately from decoded state."
+      ],
+      "tagline_zh": "模拟低精度动量，比较极分解更新的修复方法，再选择优化器状态格式。",
+      "use_cases_zh": [
+        "比较短多项式方案与秩检查。",
+        "分别记录打包后的逻辑字节数与解码状态大小。"
+      ],
+      "headline_metrics": [
+        {
+          "label_en": "Full on Alice",
+          "label_zh": "Alice 上 Full",
+          "value": "2.2478",
+          "context_en": "Nats vs Cheap 2.2612",
+          "context_zh": "纳特，对照 Cheap 2.2612"
+        },
+        {
+          "label_en": "Full on Austen",
+          "label_zh": "Austen 上 Full",
+          "value": "2.2467",
+          "context_en": "Nats vs Cheap 2.2390",
+          "context_zh": "纳特，对照 Cheap 2.2390"
+        },
+        {
+          "label_en": "BSR on Austen",
+          "label_zh": "Austen 上 BSR",
+          "value": "2.2085",
+          "context_en": "Nats, lower than Full",
+          "context_zh": "纳特，低于 Full"
+        }
+      ],
+      "benchmark_table": {
+        "columns_en": [
+          "Method",
+          "Alice (nats) ↓",
+          "Austen (nats) ↓"
+        ],
+        "columns_zh": [
+          "方法",
+          "Alice（纳特）↓",
+          "Austen（纳特）↓"
+        ],
+        "rows": [
+          [
+            "FP32",
+            "2.2442",
+            "2.2176"
+          ],
+          [
+            "BSR",
+            "2.2448",
+            "2.2085"
+          ],
+          [
+            "Cheap",
+            "2.2612",
+            "2.2390"
+          ],
+          [
+            "NoRank",
+            "2.2522",
+            "2.2486"
+          ],
+          [
+            "Full",
+            "2.2478",
+            "2.2467"
+          ]
+        ]
+      },
+      "boundaries_en": "Use for CPU simulation, not hardware speed claims. Full beats Cheap in mean on Alice but loses on Austen; the paired intervals for this comparison include zero on both texts. BSR beats Full on Austen.",
+      "boundaries_zh": "用于 CPU 模拟，不能据此声称硬件提速。Full 的均值在 Alice 上优于 Cheap，在 Austen 上落后；两组配对区间均包含零。Austen 上 BSR 也优于 Full。",
+      "quickstart_py": "import torch\nfrom dyadic_muon import DyadicMuon\n\ntorch.manual_seed(7)\nw = torch.nn.Parameter(torch.eye(16))\nopt = DyadicMuon([w], fmt=\"BF16\")\nw.grad = torch.randn_like(w)\nopt.step()\nprint(opt.memory())",
+      "verification_summary_en": "Held-out Alice / Austen · test checked against a07_certificate.json (tables.Alice / Austen). Archived release pytest: 65 passed. CPU example checked separately against the local wheel.",
+      "verification_summary_zh": "Held-out Alice / Austen · test 已与 a07_certificate.json（tables.Alice / Austen）核对。归档发布版 pytest 通过 65 项。CPU 示例另用本地 wheel 验证。",
+      "chart_site_path": "assets/charts/a07_dyadic_muon_bench.svg",
+      "limit_en": "Full trails Cheap on Austen. Both paired intervals include zero.",
+      "limit_zh": "Full 在 Austen 上落后于 Cheap，两组配对区间均包含零。"
     },
     {
       "id": "A08",
@@ -1624,7 +2311,87 @@ window.SITE_DATA = {
       "short": "Tensor-train solves",
       "short_zh": "张量列车求解",
       "abstract": "Compare product and two-channel solves. Check the spectral diagnostic separately from the effect on loss.",
-      "abstract_zh": "比较乘积求解与双通道求解。将谱诊断的准确性和损失变化分开考察。"
+      "abstract_zh": "比较乘积求解与双通道求解。将谱诊断的准确性和损失变化分开考察。",
+      "paper_code": "A08",
+      "paper_slug": "A08_tt_shampoo_engine",
+      "chart_repo_path": "mathematical-monographs/atg_applied/A08_tt_shampoo_engine/docs/benchmark_chart.svg",
+      "chart_site_filename": "a08_tt_shampoo_bench.svg",
+      "showcase_repo_url": "https://github.com/yoyo-wu98/mathematical-monographs/blob/main/atg_applied/A08_tt_shampoo_engine/BENCHMARK_SHOWCASE.md",
+      "tagline_en": "Precondition a matrix update with tensor factors and check whether recent gradients recover useful curvature.",
+      "use_cases_en": [
+        "Benchmark a supplied metric against a rolling gradient estimate.",
+        "Separate the effect of normalization from the source of curvature."
+      ],
+      "tagline_zh": "用张量因子预处理矩阵更新，并检查近期梯度能否恢复有用的曲率。",
+      "use_cases_zh": [
+        "对比给定度量和滚动梯度估计。",
+        "区分归一化与曲率来源各自的影响。"
+      ],
+      "headline_metrics": [
+        {
+          "label_en": "Known hits",
+          "label_zh": "给定因子命中",
+          "value": "30/40",
+          "context_en": "Raw step, supplied factors",
+          "context_zh": "原始步，给定因子"
+        },
+        {
+          "label_en": "Fit hits",
+          "label_zh": "拟合因子命中",
+          "value": "0/40",
+          "context_en": "Raw step, estimated factors",
+          "context_zh": "原始步，估计因子"
+        },
+        {
+          "label_en": "FitRMS final ratio",
+          "label_zh": "FitRMS 终值比",
+          "value": "0.112",
+          "context_en": "Terminal grid vs Fit 0.555",
+          "context_zh": "终值选参，对照 Fit 0.555"
+        }
+      ],
+      "benchmark_table": {
+        "columns_en": [
+          "Method",
+          "Hits / 40 ↑",
+          "Mean final ratio ↓"
+        ],
+        "columns_zh": [
+          "方法",
+          "命中数 / 40 ↑",
+          "平均终值比 ↓"
+        ],
+        "rows": [
+          [
+            "Known",
+            "30",
+            "0.000101"
+          ],
+          [
+            "KnownRMS",
+            "30",
+            "0.000163"
+          ],
+          [
+            "Fit",
+            "0",
+            "0.555"
+          ],
+          [
+            "FitRMS",
+            "0",
+            "0.112"
+          ]
+        ]
+      },
+      "boundaries_en": "Use supplied factors as a diagnostic reference only. Neither fitted arm shown reaches the target. These controlled quadratics do not establish an advantage in neural network training.",
+      "boundaries_zh": "给定因子只用于诊断参照。图中两种拟合方案均未达到目标。这组受控二次问题不能证明神经网络训练受益。",
+      "quickstart_py": "import torch\nfrom tt_shampoo import TTShampoo\n\ntorch.manual_seed(7)\nw = torch.nn.Parameter(torch.eye(8))\nopt = TTShampoo([w], bond=2, window=4, refresh=4)\nfor _ in range(8):\n    w.grad = torch.randn_like(w)\n    opt.step()\nprint(w.detach().norm().item())",
+      "verification_summary_en": "Terminal selection · matched grid checked against certificate.json (tables.sensitivity). Archived release pytest: 95 passed. CPU example checked separately against the local wheel.",
+      "verification_summary_zh": "Terminal selection · matched grid 已与 certificate.json（tables.sensitivity）核对。归档发布版 pytest 通过 95 项。CPU 示例另用本地 wheel 验证。",
+      "chart_site_path": "assets/charts/a08_tt_shampoo_bench.svg",
+      "limit_en": "Neither fitted method hits the target on these controlled quadratics.",
+      "limit_zh": "在受控二次问题中，两种拟合方案均未达到目标。"
     },
     {
       "id": "A09",
@@ -1646,7 +2413,113 @@ window.SITE_DATA = {
       "short": "Hierarchical routing",
       "short_zh": "分层路由",
       "abstract": "Compare prefix attention with fixed cuts and test whether soft load control improves hard expert assignments.",
-      "abstract_zh": "将前缀注意力与固定切割比较，检验软负载控制能否改善专家硬分配。"
+      "abstract_zh": "将前缀注意力与固定切割比较，检验软负载控制能否改善专家硬分配。",
+      "paper_code": "A09",
+      "paper_slug": "A09_ultrametric_router_engine",
+      "chart_repo_path": "mathematical-monographs/atg_applied/A09_ultrametric_router_engine/docs/benchmark_chart.svg",
+      "chart_site_filename": "a09_ultrametric_router_bench.svg",
+      "showcase_repo_url": "https://github.com/yoyo-wu98/mathematical-monographs/blob/main/atg_applied/A09_ultrametric_router_engine/BENCHMARK_SHOWCASE.md",
+      "tagline_en": "Limit prefix reads in attention and measure how evenly a router assigns tokens to experts.",
+      "use_cases_en": [
+        "Compare a fixed prefix cut with a per-query cut.",
+        "Measure whether extra feedback steps reduce expert imbalance."
+      ],
+      "tagline_zh": "限制注意力前缀读取量，测量路由器向专家分派词元的均衡度。",
+      "use_cases_zh": [
+        "比较固定切分和逐查询切分。",
+        "检验额外反馈步骤能否缓解专家负载不均。"
+      ],
+      "headline_metrics": [
+        {
+          "label_en": "Fixed MSE",
+          "label_zh": "固定切分误差",
+          "value": "0.00419",
+          "context_en": "Study A, 64 reads",
+          "context_zh": "研究 A，读取 64 行"
+        },
+        {
+          "label_en": "Query MSE",
+          "label_zh": "逐查询误差",
+          "value": "0.00515",
+          "context_en": "Same layer and budget",
+          "context_zh": "相同层和预算"
+        },
+        {
+          "label_en": "MoE load ΔCV",
+          "label_zh": "MoE 负载 ΔCV",
+          "value": "+0.07688",
+          "context_en": "Three minus one step",
+          "context_zh": "三步减一步"
+        }
+      ],
+      "benchmark_table": {
+        "columns_en": [
+          "Study",
+          "Policy or contrast",
+          "Metric ↓",
+          "Estimate",
+          "95% CI"
+        ],
+        "columns_zh": [
+          "研究",
+          "方案或对照",
+          "指标 ↓",
+          "估计值",
+          "95% 区间"
+        ],
+        "rows": [
+          [
+            "A",
+            "Fixed · 固定",
+            "MSE",
+            "0.00419",
+            "—"
+          ],
+          [
+            "A",
+            "Trace · 轨迹",
+            "MSE",
+            "0.00485",
+            "—"
+          ],
+          [
+            "A",
+            "Query · 逐查询",
+            "MSE",
+            "0.00515",
+            "—"
+          ],
+          [
+            "B",
+            "One − flat",
+            "ΔCV",
+            "+0.00654",
+            "[-0.01051, 0.02359]"
+          ],
+          [
+            "B",
+            "Three − flat",
+            "ΔCV",
+            "+0.08343",
+            "[0.06171, 0.10514]"
+          ],
+          [
+            "B",
+            "Three − one",
+            "ΔCV",
+            "+0.07688",
+            "[0.05104, 0.10273]"
+          ]
+        ]
+      },
+      "boundaries_en": "Use for offline comparisons. No sparse path earned its CPU cost. In Study B the three-step MoE controller worsens load CV by +0.07688 versus one step (95% paired interval 0.05104 to 0.10273).",
+      "boundaries_zh": "适合离线比较。所有稀疏路径都未抵消 CPU 成本。研究 B 中，三步 MoE 控制器相对一步使负载变异系数恶化 +0.07688（95% 配对区间 0.05104 至 0.10273）。",
+      "quickstart_py": "import torch\nfrom ultrametric_router import UltrametricMoERouter\n\ntorch.manual_seed(7)\nrouter = UltrametricMoERouter(dim=16, num_experts=8, top_k=2)\nids, weights = router(torch.randn(32, 16))\nprint(torch.bincount(ids.flatten(), minlength=8))",
+      "verification_summary_en": "Study A quality / B intervals checked against a09_certificate.json (results.decision.A / B). Archived release pytest: 77 passed. CPU example checked separately against the local wheel.",
+      "verification_summary_zh": "Study A quality / B intervals 已与 a09_certificate.json（results.decision.A / B）核对。归档发布版 pytest 通过 77 项。CPU 示例另用本地 wheel 验证。",
+      "chart_site_path": "assets/charts/a09_ultrametric_router_bench.svg",
+      "limit_en": "No sparse path justified its CPU cost. Three feedback steps worsened load balance.",
+      "limit_zh": "离线对照中，稀疏路径未能抵消 CPU 成本，三步反馈加剧了负载不均。"
     },
     {
       "id": "A10",
@@ -1672,7 +2545,82 @@ window.SITE_DATA = {
       "short": "Order book replay",
       "short_zh": "订单簿回放",
       "abstract": "Distinguish a hedge with reserved prices from a simulated order whose legs may only partially fill.",
-      "abstract_zh": "区分预留报价下的对冲与各条腿可能只部分成交的模拟订单。"
+      "abstract_zh": "区分预留报价下的对冲与各条腿可能只部分成交的模拟订单。",
+      "paper_code": "A10",
+      "paper_slug": "A10_arb_tensor_engine",
+      "chart_repo_path": "mathematical-monographs/atg_applied/A10_arb_tensor_engine/docs/benchmark_chart.svg",
+      "chart_site_filename": "a10_arb_tensor_engine_bench.svg",
+      "showcase_repo_url": "https://github.com/yoyo-wu98/mathematical-monographs/blob/main/atg_applied/A10_arb_tensor_engine/README.md",
+      "tagline_en": "Replay partial fills and unmatched hedge legs in a finite-state, offline order book.",
+      "use_cases_en": [
+        "Test how disappearing depth changes a multi-leg fill.",
+        "Stress a reserve rule under delayed liquidation."
+      ],
+      "tagline_zh": "在离线有限状态订单簿中回放部分成交和未配对的对冲腿。",
+      "use_cases_zh": [
+        "检查盘口深度消失对多腿成交的影响。",
+        "在延迟平仓条件下对准备金规则进行压力测试。"
+      ],
+      "headline_metrics": [
+        {
+          "label_en": "Empirical cash",
+          "label_zh": "经验规则现金",
+          "value": "22.59440",
+          "context_en": "Original vs joint 22.19585",
+          "context_zh": "原始情景，对照联合 22.19585"
+        },
+        {
+          "label_en": "Joint stress cash",
+          "label_zh": "联合压力现金",
+          "value": "-11.654",
+          "context_en": "Capped burst, delayed exit",
+          "context_zh": "突发封顶，延迟退出"
+        },
+        {
+          "label_en": "Empirical stress cash",
+          "label_zh": "经验压力现金",
+          "value": "-7.385",
+          "context_en": "Capped burst, delayed exit",
+          "context_zh": "突发封顶，延迟退出"
+        }
+      ],
+      "benchmark_table": {
+        "columns_en": [
+          "Scenario",
+          "Joint cash ↑",
+          "Empirical cash ↑"
+        ],
+        "columns_zh": [
+          "情景",
+          "联合现金 ↑",
+          "经验现金 ↑"
+        ],
+        "rows": [
+          [
+            "Base · 基础",
+            "22.19585",
+            "22.59440"
+          ],
+          [
+            "Instant · 即时",
+            "29.93835",
+            "28.89185"
+          ],
+          [
+            "Capped burst · 突发封顶",
+            "-11.654",
+            "-7.385"
+          ]
+        ]
+      },
+      "boundaries_en": "Use only for synthetic scenario analysis. Instant delivery reverses the original ranking; under capped delayed exits both rules lose money. There is no live exchange adapter and these totals are not market returns.",
+      "boundaries_zh": "仅适用于合成情景分析。即时交割逆转原排序；延迟退出且剩余损失封顶时，两种规则都亏损。没有实盘交易所适配器，现金合计不代表市场收益。",
+      "quickstart_py": "from arb_tensor_engine import Book\n\nbook = Book(bids=[(99, 4)], asks=[(101, 2), (102, 3)])\nfill = book.hit(1, 4, limit=101)\nprint(fill.quantity, fill.cash, book.levels(1))",
+      "verification_summary_en": "Original suffix / capped burst checked against a10_certificate.json (results.scenarios). Archived release pytest: 94 passed. CPU example checked separately against the local wheel.",
+      "verification_summary_zh": "Original suffix / capped burst 已与 a10_certificate.json（results.scenarios）核对。归档发布版 pytest 通过 94 项。CPU 示例另用本地 wheel 验证。",
+      "chart_site_path": "assets/charts/a10_arb_tensor_engine_bench.svg",
+      "limit_en": "Synthetic scenarios only. Both rules lose money with capped, delayed exits.",
+      "limit_zh": "仅限合成情景。延迟退出且剩余损失封顶时，两种规则均亏损。"
     }
   ],
 

@@ -19,8 +19,8 @@
     download: ["Download PDF", "下载 PDF"], source: ["GitHub Source", "GitHub 源码"],
     archive: ["Pure-pdflatex Archive (.tar.gz)", "纯 pdfLaTeX 源码包 (.tar.gz)"],
     abstract: ["Abstract", "摘要"], results: ["Key results", "主要结论"],
-    verification: ["Verification scope", "核验范围"], install: ["Install engine ↓", "安装引擎 ↓"],
-    use: ["Install & Use Engine", "安装与使用引擎"],
+    verification: ["Verification scope", "核验范围"], install: ["Engine benchmarks ↓", "引擎实测 ↓"],
+    use: ["Production Engine", "工程工具与实测效果"],
     limits: [
       "The release checks cover PDF hashes, author lines, page counts and archive builds. They do not rerun training or establish the proofs. Some research checks require files outside the public archive.",
       "发布核验涵盖 PDF 哈希、作者署名、页数和源码包编译，不含重新训练或数学证明的验证。部分研究核验还需要公开源码包以外的文件。"

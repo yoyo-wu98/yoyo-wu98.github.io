@@ -6,6 +6,8 @@
       read: "View papers", openTools: "Tools & Engines", core: "Core Monographs",
       engines: "Production Engines", toolsNav: "Tools", frontierNav: "Frontier",
       toolsIntro: "Eleven Python packages for quantization, optimization, verification and routing. Use a virtual environment with Python 3.11 or newer for the full set.",
+      overviewAlt: "Eleven engines with their baselines, results and limits",
+      overviewCaption: "Compare each engine with its own baseline. The tests use different tasks and units. Select any chart to open it at full size.",
       frontier: "Frontier & Nonconvex Theory", theory: "Arithmetic Tensor Geometry: Theory",
       applied: "Arithmetic Tensor Geometry: Applied & Systems", seeApplied: "Applied & Systems", seeTheory: "Theory ↑",
       archive: "Research archive", back: "Back to top ↑", source: "GitHub Source", show: "Interactive Showcase →",
@@ -16,6 +18,8 @@
       read: "浏览论文", openTools: "工程工具", core: "核心专著",
       engines: "工程工具与引擎", toolsNav: "工具", frontierNav: "前沿",
       toolsIntro: "11 个 Python 包，涵盖量化、优化、验证与路由等任务。安装全套工具请使用 Python 3.11 或更高版本的虚拟环境。",
+      overviewAlt: "11 个引擎的对照基线、实测结果与适用边界",
+      overviewCaption: "各引擎的任务与单位不同，请在同一任务内对照基线，不作跨引擎排名。点击任一图表可查看原图。",
       frontier: "前沿与非凸理论", theory: "算术张量几何：理论",
       applied: "算术张量几何：应用与系统", seeApplied: "应用与系统", seeTheory: "理论 ↑",
       archive: "研究与核验代码仓库", back: "返回顶部 ↑", source: "GitHub 源码", show: "交互图解 →",
@@ -25,6 +29,13 @@
   const toggle = document.getElementById("lang-toggle");
   const list = document.getElementById("paper-list");
   const essays = document.getElementById("note-list");
+  // Keep the live formula control in the outer margin, clear of the full-width plates.
+  if (list && "IntersectionObserver" in window) {
+    const formula = document.getElementById("formula");
+    new IntersectionObserver(([entry]) => {
+      formula.classList.toggle("beside-tools", entry.isIntersecting);
+    }).observe(document.getElementById("tools"));
+  }
   let zh = !list;
   try { zh = (localStorage.getItem("language") || (list ? "en" : "zh")) === "zh"; } catch {}
 
@@ -81,8 +92,16 @@
         catalog.filter(p => p.code.startsWith(prefix)).map(entry).join("");
     }
     document.getElementById("installer").innerHTML = Release.installer(zh);
-    document.getElementById("engine-list").innerHTML = engines.map(e =>
+    document.querySelector(".tool-overview-fig img").alt = t.overviewAlt;
+    const tools = document.getElementById("engine-list");
+    // A language switch should not close the comparison someone is reading.
+    const expanded = [...tools.querySelectorAll("details[open]")].map(el => el.id);
+    const firstRender = !tools.childElementCount;
+    tools.innerHTML = engines.map(e =>
       `<li id="engine-${e.id.toLowerCase()}">${Release.engine(e, zh)}</li>`).join("");
+    if (!firstRender) {
+      tools.querySelectorAll("details").forEach(el => { el.open = expanded.includes(el.id); });
+    }
     essays.innerHTML = notes.map(n => `<li><article class="home-entry home-entry-note">
       <div class="home-copy">
         <a class="essay" href="${n.href}"><span class="num">${n.num}</span>${zh ? n.title : n.en}</a>

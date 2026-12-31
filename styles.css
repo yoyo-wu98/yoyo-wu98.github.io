@@ -418,19 +418,81 @@ math[display=block] { display: block math; overflow: auto hidden; padding: .6em 
 }
 .install-line code { flex: 1 1 30rem; }
 .install-line code, .engine code, .digest { font: 13px/1.72 var(--mono); overflow-wrap: anywhere; }
-.engine {
-  display: grid;
-  grid-template-columns: minmax(0, 34%) minmax(0, 1fr);
-  gap: 16px 3%;
-  padding: clamp(26px, 4vw, 48px) 0;
+@media (min-width: 1160px) and (max-width: 1830px) {
+  #formula.beside-tools {
+    right: calc(var(--edge) / 2);
+    transform-origin: right center;
+    transform: rotate(90deg);
+  }
 }
-#engine-list li { scroll-margin-top: 18px; }
-.engine-name { display: flex; align-items: baseline; gap: 20px; }
-.engine-name h3 { margin: 0; font: 400 clamp(17px, 1.52vw, 22px)/1.4 var(--mono); }
+@media (min-width: 1160px) and (max-width: 1830px) and (max-height: 580px) {
+  #formula.beside-tools #equation { display: none; }
+}
+
+/* The plates retain the archive's original paper, even in dark mode. */
+.tool-overview-fig {
+  margin: 0;
+  padding: clamp(7px, 1.4vw, 18px);
+  border: 1px solid var(--line);
+}
+.chart-link { display: block; cursor: zoom-in; }
+.chart-link img { display: block; width: 100%; max-width: 100%; height: auto; }
+.tool-overview-fig figcaption {
+  font-size: 15px;
+  color: var(--secondary);
+  margin: 12px 4px 0;
+}
+#engine-list > li { scroll-margin-top: 18px; transition: background-color .2s, border-color .2s; }
+#engine-list > li:is(:hover, :focus-within) {
+  border-top-color: var(--ink);
+  background-color: color-mix(in srgb, var(--paper) 97%, transparent);
+}
+.engine { padding: clamp(28px, 3.5vw, 46px) 0; }
+#engine { min-width: 0; }
+#package .engine { padding: 28px 0 0; }
+.engine-head {
+  display: grid;
+  grid-template-columns: minmax(0, 31%) minmax(0, 1fr);
+  gap: 18px 4%;
+  align-items: baseline;
+}
+.engine-name { display: flex; align-items: baseline; gap: 16px; }
+.engine-name h3 { margin: 0; font: 400 clamp(18px, 1.5vw, 22px)/1.4 var(--mono); }
 .engine-name h3 span { display: block; color: var(--secondary); font-size: 13px; margin-top: 6px; }
 .engine-name .meta, .catalog-page #index { color: var(--accent); }
-.engine-body p:first-child { font-size: 18px; line-height: 1.48; }
-.engine-body .actions { margin: 12px 0 10px; font-size: 15px; gap: 0 20px; }
+.engine h4, .tool-table-wrap caption {
+  margin: 0;
+  font: 400 12px/1.5 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .075em;
+  color: var(--secondary);
+}
+.engine h4:lang(zh), .tool-table-wrap caption:lang(zh) { font-size: 14px; }
+.engine-purpose { color: var(--secondary); font-size: 16px; }
+.engine-purpose ul { padding-inline-start: 1.15em; margin: 0; }
+.engine-purpose li::marker { color: var(--accent); }
+.tool-tagline { color: var(--ink); margin: 6px 0 8px; font-size: clamp(18px, 1.5vw, 22px); line-height: 1.35; }
+.tool-measures {
+  margin: 24px 0 14px;
+  padding-block: 14px 18px;
+  border-block: 1px solid var(--line);
+}
+.tool-metrics {
+  margin: 10px 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px 5%;
+}
+.tool-metrics dt { font-size: 15px; font-weight: 500; }
+.tool-metrics dd { margin: 0; }
+.tool-metrics dd:first-of-type {
+  margin: 3px 0;
+  font: 400 clamp(18px, 1.6vw, 24px)/1.35 var(--mono);
+  letter-spacing: -.025em;
+}
+.metric-context, .tool-verification, .tool-limit { font-size: 15px; color: var(--secondary); }
+.engine strong { color: var(--ink); font-weight: 600; margin-inline-end: .5em; }
+.engine .actions { margin: 12px 0 10px; font-size: 15px; gap: 0 22px; }
 .symbols, .engine .symbols { margin: 7px 0; font-size: 14px; color: var(--secondary); }
 .symbols code { display: inline-block; max-width: 100%; vertical-align: middle; }
 .copy-command, .paper-actions button {
@@ -451,13 +513,85 @@ math[display=block] { display: block math; overflow: auto hidden; padding: .6em 
 }
 :is(.catalog-page,.engine) summary:hover { color: var(--accent); }
 .engine .usage { max-width: 62ch; font-size: 15px; margin: 8px 0; }
-.engine pre { margin: 8px 0 16px; white-space: pre-wrap; line-height: 1.4; }
 .digest { display: block; margin: 10px 0; }
-@media (max-width: 840px) {
-  .engine { grid-template-columns: minmax(0, 1fr); }
+.tool-bench-details { margin-top: 14px; border-block: 1px solid var(--line); }
+.engine .tool-bench-details summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  width: 100%;
+  padding: 12px 0;
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.tool-bench-details summary::-webkit-details-marker { display: none; }
+.tool-bench-details summary::after { content: "+"; color: var(--accent); font: 20px/1 var(--mono); }
+.tool-bench-details[open] summary::after { content: "−"; }
+.tool-benchmark { padding-block: 8px 22px; }
+.tool-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 20px 0 12px;
+  scrollbar-color: var(--secondary) var(--paper);
+}
+.tool-table-wrap table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: start;
+  white-space: nowrap;
+  font-size: 15px;
+}
+.tool-table-wrap caption { text-align: start; padding-bottom: 8px; }
+.tool-table-wrap :is(th,td) {
+  border-bottom: 1px solid var(--line);
+  padding: 7px 16px;
+  text-align: start;
+  font-weight: 400;
+}
+.tool-table-wrap :is(th,td):first-child { padding-inline-start: 0; }
+.tool-table-wrap :is(th,td):last-child { padding-inline-end: 0; }
+.tool-table-wrap thead th { font-weight: 600; border-block: 1px solid var(--line); }
+.tool-table-wrap .numeric { text-align: end; }
+.tool-table-wrap td.numeric { font: 13px/1.5 var(--mono); }
+.tool-table-wrap tbody tr:hover { background-color: var(--paper); }
+.tool-boundary { margin-top: 14px; font-size: 16px; }
+#package .tool-benchmark { border-bottom: 1px solid var(--line); }
+.engine .quickstart-title { margin-top: 24px; }
+.tool-example {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  justify-content: space-between;
+  gap: 0 16px;
+  margin: 8px 0 16px;
+  padding-block: 12px;
+  border-block: 1px solid var(--line);
+}
+.tool-example pre { order: -1; max-width: 100%; margin: 0; white-space: pre-wrap; line-height: 1.4; }
+@media (max-width: 940px) {
+  .engine-head { grid-template-columns: minmax(0, 1fr); }
   .engine-name h3 span { display: inline; margin-left: 6px; }
   .engine-name { gap: 13px; }
   .engine .actions { font-size: 14px; gap: 9px 15px; }
+}
+@media (max-width: 660px) {
+  .tool-metrics { display: block; margin-top: 4px; }
+  .tool-metrics > div {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    column-gap: 12px;
+    padding-block: 8px;
+  }
+  .tool-metrics > div + div { border-top: 1px solid var(--line); }
+  .tool-metrics .metric-context { grid-column: 1 / -1; font-size: 14px; }
+  .tool-measures { padding-bottom: 6px; }
+  .tool-overview-fig figcaption { font-size: 14px; margin-block: 8px 3px; }
+  .tool-table-wrap :is(th,td) { padding-inline: 10px; }
+  .tool-example pre { flex-basis: 100%; }
 }
 
 /* Catalogue folios: one plate, then a measure for continuous reading. */

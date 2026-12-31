@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="400" viewBox="0 0 960 400" role="img" aria-labelledby="title desc">
+<title id="title">A delayed exit can turn both totals negative</title>
+<desc id="desc">Synthetic books  /  Finite depth  /  Separate scenario totals, not market returns. Base · 基础 22.19585 22.59440; Instant · 即时 29.93835 28.89185; Capped burst · 突发封顶 -11.654 -7.385</desc>
+<style>text{font-family:-apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif}.num{font-family:ui-monospace, SFMono-Regular, Menlo, monospace;font-variant-numeric:tabular-nums}.cap{letter-spacing:1.55px}</style>
+<rect fill="#f8f7f4" rx="6" stroke="#e4e2dc" x=".5" y=".5" width="959" height="399"/>
+<line x1="32.00" y1="26.00" x2="54.00" y2="26.00" stroke="#b8442a" stroke-width="4"/>
+<text x="65" y="30" fill="#b8442a" font-size="13" font-weight="600" text-anchor="start" class="num">A10     /     arb_tensor_engine   v0.3.0</text>
+<text x="928" y="30" fill="#5d6169" font-size="11" font-weight="600" text-anchor="end" class="cap">BENCHMARK    /    CPU</text>
+<text x="32" y="66" fill="#141517" font-size="28" font-weight="650" text-anchor="start" class="">A delayed exit can turn both totals negative</text>
+<text x="33" y="91" fill="#5d6169" font-size="15" font-weight="400" text-anchor="start" class="">Synthetic books  /  Finite depth  /  Separate scenario totals, not market returns</text>
+<line x1="32.00" y1="110.00" x2="928.00" y2="110.00" stroke="#141517" stroke-width="1.3"/>
+<line x1="480.00" y1="128.00" x2="480.00" y2="338.00" stroke="#e4e2dc" stroke-width="1"/>
+<text x="32" y="140" fill="#b8442a" font-size="13" font-weight="600" text-anchor="start" class="num">01</text>
+<text x="63" y="141" fill="#141517" font-size="19" font-weight="620" text-anchor="start" class="">Original suffix</text>
+<text x="32" y="165" fill="#5d6169" font-size="14" font-weight="500" text-anchor="start" class="">Total model cash ↑</text>
+<line x1="143.00" y1="181.00" x2="143.00" y2="303.00" stroke="#e4e2dc" stroke-width="1.2"/>
+<text x="143" y="319" fill="#5d6169" font-size="11.5" font-weight="400" text-anchor="middle" class="num">22</text>
+<line x1="249.50" y1="181.00" x2="249.50" y2="303.00" stroke="#e4e2dc" stroke-width="1.2"/>
+<text x="249.5" y="319" fill="#5d6169" font-size="11.5" font-weight="400" text-anchor="middle" class="num">22.4</text>
+<line x1="356.00" y1="181.00" x2="356.00" y2="303.00" stroke="#e4e2dc" stroke-width="1.2"/>
+<text x="356" y="319" fill="#5d6169" font-size="11.5" font-weight="400" text-anchor="middle" class="num">22.8</text>
+<text x="32" y="216" fill="#141517" font-size="14" font-weight="400" text-anchor="start" class="">Joint</text>
+<line x1="143.00" y1="211.00" x2="356.00" y2="211.00" stroke="#e4e2dc" stroke-width="1"/>
+<circle cx="195.15" cy="211.00" r="5.8" fill="#8a867e" stroke="#f8f7f4" stroke-width="1.5"/>
+<text x="458" y="216" fill="#141517" font-size="14.5" font-weight="600" text-anchor="end" class="num">22.19585</text>
+<text x="32" y="276" fill="#141517" font-size="14" font-weight="550" text-anchor="start" class="">Empirical</text>
+<line x1="143.00" y1="271.00" x2="356.00" y2="271.00" stroke="#e4e2dc" stroke-width="1"/>
+<circle cx="301.26" cy="271.00" r="5.8" fill="#b8442a" stroke="#f8f7f4" stroke-width="1.5"/>
+<text x="458" y="276" fill="#b8442a" font-size="14.5" font-weight="600" text-anchor="end" class="num">22.59440</text>
+<text x="32" y="345" fill="#2a5c6b" font-size="14" font-weight="550" text-anchor="start" class="">Empirical finishes ahead on the base tape.</text>
+<text x="502" y="140" fill="#b8442a" font-size="13" font-weight="600" text-anchor="start" class="num">02</text>
+<text x="533" y="141" fill="#141517" font-size="19" font-weight="620" text-anchor="start" class="">Capped burst</text>
+<text x="502" y="165" fill="#5d6169" font-size="14" font-weight="500" text-anchor="start" class="">Total model cash ↑</text>
+<line x1="613.00" y1="181.00" x2="613.00" y2="303.00" stroke="#e4e2dc" stroke-width="1.2"/>
+<text x="613" y="319" fill="#5d6169" font-size="11.5" font-weight="400" text-anchor="middle" class="num">-12</text>
+<line x1="719.50" y1="181.00" x2="719.50" y2="303.00" stroke="#e4e2dc" stroke-width="1.2"/>
+<text x="719.5" y="319" fill="#5d6169" font-size="11.5" font-weight="400" text-anchor="middle" class="num">-6</text>
+<line x1="826.00" y1="181.00" x2="826.00" y2="303.00" stroke="#b4afa6" stroke-width="1.2"/>
+<text x="826" y="319" fill="#5d6169" font-size="11.5" font-weight="400" text-anchor="middle" class="num">0</text>
+<text x="502" y="216" fill="#141517" font-size="14" font-weight="400" text-anchor="start" class="">Joint</text>
+<line x1="613.00" y1="211.00" x2="826.00" y2="211.00" stroke="#e4e2dc" stroke-width="1"/>
+<line x1="826.00" y1="211.00" x2="619.14" y2="211.00" stroke="#8a867e" stroke-width="4"/>
+<circle cx="619.14" cy="211.00" r="5.8" fill="#8a867e" stroke="#f8f7f4" stroke-width="1.5"/>
+<text x="928" y="216" fill="#141517" font-size="14.5" font-weight="600" text-anchor="end" class="num">-11.654</text>
+<text x="502" y="276" fill="#141517" font-size="14" font-weight="550" text-anchor="start" class="">Empirical</text>
+<line x1="613.00" y1="271.00" x2="826.00" y2="271.00" stroke="#e4e2dc" stroke-width="1"/>
+<line x1="826.00" y1="271.00" x2="694.92" y2="271.00" stroke="#a66321" stroke-width="4"/>
+<circle cx="694.92" cy="271.00" r="5.8" fill="#a66321" stroke="#f8f7f4" stroke-width="1.5"/>
+<text x="928" y="276" fill="#a66321" font-size="14.5" font-weight="600" text-anchor="end" class="num">-7.385</text>
+<text x="502" y="345" fill="#a66321" font-size="14" font-weight="550" text-anchor="start" class="">Delayed exits leave both totals negative.</text>
+<line x1="32.00" y1="362.00" x2="928.00" y2="362.00" stroke="#e4e2dc" stroke-width="1"/>
+<text x="32" y="385" fill="#5d6169" font-size="12.5" font-weight="500" text-anchor="start" class="">Source   /   A10   ·   Original suffix / capped burst   ·   a10_certificate.json   /   results.scenarios</text>
+</svg>

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="400" viewBox="0 0 960 400" role="img" aria-labelledby="title desc">
+<title id="title">Attention peaks and prediction can diverge</title>
+<desc id="desc">2,048-byte context  /  Mean perplexity across three seeds  /  Compare within splits. Ordinary · 常规 QK 23.3636 0 / 27,648; Ordinary · 常规 Fixed 23.6273 0 / 27,648; Ordinary · 常规 Learned 23.3749 0 / 27,648; Stress · 压力 QK-8 25.6828 21,096 / 55,296; Stress · 压力 Learned-8 26.9718 990 / 55,296</desc>
+<style>text{font-family:-apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif}.num{font-family:ui-monospace, SFMono-Regular, Menlo, monospace;font-variant-numeric:tabular-nums}.cap{letter-spacing:1.55px}</style>
+<rect fill="#f8f7f4" rx="6" stroke="#e4e2dc" x=".5" y=".5" width="959" height="399"/>
+<line x1="32.00" y1="26.00" x2="54.00" y2="26.00" stroke="#b8442a" stroke-width="4"/>
+<text x="65" y="30" fill="#b8442a" font-size="13" font-weight="600" text-anchor="start" class="num">A04     /     geom_stabilizer   v0.3.0</text>
+<text x="928" y="30" fill="#5d6169" font-size="11" font-weight="600" text-anchor="end" class="cap">BENCHMARK    /    CPU</text>
+<text x="32" y="66" fill="#141517" font-size="28" font-weight="650" text-anchor="start" class="">Attention peaks and prediction can diverge</text>
+<text x="33" y="91" fill="#5d6169" font-size="15" font-weight="400" text-anchor="start" class="">2,048-byte context  /  Mean perplexity across three seeds  /  Compare within splits</text>
+<line x1="32.00" y1="110.00" x2="928.00" y2="110.00" stroke="#141517" stroke-width="1.3"/>
+<line x1="480.00" y1="128.00" x2="480.00" y2="338.00" stroke="#e4e2dc" stroke-width="1"/>
+<text x="32" y="140" fill="#b8442a" font-size="13" font-weight="600" text-anchor="start" class="num">01</text>
+<text x="63" y="141" fill="#141517" font-size="19" font-weight="620" text-anchor="start" class="">Ordinary split</text>
+<text x="32" y="165" fill="#5d6169" font-size="14" font-weight="500" text-anchor="start" class="">Test perplexity ↓</text>
+<line x1="143.00" y1="181.00" x2="143.00" y2="303.00" stroke="#e4e2dc" stroke-width="1.2"/>
+<text x="143" y="319" fill="#5d6169" font-size="11.5" font-weight="400" text-anchor="middle" class="num">23.3</text>
+<line x1="249.50" y1="181.00" x2="249.50" y2="303.00" stroke="#e4e2dc" stroke-width="1.2"/>
+<text x="249.5" y="319" fill="#5d6169" font-size="11.5" font-weight="400" text-anchor="middle" class="num">23.5</text>
+<line x1="356.00" y1="181.00" x2="356.00" y2="303.00" stroke="#e4e2dc" stroke-width="1.2"/>
+<text x="356" y="319" fill="#5d6169" font-size="11.5" font-weight="400" text-anchor="middle" class="num">23.7</text>
+<text x="32" y="206" fill="#141517" font-size="14" font-weight="400" text-anchor="start" class="">QK</text>
+<line x1="143.00" y1="201.00" x2="356.00" y2="201.00" stroke="#e4e2dc" stroke-width="1"/>
+<circle cx="176.87" cy="201.00" r="5.8" fill="#8a867e" stroke="#f8f7f4" stroke-width="1.5"/>
+<text x="458" y="206" fill="#141517" font-size="14.5" font-weight="600" text-anchor="end" class="num">23.3636</text>
+<text x="32" y="246" fill="#141517" font-size="14" font-weight="400" text-anchor="start" class="">Fixed</text>
+<line x1="143.00" y1="241.00" x2="356.00" y2="241.00" stroke="#e4e2dc" stroke-width="1"/>
+<circle cx="317.29" cy="241.00" r="5.8" fill="#8a867e" stroke="#f8f7f4" stroke-width="1.5"/>
+<text x="458" y="246" fill="#141517" font-size="14.5" font-weight="600" text-anchor="end" class="num">23.6273</text>
+<text x="32" y="286" fill="#141517" font-size="14" font-weight="550" text-anchor="start" class="">Learned</text>
+<line x1="143.00" y1="281.00" x2="356.00" y2="281.00" stroke="#e4e2dc" stroke-width="1"/>
+<circle cx="182.88" cy="281.00" r="5.8" fill="#b8442a" stroke="#f8f7f4" stroke-width="1.5"/>
+<text x="458" y="286" fill="#b8442a" font-size="14.5" font-weight="600" text-anchor="end" class="num">23.3749</text>
+<text x="32" y="345" fill="#2a5c6b" font-size="14" font-weight="550" text-anchor="start" class="">Learned beats Fixed, narrowly trails QK.</text>
+<text x="502" y="140" fill="#b8442a" font-size="13" font-weight="600" text-anchor="start" class="num">02</text>
+<text x="533" y="141" fill="#141517" font-size="19" font-weight="620" text-anchor="start" class="">High-gain stress</text>
+<text x="502" y="165" fill="#5d6169" font-size="14" font-weight="500" text-anchor="start" class="">Test perplexity ↓</text>
+<line x1="613.00" y1="181.00" x2="613.00" y2="303.00" stroke="#e4e2dc" stroke-width="1.2"/>
+<text x="613" y="319" fill="#5d6169" font-size="11.5" font-weight="400" text-anchor="middle" class="num">25</text>
+<line x1="719.50" y1="181.00" x2="719.50" y2="303.00" stroke="#e4e2dc" stroke-width="1.2"/>
+<text x="719.5" y="319" fill="#5d6169" font-size="11.5" font-weight="400" text-anchor="middle" class="num">26</text>
+<line x1="826.00" y1="181.00" x2="826.00" y2="303.00" stroke="#e4e2dc" stroke-width="1.2"/>
+<text x="826" y="319" fill="#5d6169" font-size="11.5" font-weight="400" text-anchor="middle" class="num">27</text>
+<text x="502" y="216" fill="#141517" font-size="14" font-weight="400" text-anchor="start" class="">QK-8</text>
+<line x1="613.00" y1="211.00" x2="826.00" y2="211.00" stroke="#e4e2dc" stroke-width="1"/>
+<circle cx="685.72" cy="211.00" r="5.8" fill="#8a867e" stroke="#f8f7f4" stroke-width="1.5"/>
+<text x="928" y="216" fill="#141517" font-size="14.5" font-weight="600" text-anchor="end" class="num">25.6828</text>
+<text x="502" y="276" fill="#141517" font-size="14" font-weight="550" text-anchor="start" class="">Learned-8</text>
+<line x1="613.00" y1="271.00" x2="826.00" y2="271.00" stroke="#e4e2dc" stroke-width="1"/>
+<circle cx="823.00" cy="271.00" r="5.8" fill="#a66321" stroke="#f8f7f4" stroke-width="1.5"/>
+<text x="928" y="276" fill="#a66321" font-size="14.5" font-weight="600" text-anchor="end" class="num">26.9718</text>
+<text x="502" y="345" fill="#a66321" font-size="14" font-weight="550" text-anchor="start" class="">Fewer majority rows, higher perplexity.</text>
+<line x1="32.00" y1="362.00" x2="928.00" y2="362.00" stroke="#e4e2dc" stroke-width="1"/>
+<text x="32" y="385" fill="#5d6169" font-size="12.5" font-weight="500" text-anchor="start" class="">Source   /   A04   ·   Tables 2–3 · N = 2048   ·   a04_certificate.json   /   rows.context / stress</text>
+</svg>
