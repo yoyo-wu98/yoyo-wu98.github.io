@@ -537,6 +537,23 @@
       dot([probe,.5], red, 3.2);
       tag("Z", 0, .02, ink, "left");
       tag("LVD", 1, .02, red, "right");
+    } else if (key === "note-06") {
+      const probe = .55 + .29 * phase;
+      const gap = x => .28 * sin(PI * (x - .26) / .58);
+      field((x, y) => {
+        if (x < .26) {
+          const r = hypot((x - .135) / .125, (y - .5) / .255);
+          return bell((r - 1) / .31) * (.76 + .21 * cos(13 * y - t));
+        }
+        if (x > .84) return -.95 * bell(hypot((x - .91) / .07, (y - .5) / .14));
+        const d = abs(y - .5);
+        return (d < gap(x) / 2 ? -1 : 1) * bell(min(d, abs(d - gap(x))) / .063);
+      });
+      dot([probe, .5 - gap(probe)], red, 3.2);
+      tag("c", .135, .5, ink, "center");
+      tag("FP TE HD", 0, .02, ink, "left");
+      tag("FA CA CE", 1, .02, red, "right");
+      tag("test", 1, .98, muted, "right");
     }
   }
 

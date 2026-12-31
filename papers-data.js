@@ -3407,6 +3407,21 @@ window.SITE_DATA = {
       gain: "On Physics-IQ Verified, the image-to-video score rose from 39.8% to 64.9%. On a separate test of cell images, an external program preserved detail better under the same inference budget.",
       gain_zh: "Physics-IQ Verified 图生视频得分从 39.8% 升至 64.9%。在另一项细胞成像测试中，同等推理预算下，外部程序的细节相关性更高。",
     },
+    {
+      num: "06",
+      en: "Typed Ideation, Hindsight Leakage, and Sequential Deferral in AI Research",
+      summary: "CreaThink separates a proposed mechanism from its experimental design. The note asks how to detect hindsight in a reasoning trace and when another sample can change a decision.",
+      title: "带类型构思、事后泄漏与序贯延迟：AI 科研构思中的验证与门控边界",
+      href: "notes/note6.html",
+      date: "2026-12-31",
+      desc: "CreaThink 把提出机制与撰写实验方案分开。如何发现推理中提前透露的答案？再抽一次样，何时能改变决策？",
+      what: "Did CreaThink improve the idea or the plan for testing it? Can repeated answers agree and still be wrong?",
+      what_zh: "CreaThink 改善了构思本身，还是检验构思的方案？多次回答一致，为什么仍可能答错？",
+      innovation: "A blind review can flag steps that point to a known result without supporting evidence. A stopping rule can skip samples that cannot change the decision.",
+      innovation_zh: "盲评者逐步检查推理，标出缺少证据却指向已知结果的步骤。若下一票已无法改变决定，就可以停止抽样。",
+      gain: "On MATH-500, sending 46% of problems for deeper reasoning raised accuracy from 51.6% to 85.8%. A separate check found signs of hindsight in 2 of 10 training traces.",
+      gain_zh: "在 MATH-500 上，按一致性把 46% 的题交给模型深思，准确率从 51.6% 升至 85.8%。另一次审计在抽查的 10 条训练轨迹中发现 2 条有事后泄漏迹象。",
+    },
   ],
 };
 

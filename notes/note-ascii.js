@@ -214,6 +214,60 @@
             f*=.76+.22*cos(14*s-t*1.6);
             break;
           }
+          case "note6-hero": {
+            // A deepening loop and three alternative transitions to a new anchor.
+            if(x<.225){
+              const a=(x-.125)/.10, b=(y-.51)/.22;
+              const angle=Math.atan2(b,a)-t*.75;
+              f=bell((hypot(a,b)-1)/.19)*(.70+.27*cos(3*angle));
+              accent=cos(angle)>.46;
+            } else if(x<.52){
+              const s=(x-.225)/.295, gap=.205*sin(PI*s);
+              const d=min(abs(y-.51),abs(abs(y-.51)-gap));
+              f=bell(d/.036)*(.74+.24*cos(10*s-1.6*t));
+              accent=abs(y-.51)<gap/2;
+            } else if(x>.87){
+              const r=hypot((x-.93)/.051,(y-.51)/.123);
+              f=.74*bell((r-1)/.25)+bell(r/.45)*(.78+.21*breathing);
+              accent=r<.65;
+            } else {
+              const d=abs(x-.719)-.098;
+              if(d>0){
+                f=bell((y-.51)/.034)*(.73+.25*wave);
+                accent=true;
+              } else if(d>-.018 && abs(y-.51)<.22) f=.4+.2*wave;
+            }
+            break;
+          }
+          case "note6-fig1": {
+            if(x<.5){
+              if(x<.04||x>.46) break;
+              const alt=y>.5;
+              if(!alt&&x>.245) break;
+              const bend=alt?.68+.044*sin(24*x-t):.33;
+              f=bell((y-bend)/.044)*(.74+.25*wave);
+              accent=alt&&x>.25;
+            } else if(x>.55&&x<.97){
+              // Schematic increments; the review step stays fixed as the scan moves.
+              const u=(x-.55)/.06, k=Math.floor(u);
+              const rise=[.07,.16,.10,.53,.14,.08,.13][k];
+              const d=.79-y;
+              if(d<0||d>rise) break;
+              f=bell(((u-k)-.5)/.32)*(.64+.25*wave+.15*d/rise);
+              accent=k===3;
+            }
+            break;
+          }
+          case "note6-fig2": {
+            const audit=x>.5, early=y>.5&&!audit;
+            const col=(x-(audit?.58:.075))/.10;
+            const k=Math.round(col);
+            if(k<0||k>(early?2:3)) break;
+            const d=hypot((col-k)/.32,(y-(y>.5?.685:.32))/.083);
+            f=bell(d*d)*(.74+.25*cos(2*t-k));
+            accent=early;
+            break;
+          }
           default: {
             const r=hypot(u+.2*sin(7*y+t*.25),v+.16*cos(8*u-t*.32));
             f=(.37+.25*cos(13*r-t*.47)+.15*cos(20*y+t*.6))*edge*edge*(3-2*edge);
@@ -334,6 +388,40 @@
         label(.25,.92,"shifted tree",red);label(.75,.92,"fixed tree");
         break;
       }
+      case "note6-hero":
+        label(.125,.08,"FP TE HD",ink);label(.37,.08,"shift");
+        label(.52,.08,"merge",red);label(.72,.08,"Realize");label(.93,.08,"Test",red);
+        label(.125,.51,"c",ink);label(.125,.29,"→",red);label(.125,.73,"←",red);
+        label(.37,.22,"FA");label(.37,.43,"CA",red);label(.37,.8,"CE");
+        label(.52,.51,"●",red);label(.52,.62,"c′",ink);
+        label(.612,.51,"→",red);label(.866,.51,"→",red);
+        line(.62,.27,.818,.27);line(.62,.75,.818,.75);
+        label(.72,.365,"base",ink);label(.72,.51,"ablate",ink);label(.72,.655,"refute",ink);
+        label(.125,.925,"deepen");label(.37,.925,"c → c′");
+        label(.72,.925,"plan");label(.93,.925,"data");
+        break;
+      case "note6-fig1":
+        split();
+        label(.25,.08,"word filter");label(.76,.08,"blind review",ink);
+        label(.04,.22,"term",ink,"left");label(.04,.54,"paraphrase",ink,"left");
+        line(.25,.16,.25,.44,muted,true);line(.25,.55,.25,.82,muted,true);
+        label(.25,.33,"×",red);label(.46,.68,"→",red);
+        label(.25,.925,"same claim",red);
+        line(.55,.79,.97,.79);line(.55,.18,.55,.79);
+        label(.565,.2,"J_t",ink,"left");label(.76,.2,"↓",red);
+        label(.97,.925,"step →",muted,"right");
+        break;
+      case "note6-fig2":
+        split();
+        label(.025,.08,"Fixed",ink,"left");label(.465,.08,"4c",ink,"right");
+        label(.025,.51,"Bellman",red,"left");label(.465,.51,"3c",red,"right");
+        label(.375,.685,"stop",red);
+        label(.25,.925,"same decision");
+        label(.73,.08,"votes");label(.945,.08,"test",ink);
+        line(.905,.18,.905,.82,muted,true);
+        label(.95,.32,"✓",ink);label(.95,.685,"×",red);
+        label(.75,.925,"shared error",red);
+        break;
     }
   }
   const visible=new Set();

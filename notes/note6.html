@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Shuang (Yoyo) Wu · Bank of China">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath stroke='%23b8442a' stroke-width='3' d='M16 2v28M4 9l24 14M4 23L28 9'/%3E%3C/svg%3E">
+  <meta name="date" content="2026-12-31">
+  <title>带类型构思、事后泄漏与序贯延迟：AI 科研构思中的验证与门控边界 · Shuang (Yoyo) Wu</title>
+  <link rel="stylesheet" href="../styles.css?v=20261231v46">
+  <script src="../theme.js?v=20261231v46"></script>
+  <link rel="stylesheet" href="note-page.css?v=20261231v46">
+</head>
+<body>
+  <canvas id="note-bg-canvas" aria-hidden="true"></canvas>
+  <header class="bar">
+    <a class="brand" href="../">Shuang (Yoyo) Wu</a>
+    <nav>
+      <a href="../#papers" data-i18n="papers">Papers</a>
+      <a href="../#tools" data-i18n="toolsNav">Tools</a>
+      <a href="../#short-papers" data-i18n="shortNav">Short</a>
+      <a href="../#notes" data-i18n="notes">Notes</a>
+      <button id="lang-toggle">EN</button>
+      <button id="theme-toggle"></button>
+    </nav>
+  </header>
+  <div class="reading-grid">
+    <aside class="live-toc" aria-label="Contents"></aside>
+  <main class="note-shell">
+    <p class="meta affiliation">吴双（Shuang (Yoyo) Wu） · 中国银行</p>
+    <article class="note-article" lang="zh-CN">
+      <h1>带类型构思、事后泄漏与序贯延迟：AI 科研构思中的验证与门控边界</h1>
+<figure class="note-hero">
+  <canvas data-ascii-figure="note6-hero" aria-hidden="true"></canvas>
+  <figcaption>从构思到检验。左侧的自环表示在同一概念上深化，三条分支表示转向新概念的三种方式。推理收敛后，把基线、消融和否证条件写进实验方案。最右侧的检验还需要独立证据。</figcaption>
+</figure>
+<blockquote>
+<p><strong>写作边界</strong>：本文分析清华大学与中国人民大学团队提出的科研构思框架 <a href="https://arxiv.org/abs/2612.45905">CreaThink（arXiv:2612.45905）</a>。沿着<a href="note2.html">笔记 02 的采样与停时</a>、<a href="note4.html">笔记 04 的规范缺口与解释权</a>和<a href="note5.html">笔记 05 的潜空间编程与拉盖尔几何</a>，考察三个问题：把认知操作写明，究竟改善了哪一环？已知终点再构造推理，为什么禁用关键词仍会泄漏答案？多次直觉回答相互一致时，何时可以接受，何时还需复核？下文区分论文报告的结果、本文提出的审计方法和在给定假设下的停时推导。</p>
+</blockquote>
+<hr>
+<h2>一、显式认知操作与“想清楚”和“写清楚”的分离</h2>
+<p>“让模型在没把握时多想一会儿。”读到这句话，实验者还不知道该把哪些题交给模型重做。若模型说自己很有把握，换一个随机种子却给出另一个答案，该信哪一个信号？这正是 CreaThink 生成的方案 MetaAlign 需要回答的问题。</p>
+<p>把第 $t$ 步结束时正在讨论的概念记作 $c_t$。CreaThink 要求模型先声明采用哪种操作，再写出这一步的内容。<a href="https://arxiv.org/html/2612.45905v1#S3.SS2">六种操作</a>按是否更换概念分为两组。</p>
+<ul>
+<li><strong>深化，$c_t=c_{t-1}$。</strong>第一性原理分析 $O_{fp}$ 剥离特定场景的假设；思想实验 $O_{te}$ 把条件推到极端；假说演绎 $O_{hd}$ 列出可观察的推论，寻找能推翻它的情形。例如，若所有题都报同一个信心值，这个值就无法给题目排序。</li>
+<li><strong>转移，$c_t\neq c_{t-1}$。</strong>自由联想 $O_{fa}$ 在别处寻找结构相似的概念；跨域类比 $O_{ca}$ 把另一领域的关系移到当前问题；概念演化 $O_{ce}$ 沿一个指定维度改变原概念。例如，把观察单位从一次回答改成同一题的多次回答，就可以考察答案是否一致。</li>
+</ul>
+<p>推理收敛时，模型给选定的机制命名，并与备选机制比较。随后，同一模型在独立的<a href="https://arxiv.org/html/2612.45905v1#S3.SS1">方案扩写阶段（Realization）</a>保留机制，补齐基线、消融和可证伪判据。以门控为例，可以固定重做题数，把按一致性挑题换成随机挑题。若准确率没有提高，这次比较就不支持用该信号挑题。</p>
+<p><a href="https://arxiv.org/html/2612.45905v1#S4.T2">InnoEval 人工盲评</a>覆盖 47 道研究问题。19 位研究人员参与，每题由 3 人在不知道系统名称的情况下评分。整体评分为 CreaThink 6.94、AI-Researcher 6.25、ResearchTown 6.17。另一次<a href="https://arxiv.org/html/2612.45905v1#S4.T5">蒸馏对照</a>由 GLM-5.3 评判，取各系统均提交有效方案的 78 题。CreaThink-8B 得 5.97 分，30B 专用构思模型 SciThinker 得 5.18 分。两组分数来自不同评委和题集。</p>
+<p><strong>去掉扩写会怎样？</strong><a href="https://arxiv.org/html/2612.45905v1#S4.SS4">第 4.4 节的阶段消融</a>固定推理轨迹，去掉 Realization 后，InnoEval 总分从 6.83 降至 6.22，接近直接提示的 6.26。在这项完整方案评测中，显式操作要和写出可证伪的实验设计配套使用。仅凭推理链的格式，无法判断模型是否想清楚了实验条件。要分离构思本身的贡献，还可以让不同方法共用一个扩写器，在相同篇幅内盲评。</p>
+<p><strong>换一位评委会怎样？</strong>LiveIdeaBench 只要求短构思。<a href="https://arxiv.org/html/2612.45905v1#S3.T1">主评委 GLM-5.3</a>给 CreaThink 和 AI-Researcher 的总分分别是 6.87 和 6.65。换用 <a href="https://arxiv.org/html/2612.45905v1#A3">Claude Opus 5.5 重评</a>，在所有方法均获评分的 143 个关键词上，两者分别得 5.61 和 5.59，总分优势缩至 +0.02。重评只覆盖部分样本，分差的变化不能全归于评委。</p>
+<hr>
+<h2>二、终点导航合成与 20% 语义泄漏：词法过滤的几何盲区</h2>
+<p>研究问题通常没有唯一答案。怎样给学生模型提供可以模仿的轨迹？<a href="https://arxiv.org/html/2612.45905v1#A1.SS1">终点导航合成（Oracle-Guided Synthesis）</a>让教师模型看到已发表论文的贡献 $y^*$，从研究缺口出发重建一条通向它的路径。学生的输入只含问题、已有概念和种子文献。作者从 AMiner 的 175,785 篇已解析论文中筛出 161,047 条轨迹。</p>
+<p>检索式禁用目标论文的标志性术语，检索结果按发表日期截断，排除未来文献。训练时，学生可以读检索返回的文本，但这些词元<a href="https://arxiv.org/html/2612.45905v1#S3.SS3">不计入损失</a>。这三条限制分别约束用什么词查、能查到什么、哪些词需要模型学着生成。它们没有消除教师在选择下一步时已知终点的影响。</p>
+<p><a href="https://arxiv.org/html/2612.45905v1#A8">附录 H</a>报告了一次由大模型执行的语义审计。审计者必须逐字指出可疑判断的依据。抽查的 10 条轨迹中，有 2 条没有出现违禁词，却包含了只有预知答案才说得通的跳跃。<strong>20%（2/10）是这次抽查的样本比例</strong>，不能据此认定全部训练轨迹中有两成泄漏。</p>
+<p>例如，假设词表屏蔽了“一致性门控”。一句“把四次回答互不相同的题送去重算”避开了这个词，却同时指定了观测量和动作。在用词上相距很远的两句话，在实验设计上可能指向同一点。沿用<a href="note4.html">笔记 04</a>对分层信息传递的讨论，教师传给学生的是一串选择，检查者看到的却可能只有命中的词表。这就留下了规范缺口。</p>
+<p>记 $r_t$ 为当前推理，$r_{&lt;t}$ 为此前的推理，$e_{\le t}$ 为写下这一步前已经可用的证据。若把终点视作随论文变化的随机变量，可以问，给定已有信息，这一步平均还透露多少关于终点的信息：</p>
+<p>$$I(r_t; y^* \mid r_{&lt;t}, e_{\le t}).$$</p>
+<p>词法过滤没有给这个条件互信息设定上界。正常推导也会传递信息，不能要求它为零。本文建议另做一次<strong>盲评步进审计</strong>。预先固定一组可比的候选机制，不标明哪一个是原论文的选择。独立评委看不到原文和后续轨迹，在相同证据下，分别对加入这一步前后的所有候选分配概率。封存评分后，审计者才取出目标项，计算对数概率增量：</p>
+<p>$$J_t = \log \frac{P_{\text{blind}}(y^* \mid r_{\le t}, e_{\le t})}{P_{\text{blind}}(y^* \mid r_{&lt;t}, e_{\le t})}.$$</p>
+<figure class="note-fig">
+  <canvas data-ascii-figure="note6-fig1" aria-hidden="true"></canvas>
+  <figcaption>左图，词表截住原词，放行同义改写。右图，在证据不变时，目标方案的对数概率在某一步突增。红色标出需要回看原句的位置。峰高为示意，未使用抽查样本的评分。</figcaption>
+</figure>
+<p>若目标项的概率由 0.1 升至 0.8，$J_t=\log 8$。这个值只反映盲评者读了这句话后怎样改判。只有评分符合真实条件分布时，对轨迹和目标取期望才得到上述条件互信息。复核者应先找检索依据，再检查能否由已有前提演绎得出。两者都找不到时，才把这一步交给人工复核。合理灵感与事后泄漏的得分分布可能重叠，单个峰值不能判定来源。</p>
+<hr>
+<h2>三、从 MetaAlign 到序贯成本最优延迟：一致性门控的收益与反例</h2>
+<p>回到开头的问题。作者用 GLM-5.2 在 <a href="https://arxiv.org/html/2612.45905v1#A7">MATH-500 上执行 MetaAlign</a>。每道题收集一次贪心直答及自述信心、四次直觉抽样和一次深度思考的答案，再用同一批输出离线比较策略。96% 的题目上，模型自述信心 $\ge 95\%$，贪心直答的准确率却只有 51.6%。把五个直答拿来多数表决，准确率为 51.0%。</p>
+<p>同样的样本，用来决定哪些题要重做，结果不同。按一致性把最不确定的 46% 送入深度思考，准确率升至 85.8%。在<a href="https://arxiv.org/html/2612.45905v1#A7.T11">表 11</a>中，随机升级同样比例得到 71.5%，按真实难度标签优先升级难题得到 77.0%。一致性、随机和难度门控平均每题生成的词元数分别为 1,931、1,280 和 1,883。<strong>升级比例相同，计算成本并不相同。</strong>全部深度思考的准确率为 94.8%，每题平均 2,751 个词元。</p>
+<p><strong>第四次抽样还有用吗？</strong><a href="note2.html">笔记 02</a>问再抽一次的收益能否抵偿成本。本站<a href="../papers/paper03.html">论文 03</a>给出相同高斯评分在不同惩罚下停时不同的例子。<a href="../papers/paper04.html">论文 04</a>在一步逻辑延迟模型中，用收益 $U$ 和响应参数 $b$ 写出立即决策与延迟决策的无差异条件：</p>
+<p>$$E[U\tanh(bU/2)] = |EU|.$$</p>
+<p>这条等式没有直接给出多次抽样的阈值。借用 <a href="../papers/a03.html">A03 <code>lambert_rlvr</code></a> 的有限时域 Bellman 计算，可以把等待拆成一次次付费的选择。下面给出一个可检验的路由模型，未在上述 500 题上重跑。</p>
+<p>固定首次直答。令 $s=(k,m)$，其中 $k$ 为追加抽样次数，$m$ 为其中与首次直答相符的次数。假定这两个计数足以预测下一票和两种回答的条件错误率。用独立校准集估计接受直答的错误率 $a_s$、升级后的错误率 $d_s$ 和下一状态 $S'$ 的分布。把一次错误的损失定为 1，用同一单位给抽样和升级定价，分别记为 $c$ 和 $C_s$。最小剩余期望损失为</p>
+<p>$$V_s=\min\{a_s,\ C_s+d_s,\ c+E[V_{S'}\mid s]\}.$$</p>
+<p>三项依次表示提前接受、立即升级和继续抽样。抽满 $K$ 次后删去第三项，再逐步倒推。若相同计数下不同题型的风险仍有差别，应扩充状态。这个递推优化的是给定价格下的总损失，比较同等准确率的成本还要另作约束。</p>
+<p>一个可以逐题核对的例子是，固定抽四次，至少三次与首次直答相符才接受。若前三次都相符，第四次无法改变接受决定；若已有两次不符，余下全相符也要升级。只要深度思考不使用省去的样本，两种提前停止都保留原答案。设实际抽样次数为 $T$，按次收费时平均节省 $c\,E[4-T]$。只要 $c&gt;0$ 且提前停止的概率为正，就能在相同准确率下严格降低期望成本。若四次并行预付，少读一票未必省钱。</p>
+<figure class="note-fig">
+  <canvas data-ascii-figure="note6-fig2" aria-hidden="true"></canvas>
+  <figcaption>左图，前三票均与直答相符，序贯路由可以比固定批量少付一次抽样成本，决策相同。右图，两道题的票型完全一样，外部核对却得到一对一错。缩短采样只改变了成本，未消除共同错误。</figcaption>
+</figure>
+<p><strong>负对照：相关多数错（correlated majority-wrong）。</strong>若模型每次都漏掉题中同一条约束，多抽几次仍会得到同一个错答。取一个极端情形：有一组题占总体比例 $p$，每次都与首次直答一致，其中比例 $q$ 的题答错。只看一致性的门控无法在组内区分对错。若总体升级比例至多为 $\beta&lt;p$，即使升级能纠正所有错误，总体期望错误率仍满足</p>
+<p>$$P(\text{error})\ge q(p-\beta).$$</p>
+<p>因为至少有 $p-\beta$ 的总体份额要从这组题中直接放行，而被放行者的期望错率仍为 $q$。这个下界依赖预算和可见信号。要发现这类偏差，需从已经放行的高一致性答案里随机抽样，用独立答案或可执行判据核对。按题型记录抽检分母和错题数，错率超过事先校准的告警线时，重新检查升级规则。只复核模型自称没把握的题，会漏掉这一组。</p>
+<hr>
+<h2>四、小结：构思、写入与测绘三层基础设施的共同底座</h2>
+<p>把笔记 04 至 06 放在一起，可以沿一次实验追问三件事。上层构思用带类型操作提出机制，写明什么结果会推翻它。中层干预用潜空间编程改变表征，保留未干预的对照。底层测绘用拉盖尔几何记录读出跨过了哪条决策边界。读出变了，仍要回到原题检验答案是否改对。</p>
+<p>把三层接起来，需要在实验前写清规范和停时预算，在实验后保留可供独立复核的反例。对 MetaAlign 来说，一份有用的记录既要列出多想一次改对了哪些题，也要列出哪些错题因回答过于一致，从未得到重做的机会。</p>
+    </article>
+    <footer><a rel="prev" href="note5.html"></a><a rel="next" href="note1.html"></a></footer>
+  </main>
+  </div>
+  <script defer src="../assets/katex/katex.min.js?v=20261231v46"></script>
+  <script defer src="../assets/katex/auto-render.min.js?v=20261231v46" onload="renderMathInElement(document.querySelector('article'), {output: 'mathml', delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+  <script src="../papers-data.js?v=20261231v46"></script>
+  <script src="../app.js?v=20261231v46"></script>
+  <script src="note-ascii.js?v=20261231v46"></script>
+  <script defer src="../live-toc.js?v=20261231v46"></script>
+</body>
+</html>
