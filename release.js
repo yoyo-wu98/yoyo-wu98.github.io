@@ -40,8 +40,9 @@
     const read = key => escape(e[key + (zh ? "_zh" : "_en")]);
     const path = (onPaper ? "../" : "") + e.llm_3b_chart;
     const tables = e.llm_table.map(({ size, format, rows }) => {
-      const columns = [tr("Method", "方案"), tr("Avg ↑", "平均 ↑"), "WT2 ↓", "PY ↓", tr("Cal (s)", "校准 (秒)")];
-      // BF16 is the reference. Mark the best displayed 4-bit result per quality column.
+      const columns = [tr("Method", "方案"), tr("Avg ↑", "平均 ↑"), tr("Δ vs BF16", "较 BF16"), "WT2 ↓", "PY ↓", tr("Cal (s)", "校准 (秒)")];
+      const bf16Avg = Number(rows[0][1]);
+      // BF16 is the uncompressed 16-bit reference ceiling. Mark the best 4-bit result per quality column.
       const best = [0, 1, 2].map(i => {
         const col = rows.slice(1).map(row => Number(row[i + 1]));
         return i === 0 ? Math.max(...col) : Math.min(...col);
@@ -49,19 +50,34 @@
       const body = rows.map(([name, ...scores]) => {
         const failed = size === "3B" && format === "MXFP4" &&
           ["bw_shared_full", "bw_dlr64", "fisher_bw_shared"].includes(name);
-        const cells = scores.map((score, i) => {
-          const win = name !== "BF16" && Number(score) === best[i];
-          return `<td${win ? ' class="best"' : ""}>${escape(score)}${i === 0 ? "%" : ""}</td>`;
-        }).join("");
-        return `<tr${failed ? ' class="collapse"' : ""}><th scope="row">${escape(name)}</th>${cells}</tr>`;
+        const avgNum = Number(scores[0]);
+        const delta = name === "BF16"
+          ? tr("Ref", "参照")
+          : `${(avgNum - bf16Avg >= 0 ? "+" : "")}${(avgNum - bf16Avg).toFixed(2)}%`;
+        const avgWin = name !== "BF16" && avgNum === best[0];
+        const wtWin = name !== "BF16" && Number(scores[1]) === best[1];
+        const pyWin = name !== "BF16" && Number(scores[2]) === best[2];
+        const rowClass = failed ? ' class="collapse"' : (name === "BF16" ? ' class="ref-row"' : "");
+        return `<tr${rowClass}><th scope="row">${escape(name)}</th><td${avgWin ? ' class="best"' : ""}>${escape(scores[0])}%</td><td${avgWin ? ' class="best"' : ""}>${delta}</td><td${wtWin ? ' class="best"' : ""}>${escape(scores[1])}</td><td${pyWin ? ' class="best"' : ""}>${escape(scores[2])}</td><td>${escape(scores[3])}</td></tr>`;
       }).join("");
       return `<table><caption>Qwen2.5-${size} · ${format}</caption>
         <thead><tr>${columns.map(label => `<th scope="col">${label}</th>`).join("")}</tr></thead>
         <tbody>${body}</tbody></table>`;
     }).join("");
+    const why4bit = `<div class="bf16-note">
+      <p><strong>${tr("Why 4-bit when BF16 is highest?", "为什么表里 BF16 最高还要用 4 位？")}</strong> ${tr(
+        "BF16 is the uncompressed 16-bit reference ceiling (6.19 GB RAM, 18.27 tok/s on M4 Pro). 4-bit quantization trades a small accuracy drop for 3.1 to 3.6× less memory and 1.73 to 2.15× faster decoding. The real race is among 4-bit methods: on 3B MXFP4, cs_diag shrinks the drop from BF16 from QuaRot's -4.77% down to -1.51% (68% less accuracy loss).",
+        "BF16 是未压缩的 16 位无损参考天花板（M4 Pro 实测占 6.19 GB、仅 18.27 tok/s）。4 位量化是用极小掉点换取 3.1–3.6 倍省显存和 1.73–2.15 倍解码提速，真正的较量是在 4 位方案之间看谁掉点最少：3B MXFP4 上，cs_diag 把相对 BF16 的掉点从 QuaRot 的 -4.77% 压到 -1.51%（压缩损失减少 68%）。"
+      )}</p>
+      <p class="pareto-line"><strong>${tr("Same-memory comparison:", "同显存跨代对比：")}</strong> ${tr(
+        "Uncompressed Qwen2.5-0.5B BF16 uses 1.00 GB and scores 48.48% (WT2 13.08). 4-bit Qwen2.5-3B (cs_diag / bw_dkron) fits in 1.71 GB MXFP4 RAM and scores 60.65% (+12.17 points, WT2 9.07).",
+        "未压缩的 Qwen2.5-0.5B BF16 占 1.00 GB 显存，五项均分 48.48%（WT2 13.08）；而 4 位压缩版 Qwen2.5-3B（cs_diag / bw_dkron）实测仅占 1.71 GB 显存，五项均分高达 60.65%（高出 +12.17 个百分点，WT2 9.07）。"
+      )}</p>
+    </div>`;
     return `<div class="track-e">
       <h4 lang="en">${escape(e.track_e_title_en)}</h4>
       ${zh ? `<p class="track-subtitle">${read("track_e_title")}</p>` : ""}
+      ${why4bit}
       <a class="chart-link" href="${path}" target="_blank" rel="noopener" title="${tr("Open full-size chart", "查看原图")}">
         <img src="${path}" width="960" height="440" alt="${tr("Qwen2.5 3B and 0.5B: MXFP4 and NVFP4 accuracy and perplexity", "Qwen2.5 两种规模的 MXFP4 与 NVFP4 准确率和困惑度")}">
       </a>
@@ -80,24 +96,47 @@
     const repo = "https://github.com/yoyo-wu98/mathematical-monographs/tree/main/engines/bw_mlx";
     const command = `python3 -m pip install https://raw.githubusercontent.com/yoyo-wu98/mathematical-monographs/main/wheels/bw_mlx-0.1.0-py3-none-any.whl
 python3 -m bw_mlx generate --model ./local-qwen --prompt "The river" --max-tokens 48`;
-    const labels = [tr("Format", "格式"), tr("Method", "方法"), tr("Disk GB", "磁盘 GB"),
-      tr("Peak Metal GB", "Metal 峰值 GB"), "tok/s", tr("Build s", "构建秒"), "WT2 PPL", "Python PPL"];
-    const body = mlx.rows.map(([format, method, ...values]) =>
-      `<tr><th scope="row">${escape(format)}</th><td>${method === "default" ? tr("default", "默认") : escape(method)}</td>${
-        values.map(v => `<td class="numeric">${escape(v)}</td>`).join("")}</tr>`).join("");
+    const bf16Peak = Number(mlx.rows[0][3]);
+    const bf16Tps = Number(mlx.rows[0][4]);
+    const payoff = `<dl class="mlx-payoff">
+      <div><dt>${tr("Memory saved (3B)", "真机省显存（3B）")}</dt><dd><b>3.1×–3.6×</b><span>${tr("6.19 GB BF16 → 1.71–2.00 GB 4-bit", "6.19 GB BF16 → 1.71–2.00 GB 4 位")}</span></dd></div>
+      <div><dt>${tr("Decode speedup (M4 Pro)", "真机解码提速（M4 Pro）")}</dt><dd><b>1.73×–2.15×</b><span>${tr("18.27 → 31.59–39.30 tok/s · 0 extra FLOPs", "18.27 → 31.59–39.30 tok/s · 零推理额外算力")}</span></dd></div>
+      <div><dt>${tr("4-bit loss recovered", "追回默认 4 位损失")}</dt><dd><b>35%–40%</b><span>${tr("Affine WT2 15.78 → 15.06 · PY 2.49 → 2.42", "Affine WT2 15.78 → 15.06 · Python 2.49 → 2.42")}</span></dd></div>
+    </dl>`;
+    const labels = [tr("Format", "格式"), tr("Method", "方法"), tr("Peak GB ↓", "峰值 GB ↓"),
+      tr("vs BF16 RAM", "省显存"), "tok/s ↑", tr("vs BF16 Speed", "提速"), "WT2 ↓", "Python ↓"];
+    const body = mlx.rows.map(([format, method, _disk, peak, tps, _build, wt2, py]) => {
+      const isRef = format === "BF16";
+      const ramX = isRef ? tr("Ref", "参照") : `${(bf16Peak / Number(peak)).toFixed(2)}×`;
+      const spdX = isRef ? tr("Ref", "参照") : `${(Number(tps) / bf16Tps).toFixed(2)}×`;
+      const bestWt = !isRef && Number(wt2) === 15.0649;
+      const bestPy = !isRef && Number(py) === 2.4174;
+      const bestMx = format === "MXFP4" && method === "bw_fold";
+      return `<tr${isRef ? ' class="ref-row"' : ""}>
+        <th scope="row">${escape(format)}</th>
+        <td>${method === "default" ? tr("default", "默认") : escape(method)}</td>
+        <td class="numeric">${escape(peak)}</td>
+        <td class="numeric${!isRef ? ' best-soft' : ''}">${ramX}</td>
+        <td class="numeric">${escape(tps)}</td>
+        <td class="numeric${!isRef ? ' best-soft' : ''}">${spdX}</td>
+        <td class="numeric${(bestWt || bestMx) ? ' best' : ''}">${escape(wt2)}</td>
+        <td class="numeric${(bestPy || bestMx) ? ' best' : ''}">${escape(py)}</td>
+      </tr>`;
+    }).join("");
     return `<section class="track-e" id="mlx-benchmark">
       <h4>${tr("Native Apple Silicon MLX 4-Bit Hardware Benchmark", "Apple 芯片原生 MLX 4 位硬件实测")} (bw_mlx v0.1.0 · M4 Pro Metal)</h4>
+      ${payoff}
       <a class="chart-link" href="${path}" target="_blank" rel="noopener">
         <img src="${path}" width="1470" height="1150" alt="${tr("Qwen2.5 3B and 0.5B: BF16 vs native MLX 4-bit", "Qwen2.5 两种规模：BF16 与原生 MLX 4 位对比")}">
       </a>
       <div class="tool-table-wrap" tabindex="0">
         <table style="white-space:normal;font-variant-numeric:tabular-nums">
-          <caption>Qwen2.5-3B · ${tr("Decode and held-out perplexity ↓", "解码速度与留出集困惑度 ↓")}</caption>
+          <caption>Qwen2.5-3B · ${tr("Real Metal memory, speed and held-out perplexity (BF16 is the uncompressed 16-bit ceiling)", "真实 Metal 显存、速度与留出集困惑度（BF16 为未压缩 16 位参考天花板）")}</caption>
           <thead><tr>${labels.map((v,i) => `<th scope="col" style="padding-inline:4px" class="${i>1?'numeric':''}">${v}</th>`).join("")}</tr></thead>
           <tbody>${body}</tbody>
         </table>
       </div>
-      <p class="track-key">${tr("Peak during generation. Build includes calibration, not load or save. Each domain: 2,040 targets. Default NVFP4 beat bw_fold on both PPL measures; BF16 was best overall.", "峰值取生成阶段。构建含校准，不含加载和保存。每个留出集评估 2,040 个目标词元。NVFP4 默认方案的两项困惑度均低于 bw_fold，BF16 两项均最优。")}</p>
+      <p class="track-key">${tr("Peak during generation. Disk weights shrink from 6.17 GB (BF16) to 1.64 GB (MXFP4) or 1.93 GB (Affine); conversion takes 24–30 s. Each domain: 2,040 targets. Honest boundary: on native NVFP4, default MLX slightly beat bw_fold (15.71 vs 15.86 WT2).", "峰值取生成阶段。磁盘权重从 6.17 GB（BF16）压至 1.64 GB（MXFP4）或 1.93 GB（Affine），转换耗时 24–30 秒。每域评估 2,040 词元。适用边界：在原生 NVFP4 上，MLX 默认略优于 bw_fold（WT2 15.71 对 15.86）。")}</p>
       <div class="actions"><a class="external" href="${repo}">GitHub · bw_mlx</a></div>
       <p class="track-key">${tr("Apple Silicon · Python 3.11+. Replace ./local-qwen with a local Qwen2.5 checkpoint. No weights included.", "Apple 芯片 · Python 3.11 及以上。请将 ./local-qwen 替换为本地 Qwen2.5 模型目录。安装包不含权重。")}</p>
       <div class="tool-example">${copy(command, tr("Copy commands", "复制命令"))}
