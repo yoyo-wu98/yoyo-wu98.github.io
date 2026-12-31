@@ -19,6 +19,23 @@
   document.addEventListener("languagechange",footer);
 
   const cuts=[.81,.345,.47,.595];
+  // Weighted sites in the right-hand panel; the probe moves, the cells do not.
+  const sites=[[.60,.31,.004],[.74,.26,0],[.90,.32,.002],[.72,.52,.008],
+               [.59,.68,.002],[.79,.74,0],[.92,.62,.007]];
+  function power(x,y) {
+    let first=Infinity, second=Infinity, cell;
+    for(let k=0;k<sites.length;k++){
+      const [a,b,weight]=sites[k], p=(2*(x-a))**2+(y-b)**2-weight;
+      if(p<first){second=first;first=p;cell=k;}
+      else if(p<second) second=p;
+    }
+    return {cell,gap:second-first};
+  }
+  // Four piecewise-linear paths share a stem and two intermediate branches.
+  function branch(s,k) {
+    return .5+(k<2?-.15:.15)*clamp((s-.18)/.4)
+             +(k%2 ? .075 : -.075)*clamp((s-.58)/.42);
+  }
   function paint(canvas,t) {
     const key=canvas.dataset.asciiFigure;
     const w=canvas.clientWidth,h=canvas.clientHeight,dpr=devicePixelRatio;
@@ -39,6 +56,8 @@
     c.font=mono(key?(small?9:11):12);
     const breathing=sin(t*.65);
     const phase=.5+.5*breathing;
+    const probeX=.565+.37*phase, probeY=.62-.24*phase;
+    const activeCell=key==="note5-hero"?power(probeX,probeY).cell:null;
     const ridge=x=>.19+.57*exp(-3*x)+.052*sin(8*x-t*.5);
     const frontier=y=>.38+.32*phase+.055*sin(7*y+.5)+.025*cos(15*y);
     const shellEdge=(w-shell.offsetWidth)/2;
@@ -163,6 +182,38 @@
             accent=abs(x-.5)<.055;
             break;
           }
+          case "note5-hero": {
+            if(x<.5){
+              const a=(x-.25)/.17, b=(y-.5)/.242;
+              const r=hypot(a,b), angle=Math.atan2(b,a)-t*.9;
+              f=bell((r-1)/.21)*(.68+.28*cos(3*angle));
+              f+=.36*bell((r-1)/.39)*bell(sin(angle)/.32);
+              accent=cos(angle)>.42;
+            } else if(x>.535&&x<.965&&y>.18&&y<.82) {
+              const {cell,gap}=power(x,y);
+              accent=cell===activeCell;
+              f=.85*bell(gap/.018)+(accent?.37:.11);
+            }
+            break;
+          }
+          case "note5-fig1":
+          case "note5-fig2": {
+            const pair=key==="note5-fig2", right=x>.5;
+            if(!pair && x>.44){
+              const trail=bell((y-.425)/.04);
+              f=trail*bell((x-.44-.41*phase)/.06);
+              f+=.36*bell((x-.85)/.09)*bell((y-.425)/.18);
+              accent=true;
+              break;
+            }
+            const s=(x-(right ? .54 : .04))/.4;
+            if(s<0||s>1) break;
+            accent=pair&&!right;
+            const bend=accent?(.08+.024*breathing)*sin(5*s):0;
+            for(let k=0;k<4;k++) f=max(f,bell((y-branch(s,k)-bend)/.033));
+            f*=.76+.22*cos(14*s-t*1.6);
+            break;
+          }
           default: {
             const r=hypot(u+.2*sin(7*y+t*.25),v+.16*cos(8*u-t*.32));
             f=(.37+.25*cos(13*r-t*.47)+.15*cos(20*y+t*.6))*edge*edge*(3-2*edge);
@@ -248,6 +299,39 @@
         const reach=.08+.59*phase;
         line(.035,.83,reach,.83,muted,true);line(reach,.83,.965,.83,red);
         label(reach,.83,"←",red);label(.965,.925,"Audit / c ↑",red,"right");
+        break;
+      }
+      case "note5-hero":
+        split();
+        label(.25,.08,"K_code + T_comp → Z",red);label(.75,.08,"Z → LVD",ink);
+        label(.25,.5,"Z",ink);
+        label(.25,.258,"→",red);label(.25,.742,"←",red);
+        label(.25,.92,"LSP / feedback");label(.75,.92,"Geometric Lens");
+        sites.forEach(([a,b],k)=>label(a,b,"+",k===activeCell?red:ink));
+        line(.565,.62,.935,.38,red,true);
+        label(probeX,probeY,"●",red);
+        break;
+      case "note5-fig1":
+        label(.04,.08,"self-only",ink,"left");
+        label(.44,.08,"cell i");label(.85,.08,"cell j",red);
+        line(.61,.16,.61,.82,muted,true);label(.61,.92,"P_i = P_j");
+        line(.44,.425,.85,.425,red);
+        label(.44,.425,"○",ink);label(.85,.425,"→",red);
+        label(.695,.32,"d(Δ)",red);label(.44+.41*phase,.425,"●",red);
+        break;
+      case "note5-fig2": {
+        split();
+        label(.25,.08,"W_V / W_O",red);label(.75,.08,"W_Q / W_K",ink);
+        line(.04,.5,.112,.5,muted,true);
+        for(let k=0;k<4;k++){
+          const y=branch(.58,k);
+          if(k%2===0) line(.112,.5,.272,y,muted,true);
+          line(.272,y,.44,branch(1,k),muted,true);
+        }
+        const end=.34-.145*phase;
+        line(.94,.425,.94,end,red);label(.94,end,"↑",red);
+        label(.89,.18,"Δ",red);
+        label(.25,.92,"shifted tree",red);label(.75,.92,"fixed tree");
         break;
       }
     }

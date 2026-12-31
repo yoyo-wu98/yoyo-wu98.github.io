@@ -521,6 +521,22 @@
       path([[.21, .08], [.21, .92]], muted, .8, .85, [3, 4]);
       tag("E_t", 0, .02, ink, "left");
       tag("R_t = Ω ∖ E_t", 1, .02, muted, "right");
+    } else if (key === "note-05") {
+      const probe = .47 + .35 * phase;
+      const tree = x => .33 * clamp((x - .08) / .32);
+      field((x, y) => {
+        if (x > .43) {
+          const d = hypot((x - probe) * aspect, y - .5);
+          return -.95 * bell(d / .14) - .33 * bell((y - .5) / .058) * bell((x - .68) / .25);
+        }
+        const gap = abs(y - .5) - tree(x);
+        return .84 * bell(gap / .065) + .61 * bell((y - .5) / .052);
+      });
+      path([[.60,.08],[.60,.92]], muted, .8, .9, [3,4]);
+      path([[.43,.5],[.86,.5]], red, .92, 1.2);
+      dot([probe,.5], red, 3.2);
+      tag("Z", 0, .02, ink, "left");
+      tag("LVD", 1, .02, red, "right");
     }
   }
 

@@ -3392,6 +3392,21 @@ window.SITE_DATA = {
       gain: "Define a measurable task, compare the formal statement with the original question and publish the code and proof certificates so readers can repeat the checks.",
       gain_zh: "把概念拆成可测的任务，逐条对照形式陈述与原题，公开可复现的代码、证明证书和审计工具，降低读者独立核验的成本。",
     },
+    {
+      num: "05",
+      en: "Reading and Writing Frozen Representations: Latent Space Programming and Laguerre Geometry",
+      summary: "Latent programs edit a frozen model’s internal states. A geometric lens traces a language model’s hidden states to regions of its output space.",
+      title: "冻结权重下的读与写：潜空间编程、拉盖尔几何地图与四元能力边界",
+      href: "notes/note5.html",
+      date: "2026-12-31",
+      desc: "潜空间程序修改生成过程中的中间表征，几何透镜沿单词元路径读取语言模型的输出。两者各自能验证什么？",
+      what: "With the target model’s weights fixed, what can a program change during generation, and what can we read from an intermediate layer?",
+      what_zh: "目标模型权重冻结后，程序能在生成过程中改变什么？从中间层又能读出什么？",
+      innovation: "Separating the path of a token in isolation from the effect of other tokens suggests a test for why four-bit rounding affects projection pairs differently.",
+      innovation_zh: "把单词元的静态路径与跨词元搬运分开，提出一项逐层对照，检验四比特舍入为何对两组投影的影响不同。",
+      gain: "On Physics-IQ Verified, the image-to-video score rose from 39.8% to 64.9%. On a separate test of cell images, an external program preserved detail better under the same inference budget.",
+      gain_zh: "Physics-IQ Verified 图生视频得分从 39.8% 升至 64.9%。在另一项细胞成像测试中，同等推理预算下，外部程序的细节相关性更高。",
+    },
   ],
 };
 

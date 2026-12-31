@@ -190,7 +190,8 @@
     note1: ["I. What do humans and AI reconstruct?","II. Testing the intuition mathematically","1. Two terminology corrections","2. Observation kernels and the limits of perspective","III. Recursive self-improvement and regression to the mean","IV. The reach of a perspective"],
     note2: ["I. A counterintuitive engineering claim","II. The tension between robustness and exploration","1. Self-training and variance collapse","2. The ceiling of best-of-N selection","3. Deferral and distributional skew","III. Three suggestions for AI engineering","IV. Conclusion"],
     note3: ["I. What can 237 lines of code teach us?","II. Parameter count and capability","III. A four-part bound on nonlinear maps","1. Information and approximation bounds","2. Smaller, smarter models","IV. An empirical research plan"],
-    note4: ["I. Consciousness as an unexplained residual","II. What a proof of 1 = 0 leaves unspecified","III. Verification costs and interpretive authority","IV. Questions we can test"]
+    note4: ["I. Consciousness as an unexplained residual","II. What a proof of 1 = 0 leaves unspecified","III. Verification costs and interpretive authority","IV. Questions we can test"],
+    note5: ["I. Writing to a frozen model and the four resource constraints","II. Reading static trees and cross-token transport","III. Damping, stopping rules and four-bit quantization","IV. Inference control in decision coordinates"]
   };
 
   rail.innerHTML = `
