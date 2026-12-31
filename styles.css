@@ -693,6 +693,21 @@ math[display=block] { display: block math; overflow: auto hidden; padding: .6em 
 .track-tables .ref-row, .tool-table-wrap .ref-row { color: var(--secondary); }
 .tool-table-wrap .best { color: var(--accent); font-weight: 600; }
 .tool-table-wrap .best-soft { color: var(--ink); font-weight: 500; }
+.tool-table-wrap .fmt-sep > * { border-top: 1.5px solid var(--line); }
+.tool-table-wrap .ours-win-row { background-color: color-mix(in srgb, var(--accent) 6%, transparent); }
+.origin-tag {
+  display: inline-block;
+  margin-inline-start: 4px;
+  padding: 1px 6px;
+  border-radius: 3px;
+  font: 500 11px/1.4 var(--mono);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.origin-ours { color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); font-weight: 600; }
+.origin-apple { color: var(--secondary); border: 1px solid var(--line); }
+.origin-muted { color: var(--secondary); opacity: .82; }
+.origin-ref { color: var(--secondary); }
 .mlx-payoff {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

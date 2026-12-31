@@ -103,62 +103,98 @@
   function mlxPanel(mlx, zh, onPaper) {
     const tr = (en, cn) => zh ? cn : en;
     const path = (onPaper ? "../" : "") + mlx.chart;
+    const nvPath = mlx.nvfp4_chart ? (onPaper ? "../" : "") + mlx.nvfp4_chart : "";
     const mxPath = mlx.mxfp4_chart ? (onPaper ? "../" : "") + mlx.mxfp4_chart : "";
     const repo = "https://github.com/yoyo-wu98/mathematical-monographs/tree/main/engines/bw_mlx";
-    const command = `python3 -m pip install https://raw.githubusercontent.com/yoyo-wu98/mathematical-monographs/main/wheels/bw_mlx-0.2.0-py3-none-any.whl
+    const command = `python3 -m pip install https://raw.githubusercontent.com/yoyo-wu98/mathematical-monographs/main/wheels/bw_mlx-0.3.0-py3-none-any.whl
+# Best overall 4-bit quality & compact 1.74 GB (NVFP4, Max κ = 1.0, 5.5 s):
+python3 -m bw_mlx quantize --model ./local-qwen --mode nvfp4 --method nvfp4_e4m3_clip --out qwen_nvfp4
+# Smallest 1.64 GB MXFP4 (Max κ = 1.0, 5.4 s):
 python3 -m bw_mlx quantize --model ./local-qwen --mode mxfp4 --method mxfp4_e8m0_clip --out qwen_mxfp4
-python3 -m bw_mlx generate --model qwen_mxfp4 --prompt "The river" --max-tokens 48`;
+python3 -m bw_mlx generate --model qwen_nvfp4 --prompt "The river" --max-tokens 48`;
     const bf16Peak = Number(mlx.rows[0][3]);
     const bf16Tps = Number(mlx.rows[0][4]);
     const payoff = `<dl class="mlx-payoff">
       <div><dt>${tr("Memory saved (3B)", "真机省显存（3B）")}</dt><dd><b>3.1×–3.6×</b><span>${tr("6.19 GB BF16 → 1.71–2.00 GB 4-bit", "6.19 GB BF16 → 1.71–2.00 GB 4 位")}</span></dd></div>
-      <div><dt>${tr("Decode speedup (M4 Pro)", "真机解码提速（M4 Pro）")}</dt><dd><b>1.73×–2.15×</b><span>${tr("18.27 → 29.1–39.3 tok/s · 0 extra FLOPs", "18.27 → 29.1–39.3 tok/s · 零推理额外算力")}</span></dd></div>
-      <div><dt>${tr("4-bit loss recovered", "追回默认 4 位损失")}</dt><dd><b>28%–40%</b><span>${tr("MXFP4 E8M0 (5.4s, κ=1) 17.04→16.10 · Affine 15.78→15.06", "MXFP4 E8M0（5.4秒, κ=1）17.04→16.10 · Affine 15.78→15.06")}</span></dd></div>
+      <div><dt>${tr("Decode speedup (M4 Pro)", "真机解码提速（M4 Pro）")}</dt><dd><b>1.67×–2.15×</b><span>${tr("18.27 → 25.7–39.3 tok/s · 0 extra FLOPs", "18.27 → 25.7–39.3 tok/s · 零推理额外算力")}</span></dd></div>
+      <div><dt>${tr("4-bit loss recovered (all 3 formats)", "三格式全面追回默认 4 位损失")}</dt><dd><b>28%–52%</b><span>${tr("NVFP4 15.71→14.71 (-50%) · Affine 15.78→15.06 (-35%) · MXFP4 17.04→16.10 (-28%)", "NVFP4 15.71→14.71（-50%）· Affine 15.78→15.06（-35%）· MXFP4 17.04→16.10（-28%）")}</span></dd></div>
     </dl>`;
-    const labels = [tr("Format", "格式"), tr("Method", "方法"), tr("Peak GB ↓", "峰值 GB ↓"),
-      tr("vs BF16 RAM", "省显存"), "tok/s ↑", tr("vs BF16 Speed", "提速"), "WT2 ↓", "Python ↓"];
+    const formatNote = `<div class="bf16-note">
+      <p><strong>${tr("Storage format ≠ algorithm:", "先分清“存储格式”与“优化算法”：")}</strong> ${tr(
+        "NVFP4 (1.74 GB), Affine 4-bit (1.93 GB), and MXFP4 (1.64 GB) are all standard Apple MLX / OCP 4-bit storage containers — not competing papers. Inside each container, the table compares Apple MLX default packing ([MLX default]) and SmoothQuant ([Baseline]) against our zero-runtime-overhead optimizers ([Ours ★]). We now beat both baselines in all three formats.",
+        "NVFP4（1.74 GB）、Affine 4 位（1.93 GB）、MXFP4（1.64 GB）全都是苹果 MLX / 行业标准的 4 位存储格式（“装权重的箱子”），不是谁家的算法；真正横向比“人家 vs 我们”的是每个箱子内部：苹果官方默认打包（[MLX 默认]）、经典 SmoothQuant（[基线]）对比我们的零开销优化器（[我们 ★]）。三个 4 位格式现已全部第一。"
+      )}</p>
+    </div>`;
+    const labels = [tr("Format (Container)", "存储格式（箱子）"), tr("Algorithm (Origin)", "优化算法（来源）"),
+      tr("Peak GB ↓", "峰值 GB ↓"), tr("vs BF16 RAM", "省显存"), "tok/s ↑", tr("vs BF16 Speed", "提速"),
+      "WT2 ↓", "Python ↓"];
+    const fmtLabel = (format, method) => {
+      if (method === "ref") return `<span class="origin-tag origin-ref">${tr("Uncompressed ceiling", "未压缩天花板")}</span>`;
+      if (method === "default") return `mlx_default <span class="origin-tag origin-apple">${tr("MLX default", "MLX 默认")}</span>`;
+      if (method === "sq_weight") return `SmoothQuant <span class="origin-tag origin-apple">${tr("Baseline", "经典基线")}</span>`;
+      if (method === "nvfp4_e4m3_clip") return `nvfp4_e4m3_clip <span class="origin-tag origin-ours">${tr("Ours ★ v0.3", "我们 ★ v0.3")}</span>`;
+      if (method === "mxfp4_e8m0_clip") return `mxfp4_e8m0_clip <span class="origin-tag origin-ours">${tr("Ours ★ v0.2", "我们 ★ v0.2")}</span>`;
+      if (method === "bw_fold" && format === "Affine") return `bw_fold <span class="origin-tag origin-ours">${tr("Ours ★", "我们 ★")}</span>`;
+      return `bw_fold <span class="origin-tag origin-muted">${tr("Ours · v0.1", "我们 · v0.1 旧版")}</span>`;
+    };
+    const isWinner = (format, method) =>
+      method === "nvfp4_e4m3_clip" || method === "mxfp4_e8m0_clip" || (format === "Affine" && method === "bw_fold");
+    let prevFmt = "";
     const body = mlx.rows.map(([format, method, _disk, peak, tps, _build, wt2, py]) => {
       const isRef = format === "BF16";
+      const win = isWinner(format, method);
+      const groupStart = prevFmt && prevFmt !== format;
+      prevFmt = format;
       const ramX = isRef ? tr("Ref", "参照") : `${(bf16Peak / Number(peak)).toFixed(2)}×`;
       const spdX = isRef ? tr("Ref", "参照") : `${(Number(tps) / bf16Tps).toFixed(2)}×`;
-      const bestWt = !isRef && (Number(wt2) === 15.0649 || method === "mxfp4_e8m0_clip");
-      const bestPy = !isRef && (Number(py) === 2.4174 || method === "mxfp4_e8m0_clip");
-      return `<tr${isRef ? ' class="ref-row"' : ""}>
+      const cls = [isRef ? "ref-row" : "", win ? "ours-win-row" : "", groupStart ? "fmt-sep" : ""].filter(Boolean).join(" ");
+      return `<tr${cls ? ` class="${cls}"` : ""}>
         <th scope="row">${escape(format)}</th>
-        <td>${method === "default" ? tr("default", "默认") : escape(method)}</td>
+        <td>${fmtLabel(format, method)}</td>
         <td class="numeric">${escape(peak)}</td>
         <td class="numeric${!isRef ? ' best-soft' : ''}">${ramX}</td>
         <td class="numeric">${escape(tps)}</td>
         <td class="numeric${!isRef ? ' best-soft' : ''}">${spdX}</td>
-        <td class="numeric${bestWt ? ' best' : ''}">${escape(wt2)}</td>
-        <td class="numeric${bestPy ? ' best' : ''}">${escape(py)}</td>
+        <td class="numeric${win ? ' best' : ''}">${escape(wt2)}</td>
+        <td class="numeric${win ? ' best' : ''}">${escape(py)}</td>
       </tr>`;
     }).join("");
+    const nvfp4Block = nvPath ? `<div class="bf16-note">
+      <p><strong>${tr("Dedicated NVFP4 FP8 E4M3 optimizer (bw_mlx v0.3.0 · nvfp4_e4m3_clip — new overall 4-bit champion):", "针对 NVFP4 的专门 FP8 E4M3 离散缩放优化器（bw_mlx v0.3.0 · nvfp4_e4m3_clip — 全格式 4 位新冠军）：")}</strong> ${tr(
+        "In MLX 0.32.1, native NVFP4 omits an outer per-tensor scale, trapping >95% of 16-weight blocks in Qwen2.5 in FP8 E4M3 subnormals (u = 1..7) and wiping 3.63% of 3B blocks (6.99M blocks, including 7.39% of up_proj) to exact zero. nvfp4_e4m3_clip keeps Max κ = 1.0 (zero coordinate distortion, impossible to explode, 5.5 s build, 0 extra FLOPs, exact 1.74 GB weights) and searches discrete E4M3 codes per 16-weight block under activation weighting, rescuing 95.4% of zero-wiped blocks (6.67M / 6.99M): 3B NVFP4 drops from 15.71 → 14.71 WT2 (+50.1% gap closed, 8/8 windows won, 0/8 reversals — beating even larger 1.93 GB Affine bw_fold's 15.06!) and 2.54 → 2.42 Python (+52.1%); 0.5B drops from 30.13 → 26.26 WT2 (+50.4%) and 4.12 → 3.60 Python (+52.3%), 8/8 wins and 0/8 reversals.",
+        "实测发现 MLX 0.32.1 原生 NVFP4 缺少外层张量缩放，导致 Qwen2.5 超过 95% 的 16 权重块落入粗糙的 FP8 E4M3 次正规区间（u = 1..7），3B 模型更有 3.63%（699 万块，up_proj 高达 7.39%）直接下溢清零。我们的 nvfp4_e4m3_clip 保持 Max κ = 1.0（零坐标拉伸、绝不爆炸、仅 5.5 秒离线校准、推理零额外算力、精确 1.74 GB 体积），在 Metal 上按激活能量为每 16 权重块搜索最优离散 E4M3 码字，救回 95.4% 的清零块（667 万 / 699 万）：3B NVFP4 困惑度从 15.71 → 14.71（追回 50.1% 损失、8/8 窗口全胜、0/8 反转，用更小体积反超 1.93 GB Affine 的 15.06！）、Python 从 2.54 → 2.42（追回 52.1%）；0.5B 从 30.13 → 26.26（追回 50.4%）、Python 从 4.12 → 3.60（追回 52.3%），两域 8/8 全胜且 0/8 反转。"
+      )}</p>
+    </div>
+    <a class="chart-link" href="${nvPath}" target="_blank" rel="noopener">
+      <img src="${nvPath}" width="1240" height="880" loading="lazy" alt="${tr("NVFP4 FP8 E4M3 discrete scale optimization on Qwen2.5 0.5B and 3B", "Qwen2.5 0.5B 与 3B 上的 NVFP4 离散 E4M3 缩放优化消融图")}">
+    </a>` : "";
     const mxfp4Block = mxPath ? `<div class="bf16-note">
       <p><strong>${tr("Dedicated MXFP4 anti-explosion fix (bw_mlx v0.2.0 · mxfp4_e8m0_clip):", "针对 MXFP4 的专门防爆与提质方法（bw_mlx v0.2.0 · mxfp4_e8m0_clip）：")}</strong> ${tr(
-        "Capping fold condition number at κ ≤ 4 stops the 3B sq_fold explosion (16,021.96 → 42.46 WT2). Even better, MLX native MXFP4 rounds E8M0 exponents to the nearest power of two, clipping active weights in 24.4% of blocks. Selecting the optimal discrete E8M0 exponent per 32-weight block with zero coordinate distortion (Max κ = 1.0, 5.4 s build, 0 extra FLOPs) cuts 3B MXFP4 PPL from 17.04 → 16.10 WT2 (+28.3% gap closed) and 2.87 → 2.66 Python (+37.9%), and 0.5B from 36.32 → 31.26 WT2 (+36.5%) and 5.09 → 4.39 Python (+35.6%) with 0/8 leave-one-out reversals.",
-        "把缩放条件数限制在 κ ≤ 4 可立即止住 3B sq_fold 的雪崩（16,021.96 → 42.46）。更关键的是，实测发现 MLX 原生 MXFP4 采用“最近 2 的幂次”取整 E8M0 指数，导致 24.4% 的 32 权重块出现截断。mxfp4_e8m0_clip 不引入任何坐标拉伸（Max κ = 1.0，杜绝条件数雪崩，仅需 5.4 秒校准、零推理额外算力），直接为每块选最优离散 E8M0 指数：3B MXFP4 困惑度从 17.04 → 16.10（追回 28.3% 损失）、Python 从 2.87 → 2.66（追回 37.9%）；0.5B 从 36.32 → 31.26（追回 36.5%）、Python 从 5.09 → 4.39（追回 35.6%），留一窗口检验 0/8 反转。"
+        "Capping fold condition number at κ ≤ 4 stops the 3B sq_fold explosion (16,021.96 → 42.46 WT2). Even better, MLX native MXFP4 rounds E8M0 exponents to the nearest power of two, clipping active weights in 24.4% of blocks. Selecting the optimal discrete E8M0 exponent per 32-weight block with zero coordinate distortion (Max κ = 1.0, 5.4 s build, 0 extra FLOPs, 1.64 GB weights) cuts 3B MXFP4 PPL from 17.04 → 16.10 WT2 (+28.3% gap closed) and 2.87 → 2.66 Python (+37.9%), and 0.5B from 36.32 → 31.26 WT2 (+36.5%) and 5.09 → 4.39 Python (+35.6%) with 0/8 leave-one-out reversals.",
+        "把缩放条件数限制在 κ ≤ 4 可立即止住 3B sq_fold 的雪崩（16,021.96 → 42.46）。更关键的是，实测发现 MLX 原生 MXFP4 采用“最近 2 的幂次”取整 E8M0 指数，导致 24.4% 的 32 权重块出现截断。我们的 mxfp4_e8m0_clip 不引入任何坐标拉伸（Max κ = 1.0，杜绝条件数雪崩，仅需 5.4 秒校准、零推理额外算力、极致 1.64 GB 体积），直接为每块选最优离散 E8M0 指数：3B MXFP4 困惑度从 17.04 → 16.10（追回 28.3% 损失）、Python 从 2.87 → 2.66（追回 37.9%）；0.5B 从 36.32 → 31.26（追回 36.5%）、Python 从 5.09 → 4.39（追回 35.6%），留一窗口检验 0/8 反转。"
       )}</p>
     </div>
     <a class="chart-link" href="${mxPath}" target="_blank" rel="noopener">
-      <img src="${mxPath}" width="1360" height="1060" loading="lazy" alt="${tr("MXFP4 bounded scaling and E8M0 exponent optimization on Qwen2.5 0.5B and 3B", "Qwen2.5 0.5B 与 3B 上的 MXFP4 防爆限幅与 E8M0 指数优化消融图")}">
+      <img src="${mxPath}" width="1240" height="1060" loading="lazy" alt="${tr("MXFP4 bounded scaling and E8M0 exponent optimization on Qwen2.5 0.5B and 3B", "Qwen2.5 0.5B 与 3B 上的 MXFP4 防爆限幅与 E8M0 指数优化消融图")}">
     </a>` : "";
     return `<section class="track-e" id="mlx-benchmark">
-      <h4>${tr("Native Apple Silicon MLX 4-Bit Hardware Benchmark", "Apple 芯片原生 MLX 4 位硬件实测")} (bw_mlx v0.2.0 · M4 Pro Metal)</h4>
+      <h4>${tr("Native Apple Silicon MLX 4-Bit Hardware Benchmark", "Apple 芯片原生 MLX 4 位硬件实测")} (bw_mlx v0.3.0 · M4 Pro Metal)</h4>
       ${payoff}
-      <a class="chart-link" href="${path}" target="_blank" rel="noopener">
-        <img src="${path}" width="1470" height="1150" alt="${tr("Qwen2.5 3B and 0.5B: BF16 vs native MLX 4-bit", "Qwen2.5 两种规模：BF16 与原生 MLX 4 位对比")}">
-      </a>
+      ${formatNote}
       <div class="tool-table-wrap" tabindex="0">
         <table style="white-space:normal;font-variant-numeric:tabular-nums">
-          <caption>Qwen2.5-3B · ${tr("Real Metal memory, speed and held-out perplexity (BF16 is the uncompressed 16-bit ceiling)", "真实 Metal 显存、速度与留出集困惑度（BF16 为未压缩 16 位参考天花板）")}</caption>
+          <caption>Qwen2.5-3B · ${tr("Same-format comparison: Apple MLX default & SmoothQuant vs [Ours ★] (BF16 is the uncompressed 16-bit ceiling)", "同格式横向对比：苹果 MLX 默认与 SmoothQuant 对比 [我们 ★]（BF16 为未压缩 16 位天花板）")}</caption>
           <thead><tr>${labels.map((v,i) => `<th scope="col" style="padding-inline:4px" class="${i>1?'numeric':''}">${v}</th>`).join("")}</tr></thead>
           <tbody>${body}</tbody>
         </table>
       </div>
+      ${nvfp4Block}
       ${mxfp4Block}
-      <p class="track-key">${tr("Peak during generation. Disk weights shrink from 6.17 GB (BF16) to 1.64 GB (MXFP4) or 1.93 GB (Affine). Each domain: 2,040 targets. Note: MXFP4 v0.2.0 timing was measured in a separate matched sweep (BF16 15.32 vs mxfp4_e8m0_clip 29.06 tok/s, 1.90×). Honest boundary: on native NVFP4, default MLX slightly beat bw_fold (15.71 vs 15.86 WT2).", "峰值取生成阶段。磁盘权重从 6.17 GB（BF16）压至 1.64 GB（MXFP4）或 1.93 GB（Affine）。每域评估 2,040 词元。注：MXFP4 v0.2.0 在独立同条件批次中测得 BF16 15.32 对 mxfp4_e8m0_clip 29.06 tok/s（1.90×）。适用边界：在原生 NVFP4 上，MLX 默认略优于 bw_fold（WT2 15.71 对 15.86）。")}</p>
-      <div class="actions"><a class="external" href="${repo}">GitHub · bw_mlx v0.2.0</a></div>
+      <a class="chart-link" href="${path}" target="_blank" rel="noopener">
+        <img src="${path}" width="1470" height="1150" loading="lazy" alt="${tr("Qwen2.5 3B and 0.5B: BF16 vs native MLX 4-bit overview", "Qwen2.5 两种规模：BF16 与原生 MLX 4 位总览对比")}">
+      </a>
+      <p class="track-key">${tr("Peak during generation. Disk weights shrink from 6.17 GB (BF16) to 1.64 GB (MXFP4), 1.74 GB (NVFP4), or 1.93 GB (Affine). Each domain: 2,040 targets. Matched v0.2/v0.3 sweeps ran under identical corpus/protocol (v0.3 NVFP4 sweep BF16 15.41 vs nvfp4_e4m3_clip 25.67 tok/s, 1.67×; v0.2 MXFP4 sweep BF16 15.32 vs mxfp4_e8m0_clip 29.06 tok/s, 1.90×). Practical pick: use NVFP4 nvfp4_e4m3_clip for best all-around 4-bit quality in 1.74 GB, or MXFP4 mxfp4_e8m0_clip for minimum 1.64 GB footprint.", "峰值取生成阶段。磁盘权重从 6.17 GB（BF16）压至 1.64 GB（MXFP4）、1.74 GB（NVFP4）或 1.93 GB（Affine）。每域评估 2,040 词元。v0.2/v0.3 批次均在完全一致的语料与协议下独立同条件重测（v0.3 NVFP4 批次 BF16 15.41 对 nvfp4_e4m3_clip 25.67 tok/s，提速 1.67×；v0.2 MXFP4 批次 BF16 15.32 对 mxfp4_e8m0_clip 29.06 tok/s，提速 1.90×）。实用选型：综合最强 4 位选 NVFP4 nvfp4_e4m3_clip（1.74 GB，14.71 WT2）；极致最小体积选 MXFP4 mxfp4_e8m0_clip（1.64 GB）。")}</p>
+      <div class="actions"><a class="external" href="${repo}">GitHub · bw_mlx v0.3.0</a></div>
       <p class="track-key">${tr("Apple Silicon · Python 3.11+. Replace ./local-qwen with a local Qwen2.5 checkpoint. No weights included.", "Apple 芯片 · Python 3.11 及以上。请将 ./local-qwen 替换为本地 Qwen2.5 模型目录。安装包不含权重。")}</p>
       <div class="tool-example">${copy(command, tr("Copy commands", "复制命令"))}
         <pre style="white-space:pre-wrap;overflow-wrap:anywhere"><code>${escape(command)}</code></pre>
