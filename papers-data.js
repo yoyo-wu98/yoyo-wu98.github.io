@@ -3311,16 +3311,15 @@ window.SITE_DATA = {
       interfaces_zh: "本地网页以矩形树图和文件树展示磁盘占用，命令行支持定向扫描和结构化输出。外部 AI 助手可通过 MCP 服务提供的 11 个工具查询占用、拟定清理方案，经用户确认后执行。",
       safety_en: "Prune uses only the Python 3.10+ standard library. It moves items to Trash or the Recycle Bin by default, without silently switching to permanent deletion. It skips symbolic links and protects credentials, databases and outputs in ~/WorkBuddy. Reading sessions and sending redacted summaries to AI each require explicit consent.",
       safety_zh: "仅依赖 Python 3.10 及以上版本的标准库。默认移入回收站或废纸篓，不静默改为永久删除。跳过符号链接，保护登录凭证、数据库和 ~/WorkBuddy 中的用户产出。读取会话、向 AI 发送脱敏摘要均须用户明确同意。",
-      repo: "https://github.com/yoyo-wu98/390_ai-cache-cleaner/tree/feat/five-tools-and-ai-review",
-      pr: "https://github.com/suye0620/390_ai-cache-cleaner/pull/2",
+      repo: "https://github.com/yoyo-wu98/390_ai-cache-cleaner",
+      pr: "https://github.com/suye0620/390_ai-cache-cleaner",
       quickstart: [
-        "git clone -b feat/five-tools-and-ai-review https://github.com/yoyo-wu98/390_ai-cache-cleaner.git",
+        "git clone https://github.com/yoyo-wu98/390_ai-cache-cleaner.git",
         "cd 390_ai-cache-cleaner",
-        "# Choose one command below / 下面的命令任选一条",
-        "python3 tools/preview.py      # Demo with fake data / 用模拟数据演示",
-        "python3 app.py --browser      # Open local Web UI / 打开本机网页",
-        "python3 app.py --ai-backends  # List AI reviewers / 查看可用的 AI 评审工具",
-        "python3 app.py --mcp          # Start MCP server / 启动 MCP 服务"
+        "python3 tools/preview.py        # 模拟数据演示，不碰真实文件",
+        "python3 app.py --browser        # 打开本机网页界面",
+        "python3 app.py --ai-backends    # 扫描本机可用 AI 评估后端",
+        "python3 app.py --mcp            # 启动 11 工具 MCP 服务"
       ].join("\n"),
       demo: "assets/prune/demo.gif",
       previews: [

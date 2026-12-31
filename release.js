@@ -326,7 +326,7 @@ python3 -m bw_mlx generate --model qwen_nvfp4 --prompt "The river" --max-tokens 
       <div class="actions">
         ${quickstart}
         <a class="external" href="${escape(u.repo)}">${tr("GitHub Source", "GitHub 源码")}</a>
-        <a class="external" href="${escape(u.pr)}">${tr("Pull Request #2", "合并请求 #2")}</a>
+        <a class="external" href="${escape(u.pr)}">${tr("Upstream Repo", "上游仓库")}</a>
       </div>
       <details id="cli-${u.slug}">
         <summary>${tr("CLI & MCP quickstart", "CLI 与 MCP 快速上手")}</summary>
