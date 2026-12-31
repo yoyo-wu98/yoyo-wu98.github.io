@@ -1,0 +1,223 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="1060" viewBox="0 0 1240 1060" role="img">
+<title>MXFP4 ablation on both Qwen2.5 base models</title>
+<desc>All variants. Dots show held-out perplexity; arrows denote values beyond the axis. Lower is better.</desc>
+<style>text{font-family:Helvetica Neue,Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="1240" height="1060" fill="#faf9f5"/>
+<text x="40" y="38" text-anchor="start" font-size="14" fill="#006c5f" font-weight="700">BW MLX    /    0.2.0     +     APPLE M4 PRO</text>
+<text x="40" y="83" text-anchor="start" font-size="35" fill="#102f39" font-weight="700">What changes when MXFP4 scales are bounded?</text>
+<text x="40" y="116" text-anchor="start" font-size="17" fill="#47616b" font-weight="400">Qwen2.5 base   ·   2,040 held-out targets per domain   ·   Lower perplexity is better   ·   Dashed line: MLX default</text>
+<line x1="40" y1="151" x2="1200" y2="151" stroke="#102f39" stroke-width="2"/>
+<text x="40" y="185" text-anchor="start" font-size="25" fill="#102f39" font-weight="700">0.5B</text>
+<text x="1010" y="185" text-anchor="end" font-size="15" fill="#47616b" font-weight="600">Max κ</text>
+<text x="1105" y="185" text-anchor="end" font-size="15" fill="#47616b" font-weight="600">tok/s</text>
+<text x="1200" y="185" text-anchor="end" font-size="15" fill="#47616b" font-weight="600">GB¹</text>
+<text x="48" y="231" text-anchor="start" font-size="16" fill="#102f39" font-weight="400">bf16</text>
+<text x="1010" y="231" text-anchor="end" font-size="16" fill="#102f39" font-weight="400">1.0</text>
+<text x="1105" y="231" text-anchor="end" font-size="16" fill="#102f39" font-weight="400">43.5</text>
+<text x="1200" y="231" text-anchor="end" font-size="16" fill="#102f39" font-weight="400">1.002</text>
+<text x="48" y="265" text-anchor="start" font-size="16" fill="#102f39" font-weight="400">mlx_default</text>
+<text x="1010" y="265" text-anchor="end" font-size="16" fill="#102f39" font-weight="400">1.0</text>
+<text x="1105" y="265" text-anchor="end" font-size="16" fill="#102f39" font-weight="400">42.1</text>
+<text x="1200" y="265" text-anchor="end" font-size="16" fill="#102f39" font-weight="400">0.305</text>
+<text x="48" y="299" text-anchor="start" font-size="16" fill="#a13d1f" font-weight="400">sq_fold</text>
+<text x="1010" y="299" text-anchor="end" font-size="16" fill="#a13d1f" font-weight="400">413.6</text>
+<text x="1105" y="299" text-anchor="end" font-size="16" fill="#a13d1f" font-weight="400">42.2</text>
+<text x="1200" y="299" text-anchor="end" font-size="16" fill="#a13d1f" font-weight="400">0.305</text>
+<rect x="36" y="312" width="1168" height="32" fill="#e1efe9"/>
+<text x="48" y="333" text-anchor="start" font-size="16" fill="#006c5f" font-weight="600">sq_cap4</text>
+<text x="1010" y="333" text-anchor="end" font-size="16" fill="#006c5f" font-weight="400">4.0</text>
+<text x="1105" y="333" text-anchor="end" font-size="16" fill="#006c5f" font-weight="400">59.7</text>
+<text x="1200" y="333" text-anchor="end" font-size="16" fill="#006c5f" font-weight="400">0.305</text>
+<text x="48" y="367" text-anchor="start" font-size="16" fill="#102f39" font-weight="400">bw_fold</text>
+<text x="1010" y="367" text-anchor="end" font-size="16" fill="#102f39" font-weight="400">32.0</text>
+<text x="1105" y="367" text-anchor="end" font-size="16" fill="#102f39" font-weight="400">49.2</text>
+<text x="1200" y="367" text-anchor="end" font-size="16" fill="#102f39" font-weight="400">0.305</text>
+<text x="48" y="401" text-anchor="start" font-size="16" fill="#102f39" font-weight="400">mxfp4_rot *</text>
+<text x="1010" y="401" text-anchor="end" font-size="16" fill="#102f39" font-weight="400">1.0</text>
+<text x="1105" y="401" text-anchor="end" font-size="16" fill="#102f39" font-weight="400">53.8</text>
+<text x="1200" y="401" text-anchor="end" font-size="16" fill="#102f39" font-weight="400">0.378</text>
+<text x="48" y="435" text-anchor="start" font-size="16" fill="#102f39" font-weight="400">mxfp4_e8m0_clip</text>
+<text x="1010" y="435" text-anchor="end" font-size="16" fill="#102f39" font-weight="400">1.0</text>
+<text x="1105" y="435" text-anchor="end" font-size="16" fill="#102f39" font-weight="400">42.0</text>
+<text x="1200" y="435" text-anchor="end" font-size="16" fill="#102f39" font-weight="400">0.305</text>
+<text x="48" y="469" text-anchor="start" font-size="16" fill="#102f39" font-weight="400">mxfp4_e8m0</text>
+<text x="1010" y="469" text-anchor="end" font-size="16" fill="#102f39" font-weight="400">1.0</text>
+<text x="1105" y="469" text-anchor="end" font-size="16" fill="#102f39" font-weight="400">57.8</text>
+<text x="1200" y="469" text-anchor="end" font-size="16" fill="#102f39" font-weight="400">0.305</text>
+<rect x="36" y="482" width="1168" height="32" fill="#e1efe9"/>
+<text x="48" y="503" text-anchor="start" font-size="16" fill="#006c5f" font-weight="600">bw_mxfp4_opt *</text>
+<text x="1010" y="503" text-anchor="end" font-size="16" fill="#006c5f" font-weight="400">4.0</text>
+<text x="1105" y="503" text-anchor="end" font-size="16" fill="#006c5f" font-weight="400">42.3</text>
+<text x="1200" y="503" text-anchor="end" font-size="16" fill="#006c5f" font-weight="400">0.378</text>
+<text x="252" y="183" text-anchor="start" font-size="17" fill="#102f39" font-weight="700">WikiText-2</text>
+<text x="252" y="205" text-anchor="start" font-size="13" fill="#47616b" font-weight="400">21.5</text>
+<text x="462" y="205" text-anchor="end" font-size="13" fill="#47616b" font-weight="400">48.0</text>
+<line x1="369.4176706669389" y1="210" x2="369.4176706669389" y2="517" stroke="#155e82" stroke-dasharray="4 4"/>
+<line x1="252" y1="226" x2="462" y2="226" stroke="#d8e1de" />
+<circle cx="259.53" cy="226" r="5.6" fill="#155e82"/>
+<text x="570" y="231" text-anchor="end" font-size="16" fill="#155e82" font-weight="600">22.450</text>
+<line x1="252" y1="260" x2="462" y2="260" stroke="#d8e1de" />
+<circle cx="369.42" cy="260" r="5.6" fill="#155e82"/>
+<text x="570" y="265" text-anchor="end" font-size="16" fill="#155e82" font-weight="600">36.317</text>
+<line x1="252" y1="294" x2="462" y2="294" stroke="#d8e1de" />
+<path d="M 454 289 l 10 5 -10 5 z" fill="#a13d1f"/>
+<text x="570" y="299" text-anchor="end" font-size="16" fill="#a13d1f" font-weight="600">128.778</text>
+<line x1="252" y1="328" x2="462" y2="328" stroke="#d8e1de" />
+<circle cx="409.98" cy="328" r="5.6" fill="#006c5f"/>
+<text x="570" y="333" text-anchor="end" font-size="16" fill="#006c5f" font-weight="600">41.436</text>
+<line x1="252" y1="362" x2="462" y2="362" stroke="#d8e1de" />
+<circle cx="376.01" cy="362" r="5.6" fill="#155e82"/>
+<text x="570" y="367" text-anchor="end" font-size="16" fill="#155e82" font-weight="600">37.148</text>
+<line x1="252" y1="396" x2="462" y2="396" stroke="#d8e1de" />
+<circle cx="352.09" cy="396" r="5.6" fill="#155e82"/>
+<text x="570" y="401" text-anchor="end" font-size="16" fill="#155e82" font-weight="600">34.130</text>
+<line x1="252" y1="430" x2="462" y2="430" stroke="#d8e1de" />
+<circle cx="329.35" cy="430" r="5.6" fill="#155e82"/>
+<text x="570" y="435" text-anchor="end" font-size="16" fill="#155e82" font-weight="600">31.261</text>
+<line x1="252" y1="464" x2="462" y2="464" stroke="#d8e1de" />
+<circle cx="330.62" cy="464" r="5.6" fill="#155e82"/>
+<text x="570" y="469" text-anchor="end" font-size="16" fill="#155e82" font-weight="600">31.421</text>
+<line x1="252" y1="498" x2="462" y2="498" stroke="#d8e1de" />
+<circle cx="317.67" cy="498" r="5.6" fill="#006c5f"/>
+<text x="570" y="503" text-anchor="end" font-size="16" fill="#006c5f" font-weight="600">29.787</text>
+<text x="590" y="183" text-anchor="start" font-size="17" fill="#102f39" font-weight="700">Python</text>
+<text x="590" y="205" text-anchor="start" font-size="13" fill="#47616b" font-weight="400">3.0</text>
+<text x="800" y="205" text-anchor="end" font-size="13" fill="#47616b" font-weight="400">6.8</text>
+<line x1="705.4219633618869" y1="210" x2="705.4219633618869" y2="517" stroke="#155e82" stroke-dasharray="4 4"/>
+<line x1="590" y1="226" x2="800" y2="226" stroke="#d8e1de" />
+<circle cx="597.19" cy="226" r="5.6" fill="#155e82"/>
+<text x="908" y="231" text-anchor="end" font-size="16" fill="#155e82" font-weight="600">3.130</text>
+<line x1="590" y1="260" x2="800" y2="260" stroke="#d8e1de" />
+<circle cx="705.42" cy="260" r="5.6" fill="#155e82"/>
+<text x="908" y="265" text-anchor="end" font-size="16" fill="#155e82" font-weight="600">5.089</text>
+<line x1="590" y1="294" x2="800" y2="294" stroke="#d8e1de" />
+<path d="M 792 289 l 10 5 -10 5 z" fill="#a13d1f"/>
+<text x="908" y="299" text-anchor="end" font-size="16" fill="#a13d1f" font-weight="600">11.083</text>
+<line x1="590" y1="328" x2="800" y2="328" stroke="#d8e1de" />
+<circle cx="761.78" cy="328" r="5.6" fill="#006c5f"/>
+<text x="908" y="333" text-anchor="end" font-size="16" fill="#006c5f" font-weight="600">6.108</text>
+<line x1="590" y1="362" x2="800" y2="362" stroke="#d8e1de" />
+<circle cx="706.90" cy="362" r="5.6" fill="#155e82"/>
+<text x="908" y="367" text-anchor="end" font-size="16" fill="#155e82" font-weight="600">5.115</text>
+<line x1="590" y1="396" x2="800" y2="396" stroke="#d8e1de" />
+<circle cx="718.24" cy="396" r="5.6" fill="#155e82"/>
+<text x="908" y="401" text-anchor="end" font-size="16" fill="#155e82" font-weight="600">5.320</text>
+<line x1="590" y1="430" x2="800" y2="430" stroke="#d8e1de" />
+<circle cx="666.91" cy="430" r="5.6" fill="#155e82"/>
+<text x="908" y="435" text-anchor="end" font-size="16" fill="#155e82" font-weight="600">4.392</text>
+<line x1="590" y1="464" x2="800" y2="464" stroke="#d8e1de" />
+<circle cx="672.22" cy="464" r="5.6" fill="#155e82"/>
+<text x="908" y="469" text-anchor="end" font-size="16" fill="#155e82" font-weight="600">4.488</text>
+<line x1="590" y1="498" x2="800" y2="498" stroke="#d8e1de" />
+<circle cx="667.50" cy="498" r="5.6" fill="#006c5f"/>
+<text x="908" y="503" text-anchor="end" font-size="16" fill="#006c5f" font-weight="600">4.402</text>
+<line x1="40" y1="556" x2="1200" y2="556" stroke="#102f39" stroke-width="2"/>
+<text x="40" y="590" text-anchor="start" font-size="25" fill="#102f39" font-weight="700">3B</text>
+<text x="1010" y="590" text-anchor="end" font-size="15" fill="#47616b" font-weight="600">Max κ</text>
+<text x="1105" y="590" text-anchor="end" font-size="15" fill="#47616b" font-weight="600">tok/s</text>
+<text x="1200" y="590" text-anchor="end" font-size="15" fill="#47616b" font-weight="600">GB¹</text>
+<text x="48" y="636" text-anchor="start" font-size="16" fill="#102f39" font-weight="400">bf16</text>
+<text x="1010" y="636" text-anchor="end" font-size="16" fill="#102f39" font-weight="400">1.0</text>
+<text x="1105" y="636" text-anchor="end" font-size="16" fill="#102f39" font-weight="400">15.3</text>
+<text x="1200" y="636" text-anchor="end" font-size="16" fill="#102f39" font-weight="400">6.186</text>
+<text x="48" y="670" text-anchor="start" font-size="16" fill="#102f39" font-weight="400">mlx_default</text>
+<text x="1010" y="670" text-anchor="end" font-size="16" fill="#102f39" font-weight="400">1.0</text>
+<text x="1105" y="670" text-anchor="end" font-size="16" fill="#102f39" font-weight="400">23.6</text>
+<text x="1200" y="670" text-anchor="end" font-size="16" fill="#102f39" font-weight="400">1.709</text>
+<text x="48" y="704" text-anchor="start" font-size="16" fill="#a13d1f" font-weight="400">sq_fold</text>
+<text x="1010" y="704" text-anchor="end" font-size="16" fill="#a13d1f" font-weight="400">27,733.3</text>
+<text x="1105" y="704" text-anchor="end" font-size="16" fill="#a13d1f" font-weight="400">22.1</text>
+<text x="1200" y="704" text-anchor="end" font-size="16" fill="#a13d1f" font-weight="400">1.709</text>
+<rect x="36" y="717" width="1168" height="32" fill="#e1efe9"/>
+<text x="48" y="738" text-anchor="start" font-size="16" fill="#006c5f" font-weight="600">sq_cap4</text>
+<text x="1010" y="738" text-anchor="end" font-size="16" fill="#006c5f" font-weight="400">4.0</text>
+<text x="1105" y="738" text-anchor="end" font-size="16" fill="#006c5f" font-weight="400">29.2</text>
+<text x="1200" y="738" text-anchor="end" font-size="16" fill="#006c5f" font-weight="400">1.709</text>
+<text x="48" y="772" text-anchor="start" font-size="16" fill="#102f39" font-weight="400">bw_fold</text>
+<text x="1010" y="772" text-anchor="end" font-size="16" fill="#102f39" font-weight="400">4,096.0</text>
+<text x="1105" y="772" text-anchor="end" font-size="16" fill="#102f39" font-weight="400">23.9</text>
+<text x="1200" y="772" text-anchor="end" font-size="16" fill="#102f39" font-weight="400">1.709</text>
+<text x="48" y="806" text-anchor="start" font-size="16" fill="#102f39" font-weight="400">mxfp4_rot *</text>
+<text x="1010" y="806" text-anchor="end" font-size="16" fill="#102f39" font-weight="400">1.0</text>
+<text x="1105" y="806" text-anchor="end" font-size="16" fill="#102f39" font-weight="400">22.1</text>
+<text x="1200" y="806" text-anchor="end" font-size="16" fill="#102f39" font-weight="400">1.875</text>
+<text x="48" y="840" text-anchor="start" font-size="16" fill="#102f39" font-weight="400">mxfp4_e8m0_clip</text>
+<text x="1010" y="840" text-anchor="end" font-size="16" fill="#102f39" font-weight="400">1.0</text>
+<text x="1105" y="840" text-anchor="end" font-size="16" fill="#102f39" font-weight="400">29.1</text>
+<text x="1200" y="840" text-anchor="end" font-size="16" fill="#102f39" font-weight="400">1.709</text>
+<text x="48" y="874" text-anchor="start" font-size="16" fill="#102f39" font-weight="400">mxfp4_e8m0</text>
+<text x="1010" y="874" text-anchor="end" font-size="16" fill="#102f39" font-weight="400">1.0</text>
+<text x="1105" y="874" text-anchor="end" font-size="16" fill="#102f39" font-weight="400">25.1</text>
+<text x="1200" y="874" text-anchor="end" font-size="16" fill="#102f39" font-weight="400">1.709</text>
+<rect x="36" y="887" width="1168" height="32" fill="#e1efe9"/>
+<text x="48" y="908" text-anchor="start" font-size="16" fill="#006c5f" font-weight="600">bw_mxfp4_opt *</text>
+<text x="1010" y="908" text-anchor="end" font-size="16" fill="#006c5f" font-weight="400">4.0</text>
+<text x="1105" y="908" text-anchor="end" font-size="16" fill="#006c5f" font-weight="400">30.2</text>
+<text x="1200" y="908" text-anchor="end" font-size="16" fill="#006c5f" font-weight="400">1.875</text>
+<text x="252" y="588" text-anchor="start" font-size="17" fill="#102f39" font-weight="700">WikiText-2</text>
+<text x="252" y="610" text-anchor="start" font-size="13" fill="#47616b" font-weight="400">13.1</text>
+<text x="462" y="610" text-anchor="end" font-size="13" fill="#47616b" font-weight="400">22.5</text>
+<line x1="340.053369709739" y1="615" x2="340.053369709739" y2="922" stroke="#155e82" stroke-dasharray="4 4"/>
+<line x1="252" y1="631" x2="462" y2="631" stroke="#d8e1de" />
+<circle cx="265.72" cy="631" r="5.6" fill="#155e82"/>
+<text x="570" y="636" text-anchor="end" font-size="16" fill="#155e82" font-weight="600">13.714</text>
+<line x1="252" y1="665" x2="462" y2="665" stroke="#d8e1de" />
+<circle cx="340.05" cy="665" r="5.6" fill="#155e82"/>
+<text x="570" y="670" text-anchor="end" font-size="16" fill="#155e82" font-weight="600">17.041</text>
+<line x1="252" y1="699" x2="462" y2="699" stroke="#d8e1de" />
+<path d="M 454 694 l 10 5 -10 5 z" fill="#a13d1f"/>
+<text x="570" y="704" text-anchor="end" font-size="16" fill="#a13d1f" font-weight="600">16,021.962</text>
+<line x1="252" y1="733" x2="462" y2="733" stroke="#d8e1de" />
+<path d="M 454 728 l 10 5 -10 5 z" fill="#a13d1f"/>
+<text x="570" y="738" text-anchor="end" font-size="16" fill="#a13d1f" font-weight="600">42.455</text>
+<line x1="252" y1="767" x2="462" y2="767" stroke="#d8e1de" />
+<circle cx="335.53" cy="767" r="5.6" fill="#155e82"/>
+<text x="570" y="772" text-anchor="end" font-size="16" fill="#155e82" font-weight="600">16.839</text>
+<line x1="252" y1="801" x2="462" y2="801" stroke="#d8e1de" />
+<circle cx="391.07" cy="801" r="5.6" fill="#155e82"/>
+<text x="570" y="806" text-anchor="end" font-size="16" fill="#155e82" font-weight="600">19.325</text>
+<line x1="252" y1="835" x2="462" y2="835" stroke="#d8e1de" />
+<circle cx="319.04" cy="835" r="5.6" fill="#155e82"/>
+<text x="570" y="840" text-anchor="end" font-size="16" fill="#155e82" font-weight="600">16.101</text>
+<line x1="252" y1="869" x2="462" y2="869" stroke="#d8e1de" />
+<circle cx="318.87" cy="869" r="5.6" fill="#155e82"/>
+<text x="570" y="874" text-anchor="end" font-size="16" fill="#155e82" font-weight="600">16.093</text>
+<line x1="252" y1="903" x2="462" y2="903" stroke="#d8e1de" />
+<circle cx="334.11" cy="903" r="5.6" fill="#006c5f"/>
+<text x="570" y="908" text-anchor="end" font-size="16" fill="#006c5f" font-weight="600">16.775</text>
+<text x="590" y="588" text-anchor="start" font-size="17" fill="#102f39" font-weight="700">Python</text>
+<text x="590" y="610" text-anchor="start" font-size="13" fill="#47616b" font-weight="400">2.2</text>
+<text x="800" y="610" text-anchor="end" font-size="13" fill="#47616b" font-weight="400">3.8</text>
+<line x1="677.5274970479085" y1="615" x2="677.5274970479085" y2="922" stroke="#155e82" stroke-dasharray="4 4"/>
+<line x1="590" y1="631" x2="800" y2="631" stroke="#d8e1de" />
+<circle cx="604.50" cy="631" r="5.6" fill="#155e82"/>
+<text x="908" y="636" text-anchor="end" font-size="16" fill="#155e82" font-weight="600">2.310</text>
+<line x1="590" y1="665" x2="800" y2="665" stroke="#d8e1de" />
+<circle cx="677.53" cy="665" r="5.6" fill="#155e82"/>
+<text x="908" y="670" text-anchor="end" font-size="16" fill="#155e82" font-weight="600">2.867</text>
+<line x1="590" y1="699" x2="800" y2="699" stroke="#d8e1de" />
+<path d="M 792 694 l 10 5 -10 5 z" fill="#a13d1f"/>
+<text x="908" y="704" text-anchor="end" font-size="16" fill="#a13d1f" font-weight="600">40,400.823</text>
+<line x1="590" y1="733" x2="800" y2="733" stroke="#d8e1de" />
+<path d="M 792 728 l 10 5 -10 5 z" fill="#a13d1f"/>
+<text x="908" y="738" text-anchor="end" font-size="16" fill="#a13d1f" font-weight="600">6.053</text>
+<line x1="590" y1="767" x2="800" y2="767" stroke="#d8e1de" />
+<circle cx="671.62" cy="767" r="5.6" fill="#155e82"/>
+<text x="908" y="772" text-anchor="end" font-size="16" fill="#155e82" font-weight="600">2.822</text>
+<line x1="590" y1="801" x2="800" y2="801" stroke="#d8e1de" />
+<circle cx="713.73" cy="801" r="5.6" fill="#155e82"/>
+<text x="908" y="806" text-anchor="end" font-size="16" fill="#155e82" font-weight="600">3.143</text>
+<line x1="590" y1="835" x2="800" y2="835" stroke="#d8e1de" />
+<circle cx="649.83" cy="835" r="5.6" fill="#155e82"/>
+<text x="908" y="840" text-anchor="end" font-size="16" fill="#155e82" font-weight="600">2.656</text>
+<line x1="590" y1="869" x2="800" y2="869" stroke="#d8e1de" />
+<circle cx="660.43" cy="869" r="5.6" fill="#155e82"/>
+<text x="908" y="874" text-anchor="end" font-size="16" fill="#155e82" font-weight="600">2.737</text>
+<line x1="590" y1="903" x2="800" y2="903" stroke="#d8e1de" />
+<circle cx="670.91" cy="903" r="5.6" fill="#006c5f"/>
+<text x="908" y="908" text-anchor="end" font-size="16" fill="#006c5f" font-weight="600">2.816</text>
+<line x1="40" y1="952" x2="1200" y2="952" stroke="#102f39" />
+<text x="40" y="981" text-anchor="start" font-size="16" fill="#a13d1f" font-weight="600">* Rotation failed the 0.02 CPU BF16 equivalence gate. Both rotated variants are experimental.</text>
+<text x="40" y="1008" text-anchor="start" font-size="15" fill="#47616b" font-weight="400">Arrows mark off-scale PPL. Max κ refers to inserted folds, not the decoder. ¹ Decode peak in decimal GB; tok/s is the median of three runs.</text>
+<text x="40" y="1035" text-anchor="start" font-size="14" fill="#47616b" font-weight="400">Source: local MLX 0.32.1  /  mxfp4_opt_results.json     ·     128 calibration tokens     ·     8 × 255 labels per domain</text>
+</svg>
