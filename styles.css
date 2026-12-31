@@ -49,6 +49,35 @@ button, nav a { min-height: 42px; display: inline-flex; align-items: center; }
 .brand { font: 600 23px/1 var(--display); letter-spacing: -.022em; }
 nav, .actions { display: flex; align-items: center; gap: clamp(22px, 2.4vw, 48px); }
 nav { font-size: 15px; font-weight: 500; }
+.quick-nav {
+  position: fixed;
+  top: 18px;
+  right: var(--edge);
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 13px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font: 12.5px/1 var(--mono);
+  color: var(--secondary);
+}
+.quick-nav[hidden] { display: none; }
+.quick-nav :is(a, button) { min-height: 36px; display: inline-flex; align-items: center; color: inherit; white-space: nowrap; }
+.quick-nav :is(a, button):hover { color: var(--accent); }
+.quick-nav .qn-home { padding-right: 12px; border-right: 1px solid var(--line); }
+@media (max-width: 1159px) {
+  .quick-nav { top: auto; bottom: 18px; right: var(--edge); }
+  /* Keep the in-flow formula above the pill once the page has scrolled 180px. */
+  .hero { max-height: calc(100svh - 24px); }
+}
+/* The subpage outline stays across the top until 1180px. */
+@media (1160px <= width < 1180px) {
+  .reading-grid ~ .quick-nav { top: auto; bottom: 18px; }
+}
+@media print { .quick-nav { display: none !important; } }
 #lang-toggle { font-size: 14px; }
 #theme-toggle { gap: 8px; }
 #theme-toggle::before {
@@ -117,7 +146,10 @@ h1, h2, p, ol { margin: 0; }
 }
 .reading section { padding-top: 12vh; }
 .reading h2 { font: 500 clamp(42px, 4vw, 68px)/1.1 var(--display); letter-spacing: -.022em; }
-.reading h2 + p { margin-top: 1em; }
+.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.reading .section-head + p { margin-top: 1em; }
+.section-top { font: 13px/1.5 var(--mono); color: var(--secondary); white-space: nowrap; flex: none; }
+.section-top:hover { color: var(--accent); }
 .reading ol { margin-top: 36px; padding: 0; list-style: none; border-bottom: 1px solid var(--line); }
 .reading li, footer { border-top: 1px solid var(--line); }
 .essay {
@@ -132,7 +164,21 @@ h1, h2, p, ol { margin: 0; }
 }
 .essay::after { position: absolute; right: 0; top: 25px; content: "↗"; font-weight: 400; }
 .num { position: absolute; top: 30px; left: 0; }
-.abstract, #note-list p { margin: 0 0 30px 3rem; }
+.paper-brief { margin: 12px 0 0; }
+.paper-brief > div {
+  display: grid;
+  grid-template-columns: minmax(5.6rem, 6.8rem) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 2px 14px;
+  border-top: 1px solid var(--line);
+  padding: 7px 0;
+}
+.paper-brief dt { font: 13px/1.5 var(--mono); color: var(--secondary); }
+.paper-brief dd { margin: 0; color: var(--ink); font-size: .95em; line-height: 1.62; }
+@media (width < 600px) {
+  .paper-brief > div { grid-template-columns: minmax(0, 1fr); }
+}
+.abstract, #note-list p, #note-list .paper-brief { margin: 0 0 30px 3rem; }
 #note-list .essay { padding-bottom: 12px; }
 #note-list .note-date { margin: 0 0 12px 3rem; }
 .abstract p { margin: 16px 0; }
@@ -168,7 +214,7 @@ math[display=block] { display: block math; overflow: auto hidden; padding: .6em 
   #formula { gap: 9px; max-width: 100%; font-size: clamp(9px, 2.52vw, 12px); }
   .hint { display: none; }
   .reading { font-size: 16px; }
-  .abstract, #note-list p, #note-list .note-date { margin-left: 0; }
+  .abstract, #note-list p, #note-list .paper-brief, #note-list .note-date { margin-left: 0; }
   .essay { padding-left: 2rem; }
 }
 @media (max-width: 380px) {
@@ -678,7 +724,7 @@ math[display=block] { display: block math; overflow: auto hidden; padding: .6em 
 }
 .engineering-summary dt { font: 13px/1.6 var(--mono); color: var(--secondary); }
 .engineering-summary dt:lang(zh) { font-size: 15px; }
-.engineering-summary dd { margin: 0; max-width: 90ch; text-wrap: pretty; }
+.engineering-summary dd { margin: 0; max-width: 90ch; text-wrap: pretty; white-space: pre-line; }
 .engineering-summary dd:lang(zh) { line-height: 1.75; }
 .engine .track-e h4, .engine .cpu-title {
   color: var(--ink);
@@ -777,7 +823,7 @@ math[display=block] { display: block math; overflow: auto hidden; padding: .6em 
   .engineering-summary dd { font-size: 16px; }
   .engine-head { row-gap: 6px; }
   .track-tables :is(th,td) { font-size: clamp(10px, 2.85vw, 13px); padding: 7px 1px; }
-  .track-tables :is(td,thead th) { white-space: nowrap; }
+  .track-tables td { white-space: nowrap; }
   .tool-table-wrap table { white-space: normal; font-size: 13px; }
   .tool-table-wrap :is(th,td) { padding-inline: 5px; }
   .tool-table-wrap td.numeric { font-size: 12px; }
