@@ -2,31 +2,31 @@
   const { papers, notes, author, catalog, engines } = window.SITE_DATA;
   const labels = {
     en: {
-      papers: "Papers", shortNav: "Short", shortPapers: "Short Papers", notes: "Notes", technical: "Technical Notes", language: "Essays in Chinese",
-      read: "View papers", openTools: "Tools & Engines", core: "Core Monographs",
-      nonconvexNav: "Nonconvex", nonconvex: "Nonconvex d ≥ 7 & Adaptive Geometry",
-      engines: "Engineering tools", toolsNav: "Tools", frontierNav: "Spectral",
-      toolsIntro: "Choose a tool by the evidence behind it. Tier 1 means a measured gain on a specific task, not a guarantee for your workload.",
-      setup: "Install all 15 CPU packages · Python 3.11+ / Original CPU charts",
-      overviewAlt: "CPU engines with their baselines, results and limits",
-      overviewCaption: "Compare each engine with its own baseline. The tests use different tasks and units. Select any chart to open it at full size.",
+      papers: "Papers", shortNav: "Short papers", shortPapers: "Short Papers", notes: "Notes", technical: "Technical Notes", language: "Essays in Chinese",
+      read: "View papers", openTools: "Engineering tools", core: "Monographs",
+      nonconvexNav: "Nonconvex optimization", nonconvex: "Nonconvex optimization and adaptive geometry (d ≥ 7 and related cases, M01, N01–N07)",
+      engines: "Engineering tools", toolsNav: "Tools", frontierNav: "Quantization and spectra",
+      toolsIntro: "Tier 1 means a measured improvement on a specific task. Retest with your model and data. This page lists 15 CPU reference packages, bw_mlx v0.3.0 for Apple Silicon and four M4 Pro tests.",
+      setup: "Install all 15 CPU packages (Python 3.11+) and view the original CPU charts",
+      overviewAlt: "CPU results, baselines and limits for each tool",
+      overviewCaption: "Compare each tool with its own baseline. Tasks and units differ. Select a chart to enlarge it.",
       frontier: "Quantization, Attention & Spectral Theory", theory: "Arithmetic Tensor Geometry: Theory",
-      applied: "Arithmetic Tensor Geometry: Applied & Systems", seeApplied: "Applied & Systems", seeTheory: "Theory ↑",
-      archive: "Research archive", back: "Back to top ↑", source: "GitHub Source", show: "Interactive Showcase →",
+      applied: "Arithmetic Tensor Geometry: Applications and systems", seeApplied: "Applications and systems", seeTheory: "Theory ↑",
+      archive: "Research archive", back: "Back to top ↑", source: "GitHub Source", show: "View paper and interactive figure →",
       hint: "Scroll to vary p",
     },
     zh: {
       papers: "论文", shortNav: "短论文", shortPapers: "短论文", notes: "随笔", technical: "技术随笔", language: "中文原文",
-      read: "浏览论文", openTools: "工程工具", core: "核心专著",
-      nonconvexNav: "非凸优化", nonconvex: "非凸优化与自适应几何（M01, N01–N07）",
-      engines: "工程工具与引擎", toolsNav: "工具", frontierNav: "量化与谱",
-      toolsIntro: "一级工具在指定任务上有实测收益，换模型或数据仍需复测。现含 15 个 CPU 参考包、Apple 芯片原生 bw_mlx v0.3.0 及四组 M4 Pro 实测。",
-      setup: "安装全部 15 个 CPU 工具包 · Python 3.11 及以上 / 原始 CPU 对照图",
-      overviewAlt: "CPU 引擎的对照基线、实测结果与适用边界",
-      overviewCaption: "各引擎的任务与单位不同，请在同一任务内对照基线，不作跨引擎排名。点击任一图表可查看原图。",
+      read: "浏览论文", openTools: "工程工具", core: "专著",
+      nonconvexNav: "非凸优化", nonconvex: "非凸优化与自适应几何（d ≥ 7 及相关情形，M01、N01–N07）",
+      engines: "工程工具", toolsNav: "工具", frontierNav: "量化与谱",
+      toolsIntro: "一级表示在指定任务上测到改进。换模型或数据后请复测。这里列出 15 个 CPU 参考包、适用于 Apple 芯片的 bw_mlx v0.3.0 和四组 M4 Pro 实测。",
+      setup: "安装全部 15 个 CPU 工具包（Python 3.11 及以上），查看原始 CPU 对照图",
+      overviewAlt: "各工具的 CPU 测试结果、对照方法和限制",
+      overviewCaption: "各工具的任务和单位不同，请分别与各自的基线比较。点击图表可放大。",
       frontier: "量化、注意力与谱理论", theory: "算术张量几何：理论",
       applied: "算术张量几何：应用与系统", seeApplied: "应用与系统", seeTheory: "理论 ↑",
-      archive: "研究与核验代码仓库", back: "返回顶部 ↑", source: "GitHub 源码", show: "交互图解 →",
+      archive: "研究与核验代码仓库", back: "返回顶部 ↑", source: "GitHub 源码", show: "查看论文和交互图 →",
       hint: "滚动页面改变 p",
     },
   };
@@ -62,9 +62,9 @@
     byline.textContent = zh ? author.name + " · 中国银行" : "Bank of China";
     document.title = zh ? author.zh + " · 数学研究" : author.en + " · Mathematical Research";
     const seriesName = {
-      M: zh ? "非凸合集专著" : "Unified Monograph",
-      N: zh ? "非凸 d ≥ 7" : "Nonconvex d ≥ 7",
-      F: zh ? "量化与谱理论" : "Spectral & Quantization",
+      M: zh ? "非凸优化专著" : "Nonconvex optimization monograph",
+      N: zh ? "非凸优化：d ≥ 7 及相关维数" : "Nonconvex optimization: d ≥ 7 and related dimensions",
+      F: zh ? "量化与谱" : "Quantization and spectra",
       T: zh ? "ATG 理论" : "ATG Theory",
       A: zh ? "ATG 应用" : "ATG Applied"
     };

@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="author" content="Shuang (Yoyo) Wu · Bank of China">
-  <meta name="description" content="Transfers log-free O(ε⁻⁷/⁴) variable-stepsize acceleration to matrix polar geometry with one SVD per epoch, certifies all-Schatten raw polar ascent obstructions, and isolates suffix-gain noise laws.">
+  <meta name="description" content="Reusing one SVD per epoch retains the O(ε⁻⁷/⁴) bound without a log factor under the stated assumptions. Recomputing the raw polar direction can increase the objective under any Schatten scaling. We also measure how later steps amplify noise.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath stroke='%23b8442a' stroke-width='3' d='M16 2v28M4 9l24 14M4 23L28 9'/%3E%3C/svg%3E">
   <title>Epoch-Frozen Spectral Metrics for Variable-Step Nonconvex Matrix Optimization · Shuang (Yoyo) Wu</title>
-  <script src="../theme.js?v=20270103v40"></script>
-  <link rel="stylesheet" href="../styles.css?v=20270103v40">
+  <script src="../theme.js?v=20270103v41"></script>
+  <link rel="stylesheet" href="../styles.css?v=20270103v41">
 </head>
 <body data-catalog="N03">
   <canvas id="ascii-canvas" aria-hidden="true"></canvas>
@@ -16,11 +16,11 @@
     <a class="brand" href="../">Shuang (Yoyo) Wu</a>
     <nav>
       <a href="../#papers" data-i18n="papers">Papers</a>
-      <a href="../#nonconvex" data-i18n="nonconvexNav">Nonconvex</a>
-      <a href="../#frontier" data-i18n="frontierNav">Spectral</a>
+      <a href="../#nonconvex" data-i18n="nonconvexNav">Nonconvex optimization</a>
+      <a href="../#frontier" data-i18n="frontierNav">Quantization and spectra</a>
       <a href="../#atg-theory">ATG</a>
       <a href="../#tools" data-i18n="toolsNav">Tools</a>
-      <a href="../#short-papers" data-i18n="shortNav">Short</a>
+      <a href="../#short-papers" data-i18n="shortNav">Short papers</a>
       <a href="../#notes" data-i18n="notes">Notes</a>
       <a class="external" href="https://github.com/yoyo-wu98">GitHub</a>
     </nav>
@@ -34,7 +34,7 @@
       <div class="meta" id="index">N03 · 14 pp. · 2027-01-03</div>
       <h1>Epoch-Frozen Spectral Metrics for Variable-Step Nonconvex Matrix Optimization</h1>
       <p class="meta" id="byline">Shuang (Yoyo) Wu · Bank of China</p>
-      <p id="lead">Transfers log-free O(ε⁻⁷/⁴) variable-stepsize acceleration to matrix polar geometry with one SVD per epoch, certifies all-Schatten raw polar ascent obstructions, and isolates suffix-gain noise laws.</p>
+      <p id="lead">Reusing one SVD per epoch retains the O(ε⁻⁷/⁴) bound without a log factor under the stated assumptions. Recomputing the raw polar direction can increase the objective under any Schatten scaling. We also measure how later steps amplify noise.</p>
     </header>
     <figure class="catalog-plate">
       <canvas class="catalog-canvas" data-thumb="n03" aria-hidden="true"></canvas>
@@ -47,7 +47,7 @@
       <a class="external" href="https://github.com/yoyo-wu98/mathematical-monographs/tree/main/nonconvex_d7/N03_varstep_polar_muon" data-i18n="source">GitHub Source</a>
       <a class="external" href="https://github.com/yoyo-wu98/mathematical-monographs/blob/main/nonconvex_d7/N03_varstep_polar_muon/paper/paper.tex" data-i18n="archive">LaTeX Source / Archive</a>
       <button id="preview" aria-expanded="false" aria-controls="viewer">View PDF</button>
-      <a href="#engine" data-i18n="install">Engine benchmarks ↓</a>
+      <a href="#engine" data-i18n="install">View tool tests ↓</a>
     </div>
     <div id="viewer" hidden></div>
     <section class="chapter">
@@ -59,24 +59,24 @@
       <ol id="results"></ol>
     </section>
     <section id="engine">
-      <h2 data-i18n="use">Engineering results</h2>
+      <h2 data-i18n="use">Results and limits</h2>
       <div id="package"></div>
     </section>
     <section class="chapter">
-      <h2 data-i18n="verification">Verification scope</h2>
+      <h2 data-i18n="verification">What was checked</h2>
       <div>
-        <a id="scope" class="external" href="https://github.com/yoyo-wu98/mathematical-monographs/blob/main/nonconvex_d7/N03_varstep_polar_muon/code/verify_theory_c.py">4,565/4,565 pytest · 258/258 eval parity · 0C/0M (5×3 Codex rounds) · varstep_geo_opt v0.2.17</a>
+        <a id="scope" class="external" href="https://github.com/yoyo-wu98/mathematical-monographs/blob/main/nonconvex_d7/N03_varstep_polar_muon/code/verify_theory_c.py">varstep_geo_opt v0.2.17: 4,565/4,565 tests passed, 258/258 evaluations matched. Codex (5×3): 0 Critical, 0 Major reported.</a>
         <p id="limits" data-i18n="limits"></p>
         <details><summary>PDF · SHA-256</summary><code class="digest">eea702bd9199d1803370390c878eb91eda0a3910c850744cc99e565960ce57d3</code></details>
       </div>
     </section>
     <footer><a rel="prev" href="n02.html"></a><a rel="next" href="n04.html"></a></footer>
   </main>
-  <script src="../papers-data.js?v=20270103v40"></script>
-  <script src="../release.js?v=20270103v40"></script>
-  <script src="../assets/katex/katex.min.js?v=20270103v40"></script>
-  <script src="catalog-shell.js?v=20270103v40"></script>
-  <script src="../home-thumbs.js?v=20270103v40"></script>
-  <script src="../ascii-field.js?v=20270103v40"></script>
+  <script src="../papers-data.js?v=20270103v41"></script>
+  <script src="../release.js?v=20270103v41"></script>
+  <script src="../assets/katex/katex.min.js?v=20270103v41"></script>
+  <script src="catalog-shell.js?v=20270103v41"></script>
+  <script src="../home-thumbs.js?v=20270103v41"></script>
+  <script src="../ascii-field.js?v=20270103v41"></script>
 </body>
 </html>

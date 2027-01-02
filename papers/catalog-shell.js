@@ -14,16 +14,16 @@
   const tr = (en, cn) => zh ? cn : en;
   const read = (key, p = paper) => p[zh ? key + "_zh" : key];
   const labels = {
-    papers: ["Papers", "论文"], nonconvexNav: ["Nonconvex", "非凸优化"], frontierNav: ["Spectral", "量化与谱"], toolsNav: ["Tools", "工具"],
-    shortNav: ["Short", "短论文"], notes: ["Notes", "随笔"], phase: ["Phase", "相位"],
+    papers: ["Papers", "论文"], nonconvexNav: ["Nonconvex optimization", "非凸优化"], frontierNav: ["Quantization and spectra", "量化与谱"], toolsNav: ["Tools", "工具"],
+    shortNav: ["Short papers", "短论文"], notes: ["Notes", "随笔"], phase: ["Phase", "相位"],
     download: ["Download PDF", "下载 PDF"], source: ["GitHub Source", "GitHub 源码"],
     archive: ["LaTeX Source / Archive", "LaTeX 源码 / 源码包"],
     abstract: ["Abstract", "摘要"], results: ["Key results", "主要结论"],
-    verification: ["Verification scope", "核验范围"], install: ["Engine benchmarks ↓", "引擎实测 ↓"],
-    use: ["Engineering results", "工程实测与适用边界"],
+    verification: ["What was checked", "核对了什么"], install: ["View tool tests ↓", "查看工具测试 ↓"],
+    use: ["Results and limits", "结果与局限"],
     limits: [
-      "The release checks cover PDF hashes, author lines, page counts and reproducible builds. They do not rerun large-scale training or establish analytic proofs. Some research checks require files outside the public archive.",
-      "发布核验涵盖 PDF 哈希、作者署名、页数和可复现编译，不含重新训练或数学证明的验证。部分研究核验还需要公开源码包以外的文件。"
+      "Release checks compare PDF hashes, author names and page counts, and check whether the files can be rebuilt reproducibly. They do not repeat large training runs or verify mathematical proofs. Some checks need files outside the public archive.",
+      "发布时核对 PDF 哈希、作者和页数，并检查能否重复构建出相同文件。核验不包括重跑大规模训练或验证数学证明。部分检查还需公开源码包以外的文件。"
     ]
   };
 
@@ -87,11 +87,11 @@
     if (engine) {
       $("#package").innerHTML = Release.engine(engine, zh, true);
       if (engine.mlx) {
-        $('[data-i18n="install"]').textContent = tr("MLX benchmarks & setup ↓", "MLX 实测与安装 ↓");
-        $('[data-i18n="use"]').textContent = tr("Native 4-bit decoding and QDQ", "原生 4 位解码与 QDQ 评测");
+        $('[data-i18n="install"]').textContent = tr("MLX tests and setup ↓", "MLX 测试与安装 ↓");
+        $('[data-i18n="use"]').textContent = tr("Native 4-bit decoding and a separate quantize–dequantize (QDQ) test", "原生 4 位解码与独立的量化、反量化（QDQ）测试");
       } else if (engine.llm_3b_chart) {
-        $('[data-i18n="install"]').textContent = tr("Qwen2.5 results & limits ↓", "Qwen2.5 整模实测与边界 ↓");
-        $('[data-i18n="use"]').textContent = tr("Qwen2.5 at 4 bits", "Qwen2.5 的 4 位量化实测");
+        $('[data-i18n="install"]').textContent = tr("Qwen2.5 results and limits ↓", "Qwen2.5 测试结果与局限 ↓");
+        $('[data-i18n="use"]').textContent = tr("Qwen2.5: 4-bit quantization tests", "Qwen2.5 的 4 位量化测试");
       }
     }
     for (const dir of [-1, 1]) {
