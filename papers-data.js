@@ -3858,8 +3858,7 @@ window.SITE_DATA = {
       "tangible_gain_en": "The rectangular Schatten embedding factor is ≥ 1/3. The tool distinguishes BF16 rounding stalls from effects of the update rule. Tests passed: 813/813.",
       "tangible_gain_zh": "矩形 Schatten 嵌入常数 ≥ 1/3。工具可区分 BF16 舍入造成的停滞和更新规则的影响。测试通过 813/813 项。",
       "gap_en": "CPU byte model, 120 steps, FP32 writes: held-out NLL was 2.5315 for AdamW, 2.5748 for PolarMuon and 2.7225 for BW-stream.",
-      "gap_zh": "CPU 字节模型训练 120 步，FP32 写回时，AdamW、PolarMuon 和 BW-stream 的留出集 NLL 分别为 2.5315、2.5748 和 2.7225。",
-      "no_visuals": true
+      "gap_zh": "CPU 字节模型训练 120 步，FP32 写回时，AdamW、PolarMuon 和 BW-stream 的留出集 NLL 分别为 2.5315、2.5748 和 2.7225。"
     },
     {
       "id": "N03",
@@ -4002,8 +4001,7 @@ window.SITE_DATA = {
       "tangible_gain_en": "Frozen HJ rel. used 16.2 SVDs on average for factorization vs 80.0 for PolarMuon (median residual ratio 0.0050 vs 0.0053). On Rosenbrock it used 16.1, but the residual ratio was higher (0.0145 vs 0.0127). The conditional bound remains O(ε⁻⁷/⁴).",
       "tangible_gain_zh": "矩阵分解任务中，Frozen HJ rel. 平均做 16.2 次 SVD，PolarMuon 为 80.0 次（残差比中位数 0.0050 对 0.0053）。Rosenbrock 上前者做 16.1 次，但残差比较高（0.0145 对 0.0127）。满足条件时，复杂度界仍为 O(ε⁻⁷/⁴)。",
       "gap_en": "On small dense matrices this is a CPU reference. On digits, PolarMuon took less time and had higher accuracy (0.960 vs 0.943).",
-      "gap_zh": "这是面向小型稠密矩阵的 CPU 参考实现。手写数字分类中，PolarMuon 耗时更短，准确率更高（0.960 对 0.943）。",
-      "no_visuals": true
+      "gap_zh": "这是面向小型稠密矩阵的 CPU 参考实现。手写数字分类中，PolarMuon 耗时更短，准确率更高（0.960 对 0.943）。"
     },
     {
       "id": "N04",
@@ -4167,8 +4165,7 @@ window.SITE_DATA = {
       "tangible_gain_en": "WikiText-2 byte model: NVFP4 RTN diverged (NLL 352.6). EF32 gave NLL 2.426 and PPL 11.32. For MXFP4, PPL fell from 12.80 with RTN to 11.36 with R-EF.",
       "tangible_gain_zh": "WikiText-2 字节模型中，NVFP4 RTN 发散（NLL 352.6）。EF32 的 NLL 为 2.426，PPL 为 11.32。MXFP4 的 PPL 从 RTN 的 12.80 降到 R-EF 的 11.36。",
       "gap_en": "CPU simulation only, with no hardware 4-bit kernel. Error feedback uses more memory. Both 4-bit polar variants had higher PPL than FP32 Polar (10.92).",
-      "gap_zh": "仅做 CPU 模拟，未使用硬件 4 位内核。误差反馈占用额外内存。两种 4 位极分解方案的 PPL 都高于 FP32 Polar（10.92）。",
-      "no_visuals": true
+      "gap_zh": "仅做 CPU 模拟，未使用硬件 4 位内核。误差反馈占用额外内存。两种 4 位极分解方案的 PPL 都高于 FP32 Polar（10.92）。"
     },
     {
       "id": "N05",
@@ -4321,8 +4318,7 @@ window.SITE_DATA = {
       "tangible_gain_en": "In the boundary tests the interval rule skipped 100% of polar steps, missing 0 violations vs 4 for the power-iteration point estimate. Sparse stress failures: FrozenBW 3/3, StreamingDampedBW 0/3.",
       "tangible_gain_zh": "在边界测试中，区间法跳过 100% 的极分解更新，漏判超限 0 次，幂迭代单点估计漏判 4 次。稀疏压力测试失败次数：FrozenBW 3/3，StreamingDampedBW 0/3。",
       "gap_en": "On WikiText-2 bytes, Routed (interval) skipped 7.1% of polar steps. With the power-iteration check it took 59.2 ms/step on CPU vs 14.9 for Polar. At equal step counts, PPL was 14.735 vs 14.053.",
-      "gap_zh": "WikiText-2 字节模型中，Routed (interval) 跳过 7.1% 的极分解更新。计入幂迭代检查后，CPU 每步用时 59.2 毫秒，Polar 为 14.9 毫秒。相同步数下，PPL 分别为 14.735 和 14.053。",
-      "no_visuals": true
+      "gap_zh": "WikiText-2 字节模型中，Routed (interval) 跳过 7.1% 的极分解更新。计入幂迭代检查后，CPU 每步用时 59.2 毫秒，Polar 为 14.9 毫秒。相同步数下，PPL 分别为 14.735 和 14.053。"
     }
   ],
 

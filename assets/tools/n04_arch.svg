@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="360" viewBox="0 0 960 360" role="img" aria-labelledby="title">
+<title id="title">lattice_opt: Shared-scale rounding and cliffs</title>
+<style>@font-face{font-family:Plate;src:url(data:font/woff2;base64,d09GMgABAAAAAA1QAA8AAAAAGAQAAAz3AAMDVAAAAAAAAAAAAAAAAAAAAAAAAAAAGiIbIBwqBmA/U1RBVEQAgUoRCAqhZJoRATYCJAOBcAt6AAQgBYQyByAbrhKjopyxVhH8VYJtwKwf7AewGJ0SWeowJaUdxnGmHETH8debTVnIsUnkI7f9vA6vjZBk9gfa5j8QJlZMIkWUo448EASFI9rIKYiEQRnJdFX1M+RnJ89TF3v/b/EllHgzS2HjAeWBx3pkzQTY7eCcJp9LVncCUkztSB+FZH09QDrTAAv9DwAoMBGaqf1yP1tIzL4SCAO+4ys0EAlV2dh8Jzoe7+6bfrM7V/e+i7ovr9EcwuKwCI0xw2RTJkvJp2ZTrvaEVrrwvC9RpXThmkSdQ2h5CIltJkYvRhqkq2Rind89rO0iQtY4sOrpAkAAUAiwIFEOArphYqrFJiLgR+Zj4SBMh68TKEgA4P//DZymvQ6CWF3xKzIzBjQwwKtJRQi/IAPip8sAwDuvhvAEJAjEi+d4pmtaW+AB4LlzfHFkAWxd5Ah2BsKvWQA8H3YmoCACqIyEYKf3SHyGAAB/w/QQ8oFAK0rlrTPhF8q6iCnwKAMgotCVEJpbJHcYBE9/BwWPiJyWXiMrB5dmrZYZkJA0Yda8O9f/AHgQMgoJC2cHH7RDpD1lSuZ7y5WC///yh3/c7z73ukvWojfWTW52i0esWIXyMgUGaEYN67UTFiW1RlgufEzONlvyBUAbrwA+9mtORNwBojvTJAvUULwfzG32W3HlbwhAGH3DRsnjFOYXLiktLMgrIRWglEpKcWEZl1rKk25OMR3Nh0lVpFIKlWXU0tJ3oKFlJFpRIYVWXsjHCshIVSkC0iCko1RYxXgHJAw4Pfo/uwcaIYEhh4xV59PyNrJshePK4e7Ot3ujSNPgDIMTjtodm2CfphSNvdqXtRMkrXCmYeAgPVjaOin4sgStqtbN1bxtuAFJNzJRFpxg7T1KzY716hpOz8bCvXuj+CsMLzFsPSTFMBs+u9jxmKvlvh1/Sv55e5+ZxX9NVOeMs2Su3Q8VchSaW0po4oYvumB1RnM8Vbmw7gXmM8WrOJmi2YQY0TEa6cmt1yIBGxATfbY4EIKsO1ooVbKfnMPpT9gyKvG2Y3UL5CENAzbljE/WyMPeFIoJHjn5XjmvCJb6XE1GJJvyNfvSH2erGjm9Ha5r1ZHFRFnI9zPq2HTuSKxQVIze/9DaJVhJYDWG7uHrph25Pc17QQVk8oeQ84oSqm1Hein2uXiG++Zn+IbNwZCfWLU6P92u76FvmXoHp0UIXQ91nqkdMuBZiqQ2L4K0ZsiTFpuGS+feoAKFDONNM5TZ7Lke6OEeGWI0gGMMpvwQKzq36btKI44SYI32ClQzRF5/zSV1Mxa7SnEYfpH1T7QNTgRKyDXtbl+4COKAI9G7lv1dtqhhcWC4q2Jz1S0Vc62suPSJm+2iT6VSLajrt+F2ysdgQdrRHWu2xx7CMGjt7lrxx+aOd+Cu+yHb/z97Pt3aLfYBdewePk9jUdKq1LUpQ/ciLbhgXA/S+Dq0y2XzXng8wsMxHgzRyGsKEFyOUeUqV/l++fJEWkgSvokg9YIj8Osd5XayvpK8fpSOdKGHoE6PrwX/UyJ/jEVv8vsYWJpCka4lWd1B671rtP0/h1S8kOAUnyEgo1015pWVjdRTuvekCK4STvFfdJJiglLtSfOr5aljQbHj9iSok9bVIS540qh6As/L1ijI7W7UKuCdU4mZ5753cILv82DI8go/V+k0/gNvwnTtoidXZVP4H8+PxbynKNzSAAT5nuXsZ0NTgQ6VxDdzc8MyW2g2njref3DDGPak7kJgJ7pJjt6sWwvThZH9vW0X0um28+c7RlInE9X9IT7NPOLy2AbN2pn2du3sGdo8MWbvE6quDp5MgTf7bGDkGXfA/c5I4N7umcDwM7qATreGhwVuwfARa93aaHVIfVj34eeo5U//0D1sXfcMKUaVdVZ6ULJPQ8OGsukejCbyga9Pz8Vi0czI1BSyPm71agx6l9oR72aJ9mG5Ypmpb3gonAudFVYx6xZspPB+fO+GEfEnAyJR6GfRCNQWpLaOFwej1Hxrj91cu72cx/fi/A8f68ZQD6bVtA/Im6xx4zetyp4vEW7uVSx2nplHeL1HK/fqjIbgCAY/hT4JoIGPQ+AoXL1x04Z7h282sttsIoPBIWa3Gm8eWszeeSvUVi1OvGPkvGmcqFyEj1pMnmAf+m3oufBxdurZxcGLtLIZDxVfB78MzN9ZcXvFwleBb4ML2fJsOWzO7Xtbc6cecXFznrs3KW6KpQcD2j8oug6hzCEXMW7cYy6sPeXZU3n5q8W3ymt6ZXUfBYWyDWqfTwgmitTFV+HPP7A7mo32bTquNLsEUlPMpJ9scWEzUby7V/JljUeprPF8IRF/wQ/Q3/tLqKTUdyMGJzugVg00jP6AelfSTnN08R7bJ0dvYvqkUqb/flS+9/EuHs2ZtAOFNYJrZ1wthsmYySR11XCPb+mLZCO7H3hejbv4Vb2SL02Qsbo/Zrk/gUox9gj1DlafSsUM6lydYoOhow6zMboU5HxmP9HicTSKLYx77n3mYbzUW0YtoVD//ukTrujg13wepM9FfTFjQ63FzERY1+i57ktzRZxL1cYJ38Q5KDq10m8nl1DX9Lxh7cgh5whaaoyYhcUrw1bGNa910afEAun6uc/uqyq/xBQs6Swxs3hCx4R7ItGwTKpsVmPqFoRaDf6RmjadRuHrEun9KE0ktUlkXWJx/fNXO9BUdyHMZGM6xxO1OLOuPRgKGKM0p8qCNZjaAz+D9dvot6B7pfyIvevjGKUqw5NH3Y13wcGTP/dFVr327qqb73gSeyQby8J1FHm2yR3RMoYrKPiFDuow2L6NrXFs/vUclyGx8VBbZuFLhdshQBs9Ov4yTBGhSYx7a/g/0ewaUpSDK8won0gfJH7nFPYECWcKnRpGrEy/UZ7JpThGLY3THo9paszicKYgptDfK43bu6VmEd+r1oweMyKVkeXRqD9SBNans9Hdiw/InBwpHsWxaXezfuoE71rNOrarbz1L8sW1I750Q3Ll//Mmq1dltgv4tGuC8p5L1BLq/TU7TT7hh/AlTQtnbR6ur3YoVFIBh/aP6rM7D3z3gKAp7GvV96OnnlN8W1vzDb3c8UDuZz8PLJXI5Y4uIXxP8DSq+jyqJYl28vMv/uzTzv1xtQ/zwTd0zVKk06SL0qTB7wRiN7298dPIt5GkurtXB9cf+Cbe35Pu6Up3hbriB7/pHY+Nx4B+/e/X/zK3/Jb5W2Zv/OXG3zOZ2xZug8mnBj6/9/n0ptEto0nGnUDPNbVLNB5GMG8QRSlRRlDtbpcYG9rEGiczkD+oUOUPsQJqV4tI36+qt1Nn3X7anN6uRkRMd0FIqynoZ7kMwEJfeKl5hvcXXxnLAtrM6LUE/S09irBa12Azyq5mOgsGlijZPQZbt7DeHMKwAYuubsgeDLQlXLsOjgWgPNc3qW0ctIbJjd0ul9zK1tbxn5E48kV+zsKV5Rzus/U1BnMjYYDcUN87qLI0hlCsXcf65+V4/HHPtozA3BSZwKDtks3vf6x3cTw4fqn7XfzP1qdgKaUpjlmDxwdK27wfiRVmabUDqfv/M7kEr4uEaJbk8kBnPUp4LN3JQ2zxJn2iSVXTi9v7hJBZvHHpfb53qvCEyRi32PDkmMlmnTDhSWtNpbnwhU4rYhEgFolIaMEFiMgiEFrE4jqLRQBX+s3Gd6gt4yarbXyBhI1fYWbbMmWJWGiORAhObI4onOmW+bF5GOIupBcAfakqttNbNb0ThLnuP9wBVHD3HvfC/v1PeszOFC/oOxgXsf3x3qfH5MxzzfqS+eqMIv0nBHfhn4o0L1Myr29mnDMcvluwVb2fcbFDX7zAzkhSIHg8EuE8Eu746YkgSG+Z8QwQr8AAsETDBlTHqlzgUWolTYrXNbs+X5L5sxEA5IxOLXZTcqDE+Cve+QsA8P52LiV82PFfozaP/8hFOR/pLBEJgvoJDcmzJP9e2tl/8Dxj/qFqELx9CFrnyWovrpX5SQ5/U68CGQQ+vh5q6oHi7mXrIcXjEZXdoaIcHZiZXJABIVjPTQfklwx1FYHNF2Aawlr6//OwbM6lCPBh6bKIdZM8gk9x/nWsRCCf8439Dr0ltGAxVFYBCoiDBKqgCHhQ9v7VIQHADyyxw3AurBfjBCS3KASziEkYEwCQMXF3RmvliSHzoknr2xfYLgfhlKfZQwBrcwjEHppDVOybOTka/XUsCTqHjJH6jiWQtG9GACjMQgjk+s2QX7//+wogP6dZjZswb0rCiLgZPCoKz0rjzgSG8i4RY1LgMV3Qacq4GTMtpbWtkNQxPcZi9uR4ZqZMQyP6zYwJMwZyl4xIALE+EoWKqRkl90nE1CqnCUZ4tonr2DiKJWVGTkeEkf3B9oMSZo1qVx4hnbaXV0MpKG3nBi42Vi2Rp/VA2aIy6CYvk4Rx+158ZDRBj8v9fvvGbYY5HSYx7QwRsjU5Bkv7f0sI)} text{font-family:Plate}</style>
+<rect width="960" height="360" fill="#f8f7f4"/>
+<path d="M30 70H930M30 291H930" stroke="#e4e2dc"/>
+<path d="M30 70H84" stroke="#b8442a" stroke-width="3"/>
+<text x="30" y="52" font-size="30" fill="#141517">Shared-scale rounding and cliffs</text>
+<text x="930" y="50" font-size="19" fill="#b8442a" text-anchor="end">lattice_opt</text>
+<rect x="30" y="88" width="204" height="182" fill="#f8f7f4" stroke="#c9c7c1"/>
+<path transform="translate(183 105)" d="M2 1H34V23H2ZM13 1V23M23 1V23M2 12H34" stroke="#5d6169" stroke-width="1.8" fill="none"/>
+<text x="44" y="123" font-size="18" fill="#5d6169">01</text>
+<text x="44" y="166" font-size="21" fill="#141517">4-bit grid</text>
+<text x="44" y="199" font-size="16" fill="#5d6169">Shared block scale</text>
+<text x="44" y="222" font-size="16" fill="#5d6169">MXFP4 (32) or</text>
+<text x="44" y="245" font-size="16" fill="#5d6169">local NVFP4 (16)</text>
+<path d="M238 179h19m-6 -5l6 5 -6 5" stroke="#5d6169" fill="none"/>
+<rect x="262" y="88" width="204" height="182" fill="#f7eae4" stroke="#b8442a"/>
+<path transform="translate(415 105)" d="M0 22L20 6H36M0 6H4M8 6H12" stroke="#b8442a" stroke-width="1.8" fill="none"/>
+<text x="276" y="123" font-size="18" fill="#b8442a">02</text>
+<text x="276" y="166" font-size="21" fill="#b8442a">Rounding cells</text>
+<text x="276" y="199" font-size="16" fill="#5d6169">Updates rounded to 0</text>
+<text x="276" y="222" font-size="16" fill="#5d6169">or whole-block scale</text>
+<text x="276" y="245" font-size="16" fill="#5d6169">jumps (31/4 and 9)</text>
+<path d="M470 179h19m-6 -5l6 5 -6 5" stroke="#5d6169" fill="none"/>
+<rect x="494" y="88" width="204" height="182" fill="#f8f7f4" stroke="#c9c7c1"/>
+<path transform="translate(647 105)" d="M0 13Q5 -8 10 13T20 13T30 13T36 13" stroke="#5d6169" stroke-width="1.8" fill="none"/>
+<text x="508" y="123" font-size="18" fill="#5d6169">03</text>
+<text x="508" y="166" font-size="21" fill="#141517">Error feedback</text>
+<text x="508" y="199" font-size="16" fill="#5d6169">Virtual iterates</text>
+<text x="508" y="222" font-size="16" fill="#5d6169">Carry residuals plus</text>
+<text x="508" y="245" font-size="16" fill="#5d6169">Walsh peak rotation</text>
+<path d="M702 179h19m-6 -5l6 5 -6 5" stroke="#5d6169" fill="none"/>
+<rect x="726" y="88" width="204" height="182" fill="#f8f7f4" stroke="#c9c7c1"/>
+<path transform="translate(879 105)" d="M3 22V12M10 22V4M17 22V15M24 22V8M31 22V2" stroke="#5d6169" stroke-width="1.8" fill="none"/>
+<text x="740" y="123" font-size="18" fill="#5d6169">04</text>
+<text x="740" y="166" font-size="21" fill="#141517">Byte LM</text>
+<text x="740" y="199" font-size="16" fill="#5d6169">NVFP4 352.6 -&gt; 2.426</text>
+<text x="740" y="222" font-size="16" fill="#5d6169">MXFP4 2.550 -&gt; 2.430</text>
+<text x="740" y="245" font-size="16" fill="#5d6169">Higher NLL than FP32</text>
+<text x="30" y="328" font-size="18" fill="#5d6169">N04   /   WikiText-2 byte model · CPU simulator</text>
+</svg>

@@ -1,13 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="620" viewBox="0 0 1040 620" role="img" aria-labelledby="title desc">
-<title id="title">11 production engines · benchmark index</title>
-<desc id="desc">F01 MX error: 0.0132187623 → 0.0126931777 (max → RMS). RMS loses on unit-gain NVFP4. A01 Test MSE: 0.0009585157 → 0.0004520981 (KIVI4 → Geom4). Earlier validation reverses. A02 D error²: 0.61776 → 0.23879 (AdamW → Cheby). Gate wins noisy C0. A03 Checks: 16.00 → 11.40; pass 33.47% → 32.48% (ranked → early). Replay only; weak code proxy. A04 Ordinary PPL: 23.6273 → 23.3749 (fixed → learned). High gain raises PPL. A05 FP32 MSE: 0.4583 → 0.3181 (KV13 → H8). Finite alphabet only. A06 PPL: RTN 18.16, Q/K 18.11, V/O 5528.22. V/O can break the decoder. A07 Alice CE: 2.2612 → 2.2478 (Cheap → Full). Full loses on Austen. A08 Hits: supplied 30/40, fitted 0/40. Fitted arms miss. A09 Head MSE: fixed 0.00419, adaptive 0.00515; MoE ΔCV +0.07688. MoE balance degrades. A10 Base cash: 22.19585 → 22.59440 (joint → empirical). Offline; no exchange adapter.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="790" viewBox="0 0 1040 790" role="img" aria-labelledby="title desc">
+<title id="title">15 CPU reference packages · benchmark index</title>
+<desc id="desc">F01 MX error: 0.0132187623 → 0.0126931777 (max → RMS). NVFP4 reverses. A06 PPL: RTN 18.16, V/O 5528.22. A08 Hits: 30/40 → 0/40. A02 D error²: 0.61776 → 0.23879. A04 PPL: 23.6273 → 23.3749. A07 Alice CE: 2.2612 → 2.2478. A01 Test MSE: 0.0009585157 → 0.0004520981. A09 Load CV: +0.07688. A05 MSE: 0.4583 → 0.3181. A03 Checks: 16.00 → 11.40. A10 Base cash: 22.19585 → 22.59440. N02 Held-out NLL: AdamW 2.5315 vs PolarMuon 2.5748. N03 Mean SVDs: 80.0 → 16.2. N04 NVFP4 NLL: 352.6 → 2.426. N05 Boundary skip: 100%, 0 misses.</desc>
 <style>text{font-family:-apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif}.num{font-family:ui-monospace, SFMono-Regular, Menlo, monospace;font-variant-numeric:tabular-nums}.cap{letter-spacing:1.55px}</style>
-<rect fill="#f8f7f4" rx="6" stroke="#e4e2dc" x=".5" y=".5" width="1039" height="619"/>
+<rect fill="#f8f7f4" rx="6" stroke="#e4e2dc" x=".5" y=".5" width="1039" height="789"/>
 <line x1="30.00" y1="26.00" x2="52.00" y2="26.00" stroke="#b8442a" stroke-width="4"/>
 <text x="64" y="30" fill="#b8442a" font-size="11.5" font-weight="650" text-anchor="start" class="cap">MATHEMATICAL MONOGRAPHS</text>
-<text x="1010" y="31" fill="#5d6169" font-size="12" font-weight="500" text-anchor="end" class="num">RELEASE   /   v3.0.0</text>
-<text x="30" y="67" fill="#141517" font-size="31" font-weight="680" text-anchor="start" class="">11 production engines</text>
-<text x="1010" y="65" fill="#5d6169" font-size="14" font-weight="450" text-anchor="end" class="">Within-task comparisons only   /   No cross-engine ranking</text>
+<text x="1010" y="31" fill="#5d6169" font-size="12" font-weight="500" text-anchor="end" class="num">RELEASE   /   v4.0.0</text>
+<text x="30" y="67" fill="#141517" font-size="31" font-weight="680" text-anchor="start">15 CPU reference packages</text>
+<text x="1010" y="65" fill="#5d6169" font-size="14" font-weight="450" text-anchor="end">Within-task comparisons only   /   No cross-package ranking</text>
 <line x1="30.00" y1="83.00" x2="1010.00" y2="83.00" stroke="#141517" stroke-width="1.4"/>
 <text x="30" y="104" fill="#5d6169" font-size="11" font-weight="600" text-anchor="start" class="cap">ID</text>
 <text x="84" y="104" fill="#5d6169" font-size="11" font-weight="600" text-anchor="start" class="cap">PACKAGE</text>
@@ -20,91 +20,123 @@
 <text x="59" y="132" fill="#2a5c6b" font-size="11.5" font-weight="650" text-anchor="start" class="cap">QUANTIZATION &amp; PRECONDITIONING</text>
 <text x="30" y="158" fill="#5d6169" font-size="13" font-weight="500" text-anchor="start" class="num">F01</text>
 <text x="84" y="158" fill="#141517" font-size="14" font-weight="570" text-anchor="start" class="num">bw_precond</text>
-<text x="303" y="158" fill="#141517" font-size="13.4" font-weight="450" text-anchor="start" class="">MX error  ·  max → RMS</text>
+<text x="303" y="158" fill="#141517" font-size="13.4" font-weight="450" text-anchor="start">MX error  ·  max → RMS</text>
 <line x1="514.00" y1="146.00" x2="514.00" y2="159.00" stroke="#b8442a" stroke-width="3"/>
 <text x="525" y="158" fill="#b8442a" font-size="14" font-weight="630" text-anchor="start" class="num">0.0132187623 → 0.0126931777</text>
 <text x="826" y="158" fill="#141517" font-size="14" font-weight="520" text-anchor="end" class="num">450</text>
-<text x="866" y="158" fill="#a66321" font-size="13" font-weight="500" text-anchor="start" class="">NVFP4 reverses</text>
+<text x="866" y="158" fill="#a66321" font-size="13" font-weight="500" text-anchor="start">NVFP4 reverses</text>
 <text x="30" y="189" fill="#5d6169" font-size="13" font-weight="500" text-anchor="start" class="num">A06</text>
 <text x="84" y="189" fill="#141517" font-size="14" font-weight="570" text-anchor="start" class="num">tri_quant</text>
-<text x="303" y="189" fill="#141517" font-size="13.4" font-weight="450" text-anchor="start" class="">PPL  ·  RTN → V/O</text>
+<text x="303" y="189" fill="#141517" font-size="13.4" font-weight="450" text-anchor="start">PPL  ·  RTN → V/O</text>
 <line x1="514.00" y1="177.00" x2="514.00" y2="190.00" stroke="#a66321" stroke-width="3"/>
 <text x="525" y="189" fill="#a66321" font-size="14" font-weight="630" text-anchor="start" class="num">18.16 → 5528.22</text>
 <text x="826" y="189" fill="#141517" font-size="14" font-weight="520" text-anchor="end" class="num">118</text>
-<text x="866" y="189" fill="#a66321" font-size="13" font-weight="500" text-anchor="start" class="">V/O failure</text>
+<text x="866" y="189" fill="#a66321" font-size="13" font-weight="500" text-anchor="start">V/O failure</text>
 <text x="30" y="220" fill="#5d6169" font-size="13" font-weight="500" text-anchor="start" class="num">A08</text>
 <text x="84" y="220" fill="#141517" font-size="14" font-weight="570" text-anchor="start" class="num">tt_shampoo</text>
-<text x="303" y="220" fill="#141517" font-size="13.4" font-weight="450" text-anchor="start" class="">Hits  ·  known → fitted</text>
+<text x="303" y="220" fill="#141517" font-size="13.4" font-weight="450" text-anchor="start">Hits  ·  known → fitted</text>
 <line x1="514.00" y1="208.00" x2="514.00" y2="221.00" stroke="#a66321" stroke-width="3"/>
 <text x="525" y="220" fill="#a66321" font-size="14" font-weight="630" text-anchor="start" class="num">30/40 → 0/40</text>
 <text x="826" y="220" fill="#141517" font-size="14" font-weight="520" text-anchor="end" class="num">95</text>
-<text x="866" y="220" fill="#a66321" font-size="13" font-weight="500" text-anchor="start" class="">Fit misses target</text>
+<text x="866" y="220" fill="#a66321" font-size="13" font-weight="500" text-anchor="start">Fit misses target</text>
 <line x1="30.00" y1="233.00" x2="1010.00" y2="233.00" stroke="#e4e2dc" stroke-width="1"/>
 <text x="30" y="252" fill="#b8442a" font-size="12" font-weight="600" text-anchor="start" class="num">02</text>
 <text x="59" y="252" fill="#2a5c6b" font-size="11.5" font-weight="650" text-anchor="start" class="cap">OPTIMIZATION &amp; STABILITY</text>
 <text x="30" y="278" fill="#5d6169" font-size="13" font-weight="500" text-anchor="start" class="num">A02</text>
 <text x="84" y="278" fill="#141517" font-size="14" font-weight="570" text-anchor="start" class="num">cheby_muon</text>
-<text x="303" y="278" fill="#141517" font-size="13.4" font-weight="450" text-anchor="start" class="">D error²  ·  AdamW → Cheby</text>
+<text x="303" y="278" fill="#141517" font-size="13.4" font-weight="450" text-anchor="start">D error²  ·  AdamW → Cheby</text>
 <line x1="514.00" y1="266.00" x2="514.00" y2="279.00" stroke="#b8442a" stroke-width="3"/>
 <text x="525" y="278" fill="#b8442a" font-size="14" font-weight="630" text-anchor="start" class="num">0.61776 → 0.23879</text>
 <text x="826" y="278" fill="#141517" font-size="14" font-weight="520" text-anchor="end" class="num">115</text>
-<text x="866" y="278" fill="#a66321" font-size="13" font-weight="500" text-anchor="start" class="">Gate wins C0</text>
+<text x="866" y="278" fill="#a66321" font-size="13" font-weight="500" text-anchor="start">Higher error on C0</text>
 <text x="30" y="309" fill="#5d6169" font-size="13" font-weight="500" text-anchor="start" class="num">A04</text>
 <text x="84" y="309" fill="#141517" font-size="14" font-weight="570" text-anchor="start" class="num">geom_stabilizer</text>
-<text x="303" y="309" fill="#141517" font-size="13.4" font-weight="450" text-anchor="start" class="">PPL  ·  fixed → learned</text>
+<text x="303" y="309" fill="#141517" font-size="13.4" font-weight="450" text-anchor="start">PPL  ·  fixed → learned</text>
 <line x1="514.00" y1="297.00" x2="514.00" y2="310.00" stroke="#b8442a" stroke-width="3"/>
 <text x="525" y="309" fill="#b8442a" font-size="14" font-weight="630" text-anchor="start" class="num">23.6273 → 23.3749</text>
 <text x="826" y="309" fill="#141517" font-size="14" font-weight="520" text-anchor="end" class="num">112</text>
-<text x="866" y="309" fill="#a66321" font-size="13" font-weight="500" text-anchor="start" class="">Stress PPL rises</text>
+<text x="866" y="309" fill="#a66321" font-size="13" font-weight="500" text-anchor="start">Stress PPL rises</text>
 <text x="30" y="340" fill="#5d6169" font-size="13" font-weight="500" text-anchor="start" class="num">A07</text>
 <text x="84" y="340" fill="#141517" font-size="14" font-weight="570" text-anchor="start" class="num">dyadic_muon</text>
-<text x="303" y="340" fill="#141517" font-size="13.4" font-weight="450" text-anchor="start" class="">Alice CE  ·  Cheap → Full</text>
+<text x="303" y="340" fill="#141517" font-size="13.4" font-weight="450" text-anchor="start">Alice CE  ·  Cheap → Full</text>
 <line x1="514.00" y1="328.00" x2="514.00" y2="341.00" stroke="#2a5c6b" stroke-width="3"/>
 <text x="525" y="340" fill="#2a5c6b" font-size="14" font-weight="630" text-anchor="start" class="num">2.2612 → 2.2478</text>
 <text x="826" y="340" fill="#141517" font-size="14" font-weight="520" text-anchor="end" class="num">65</text>
-<text x="866" y="340" fill="#a66321" font-size="13" font-weight="500" text-anchor="start" class="">Cheap wins Austen</text>
+<text x="866" y="340" fill="#a66321" font-size="13" font-weight="500" text-anchor="start">Austen reverses</text>
 <line x1="30.00" y1="353.00" x2="1010.00" y2="353.00" stroke="#e4e2dc" stroke-width="1"/>
 <text x="30" y="372" fill="#b8442a" font-size="12" font-weight="600" text-anchor="start" class="num">03</text>
 <text x="59" y="372" fill="#2a5c6b" font-size="11.5" font-weight="650" text-anchor="start" class="cap">ATTENTION, ROUTING &amp; SSM</text>
 <text x="30" y="398" fill="#5d6169" font-size="13" font-weight="500" text-anchor="start" class="num">A01</text>
 <text x="84" y="398" fill="#141517" font-size="14" font-weight="570" text-anchor="start" class="num">kv_geom_cache</text>
-<text x="303" y="398" fill="#141517" font-size="13.4" font-weight="450" text-anchor="start" class="">Test MSE  ·  KIVI4 → Geom4</text>
+<text x="303" y="398" fill="#141517" font-size="13.4" font-weight="450" text-anchor="start">Test MSE  ·  KIVI4 → Geom4</text>
 <line x1="514.00" y1="386.00" x2="514.00" y2="399.00" stroke="#b8442a" stroke-width="3"/>
 <text x="525" y="398" fill="#b8442a" font-size="14" font-weight="630" text-anchor="start" class="num">0.0009585157 → 0.0004520981</text>
 <text x="826" y="398" fill="#141517" font-size="14" font-weight="520" text-anchor="end" class="num">63</text>
-<text x="866" y="398" fill="#a66321" font-size="13" font-weight="500" text-anchor="start" class="">Earlier trace loses</text>
+<text x="866" y="398" fill="#a66321" font-size="13" font-weight="500" text-anchor="start">Earlier trace higher</text>
 <text x="30" y="429" fill="#5d6169" font-size="13" font-weight="500" text-anchor="start" class="num">A09</text>
 <text x="84" y="429" fill="#141517" font-size="14" font-weight="570" text-anchor="start" class="num">ultrametric_router</text>
-<text x="303" y="429" fill="#141517" font-size="13.4" font-weight="450" text-anchor="start" class="">Load CV  ·  three − one</text>
+<text x="303" y="429" fill="#141517" font-size="13.4" font-weight="450" text-anchor="start">Load CV  ·  three − one</text>
 <line x1="514.00" y1="417.00" x2="514.00" y2="430.00" stroke="#a66321" stroke-width="3"/>
 <text x="525" y="429" fill="#a66321" font-size="14" font-weight="630" text-anchor="start" class="num">+0.07688</text>
 <text x="826" y="429" fill="#141517" font-size="14" font-weight="520" text-anchor="end" class="num">77</text>
-<text x="866" y="429" fill="#a66321" font-size="13" font-weight="500" text-anchor="start" class="">MoE deteriorates</text>
+<text x="866" y="429" fill="#a66321" font-size="13" font-weight="500" text-anchor="start">Load CV rises</text>
 <text x="30" y="460" fill="#5d6169" font-size="13" font-weight="500" text-anchor="start" class="num">A05</text>
 <text x="84" y="460" fill="#141517" font-size="14" font-weight="570" text-anchor="start" class="num">skip_cayley_ssm</text>
-<text x="303" y="460" fill="#141517" font-size="13.4" font-weight="450" text-anchor="start" class="">MSE  ·  KV13 → H8</text>
+<text x="303" y="460" fill="#141517" font-size="13.4" font-weight="450" text-anchor="start">MSE  ·  KV13 → H8</text>
 <line x1="514.00" y1="448.00" x2="514.00" y2="461.00" stroke="#b8442a" stroke-width="3"/>
 <text x="525" y="460" fill="#b8442a" font-size="14" font-weight="630" text-anchor="start" class="num">0.4583 → 0.3181</text>
 <text x="826" y="460" fill="#141517" font-size="14" font-weight="520" text-anchor="end" class="num">63</text>
-<text x="866" y="460" fill="#a66321" font-size="13" font-weight="500" text-anchor="start" class="">Indexed KV wins</text>
+<text x="866" y="460" fill="#a66321" font-size="13" font-weight="500" text-anchor="start">Indexed KV lower</text>
 <line x1="30.00" y1="473.00" x2="1010.00" y2="473.00" stroke="#e4e2dc" stroke-width="1"/>
 <text x="30" y="492" fill="#b8442a" font-size="12" font-weight="600" text-anchor="start" class="num">04</text>
 <text x="59" y="492" fill="#2a5c6b" font-size="11.5" font-weight="650" text-anchor="start" class="cap">RLVR &amp; EXECUTION</text>
 <text x="30" y="518" fill="#5d6169" font-size="13" font-weight="500" text-anchor="start" class="num">A03</text>
 <text x="84" y="518" fill="#141517" font-size="14" font-weight="570" text-anchor="start" class="num">lambert_rlvr</text>
-<text x="303" y="518" fill="#141517" font-size="13.4" font-weight="450" text-anchor="start" class="">Checks  ·  ranked → early</text>
+<text x="303" y="518" fill="#141517" font-size="13.4" font-weight="450" text-anchor="start">Checks  ·  ranked → early</text>
 <line x1="514.00" y1="506.00" x2="514.00" y2="519.00" stroke="#2a5c6b" stroke-width="3"/>
 <text x="525" y="518" fill="#2a5c6b" font-size="14" font-weight="630" text-anchor="start" class="num">16.00 → 11.40</text>
 <text x="826" y="518" fill="#141517" font-size="14" font-weight="520" text-anchor="end" class="num">73</text>
-<text x="866" y="518" fill="#a66321" font-size="13" font-weight="500" text-anchor="start" class="">Pass rate falls</text>
+<text x="866" y="518" fill="#a66321" font-size="13" font-weight="500" text-anchor="start">Pass rate falls</text>
 <text x="30" y="549" fill="#5d6169" font-size="13" font-weight="500" text-anchor="start" class="num">A10</text>
 <text x="84" y="549" fill="#141517" font-size="14" font-weight="570" text-anchor="start" class="num">arb_tensor_engine</text>
-<text x="303" y="549" fill="#141517" font-size="13.4" font-weight="450" text-anchor="start" class="">Cash  ·  joint → empirical</text>
+<text x="303" y="549" fill="#141517" font-size="13.4" font-weight="450" text-anchor="start">Cash  ·  joint → empirical</text>
 <line x1="514.00" y1="537.00" x2="514.00" y2="550.00" stroke="#2a5c6b" stroke-width="3"/>
 <text x="525" y="549" fill="#2a5c6b" font-size="14" font-weight="630" text-anchor="start" class="num">22.19585 → 22.59440</text>
 <text x="826" y="549" fill="#141517" font-size="14" font-weight="520" text-anchor="end" class="num">94</text>
-<text x="866" y="549" fill="#a66321" font-size="13" font-weight="500" text-anchor="start" class="">Offline model only</text>
-<line x1="30.00" y1="570.00" x2="1010.00" y2="570.00" stroke="#141517" stroke-width="1.1"/>
-<text x="30" y="590" fill="#5d6169" font-size="12.5" font-weight="400" text-anchor="start" class="">Sources   /   F01 Table 1 and A01–A10 locked tables &amp; certificates. Exact references appear beneath each engine chart.</text>
-<text x="30" y="607" fill="#5d6169" font-size="12.5" font-weight="400" text-anchor="start" class="">Tests   /   Archived pytest passes: F01 R12 release record and A01–A10 release receipts. Not benchmark sample sizes.</text>
+<text x="866" y="549" fill="#a66321" font-size="13" font-weight="500" text-anchor="start">Offline model only</text>
+<line x1="30.00" y1="562.00" x2="1010.00" y2="562.00" stroke="#e4e2dc" stroke-width="1"/>
+<text x="30" y="581" fill="#b8442a" font-size="12" font-weight="600" text-anchor="start" class="num">05</text>
+<text x="59" y="581" fill="#2a5c6b" font-size="11.5" font-weight="650" text-anchor="start" class="cap">NONCONVEX OPTIMIZATION (d ≥ 7 SERIES)</text>
+<text x="30" y="607" fill="#5d6169" font-size="13" font-weight="500" text-anchor="start" class="num">N02</text>
+<text x="84" y="607" fill="#141517" font-size="14" font-weight="570" text-anchor="start" class="num">geo_minimax_opt</text>
+<text x="303" y="607" fill="#141517" font-size="13.4" font-weight="450" text-anchor="start">Held NLL  ·  AdamW / Polar</text>
+<line x1="514.00" y1="595.00" x2="514.00" y2="608.00" stroke="#2a5c6b" stroke-width="3"/>
+<text x="525" y="607" fill="#2a5c6b" font-size="14" font-weight="630" text-anchor="start" class="num">2.5315 / 2.5748 (FP32)</text>
+<text x="826" y="607" fill="#141517" font-size="14" font-weight="520" text-anchor="end" class="num">813</text>
+<text x="866" y="607" fill="#a66321" font-size="13" font-weight="500" text-anchor="start">AdamW lowest NLL</text>
+<text x="30" y="638" fill="#5d6169" font-size="13" font-weight="500" text-anchor="start" class="num">N03</text>
+<text x="84" y="638" fill="#141517" font-size="14" font-weight="570" text-anchor="start" class="num">varstep_geo_opt</text>
+<text x="303" y="638" fill="#141517" font-size="13.4" font-weight="450" text-anchor="start">Factor SVDs  ·  Polar → HJ</text>
+<line x1="514.00" y1="626.00" x2="514.00" y2="639.00" stroke="#b8442a" stroke-width="3"/>
+<text x="525" y="638" fill="#b8442a" font-size="14" font-weight="630" text-anchor="start" class="num">80.0 → 16.2 mean SVDs</text>
+<text x="826" y="638" fill="#141517" font-size="14" font-weight="520" text-anchor="end" class="num">4,565</text>
+<text x="866" y="638" fill="#a66321" font-size="13" font-weight="500" text-anchor="start">No wall-time gain</text>
+<text x="30" y="669" fill="#5d6169" font-size="13" font-weight="500" text-anchor="start" class="num">N04</text>
+<text x="84" y="669" fill="#141517" font-size="14" font-weight="570" text-anchor="start" class="num">lattice_opt</text>
+<text x="303" y="669" fill="#141517" font-size="13.4" font-weight="450" text-anchor="start">NVFP4 NLL  ·  RTN → EF32</text>
+<line x1="514.00" y1="657.00" x2="514.00" y2="670.00" stroke="#b8442a" stroke-width="3"/>
+<text x="525" y="669" fill="#b8442a" font-size="14" font-weight="630" text-anchor="start" class="num">352.6 → 2.426 (PPL 11.32)</text>
+<text x="826" y="669" fill="#141517" font-size="14" font-weight="520" text-anchor="end" class="num">1,479</text>
+<text x="866" y="669" fill="#a66321" font-size="13" font-weight="500" text-anchor="start">CPU sim; > FP32</text>
+<text x="30" y="700" fill="#5d6169" font-size="13" font-weight="500" text-anchor="start" class="num">N05</text>
+<text x="84" y="700" fill="#141517" font-size="14" font-weight="570" text-anchor="start" class="num">reff_geo_opt</text>
+<text x="303" y="700" fill="#141517" font-size="13.4" font-weight="450" text-anchor="start">Boundary skip  ·  misses</text>
+<line x1="514.00" y1="688.00" x2="514.00" y2="701.00" stroke="#b8442a" stroke-width="3"/>
+<text x="525" y="700" fill="#b8442a" font-size="14" font-weight="630" text-anchor="start" class="num">100% skip, 0 misses</text>
+<text x="826" y="700" fill="#141517" font-size="14" font-weight="520" text-anchor="end" class="num">3,352</text>
+<text x="866" y="700" fill="#a66321" font-size="13" font-weight="500" text-anchor="start">Python check slow</text>
+<line x1="30.00" y1="722.00" x2="1010.00" y2="722.00" stroke="#141517" stroke-width="1.1"/>
+<text x="30" y="742" fill="#5d6169" font-size="12.5" font-weight="400" text-anchor="start">Sources   /   F01 Table 1, A01–A10 and N02–N05 locked tables &amp; certificates. Exact references appear beneath each chart.</text>
+<text x="30" y="759" fill="#5d6169" font-size="12.5" font-weight="400" text-anchor="start">Tests   /   Archived pytest passes (11,534 total across 15 packages). Not benchmark sample sizes.</text>
+<text x="30" y="776" fill="#5d6169" font-size="12.5" font-weight="400" text-anchor="start">Scope   /   Separate Apple M4 Pro Metal / MLX benchmarks appear in the M4 Pro overview table and on the F01 page.</text>
 </svg>

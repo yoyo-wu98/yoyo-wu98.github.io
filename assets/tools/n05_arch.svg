@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="360" viewBox="0 0 960 360" role="img" aria-labelledby="title">
+<title id="title">reff_geo_opt: Skipping polar steps via stable rank</title>
+<style>@font-face{font-family:Plate;src:url(data:font/woff2;base64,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)} text{font-family:Plate}</style>
+<rect width="960" height="360" fill="#f8f7f4"/>
+<path d="M30 70H930M30 291H930" stroke="#e4e2dc"/>
+<path d="M30 70H84" stroke="#b8442a" stroke-width="3"/>
+<text x="30" y="52" font-size="30" fill="#141517">Skipping polar steps via stable rank</text>
+<text x="930" y="50" font-size="19" fill="#b8442a" text-anchor="end">reff_geo_opt</text>
+<rect x="30" y="88" width="204" height="182" fill="#f8f7f4" stroke="#c9c7c1"/>
+<path transform="translate(183 105)" d="M2 1H34V23H2ZM13 1V23M23 1V23M2 12H34" stroke="#5d6169" stroke-width="1.8" fill="none"/>
+<text x="44" y="123" font-size="18" fill="#5d6169">01</text>
+<text x="44" y="166" font-size="21" fill="#141517">Gradient</text>
+<text x="44" y="199" font-size="16" fill="#5d6169">Estimate top singular</text>
+<text x="44" y="222" font-size="16" fill="#5d6169">value without SVD</text>
+<text x="44" y="245" font-size="16" fill="#5d6169">Track row sparsity</text>
+<path d="M238 179h19m-6 -5l6 5 -6 5" stroke="#5d6169" fill="none"/>
+<rect x="262" y="88" width="204" height="182" fill="#f7eae4" stroke="#b8442a"/>
+<path transform="translate(415 105)" d="M0 12H13L24 3H36M13 12L24 21H36" stroke="#b8442a" stroke-width="1.8" fill="none"/>
+<text x="276" y="123" font-size="18" fill="#b8442a">02</text>
+<text x="276" y="166" font-size="21" fill="#b8442a">Interval gate</text>
+<text x="276" y="199" font-size="16" fill="#5d6169">Two-sided stable-rank</text>
+<text x="276" y="222" font-size="16" fill="#5d6169">bounds: peak (1+√k)²/4</text>
+<text x="276" y="245" font-size="16" fill="#5d6169">and 1 at both ends</text>
+<path d="M470 179h19m-6 -5l6 5 -6 5" stroke="#5d6169" fill="none"/>
+<rect x="494" y="88" width="204" height="182" fill="#f8f7f4" stroke="#c9c7c1"/>
+<path transform="translate(647 105)" d="M27 7A10 10 0 1 0 28 15M28 0V8H20" stroke="#5d6169" stroke-width="1.8" fill="none"/>
+<text x="508" y="123" font-size="18" fill="#5d6169">03</text>
+<text x="508" y="166" font-size="21" fill="#141517">Route update</text>
+<text x="508" y="199" font-size="16" fill="#5d6169">Skip polar when bound</text>
+<text x="508" y="222" font-size="16" fill="#5d6169">clears tau, else run</text>
+<text x="508" y="245" font-size="16" fill="#5d6169">polar or damped BW</text>
+<path d="M702 179h19m-6 -5l6 5 -6 5" stroke="#5d6169" fill="none"/>
+<rect x="726" y="88" width="204" height="182" fill="#f8f7f4" stroke="#c9c7c1"/>
+<path transform="translate(879 105)" d="M3 22V12M10 22V4M17 22V15M24 22V8M31 22V2" stroke="#5d6169" stroke-width="1.8" fill="none"/>
+<text x="740" y="123" font-size="18" fill="#5d6169">04</text>
+<text x="740" y="166" font-size="21" fill="#141517">Trade-off</text>
+<text x="740" y="199" font-size="16" fill="#5d6169">0 missed violations</text>
+<text x="740" y="222" font-size="16" fill="#5d6169">Sparse BW: 0/3 fails</text>
+<text x="740" y="245" font-size="16" fill="#5d6169">59.2 vs 14.9 ms CPU</text>
+<text x="30" y="328" font-size="18" fill="#5d6169">N05   /   Boundary tests &amp; WikiText-2 CPU</text>
+</svg>

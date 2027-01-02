@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="360" viewBox="0 0 960 360" role="img" aria-labelledby="title">
+<title id="title">geo_minimax_opt: Gradient norms, steps and rounding</title>
+<style>@font-face{font-family:Plate;src:url(data:font/woff2;base64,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)} text{font-family:Plate}</style>
+<rect width="960" height="360" fill="#f8f7f4"/>
+<path d="M30 70H930M30 291H930" stroke="#e4e2dc"/>
+<path d="M30 70H84" stroke="#b8442a" stroke-width="3"/>
+<text x="30" y="52" font-size="30" fill="#141517">Gradient norms, steps and rounding</text>
+<text x="930" y="50" font-size="19" fill="#b8442a" text-anchor="end">geo_minimax_opt</text>
+<rect x="30" y="88" width="204" height="182" fill="#f8f7f4" stroke="#c9c7c1"/>
+<path transform="translate(183 105)" d="M2 1H34V23H2ZM13 1V23M23 1V23M2 12H34" stroke="#5d6169" stroke-width="1.8" fill="none"/>
+<text x="44" y="123" font-size="18" fill="#5d6169">01</text>
+<text x="44" y="166" font-size="21" fill="#141517">Gradient</text>
+<text x="44" y="199" font-size="16" fill="#5d6169">Compare norms</text>
+<text x="44" y="222" font-size="16" fill="#5d6169">Euclidean, polar</text>
+<text x="44" y="245" font-size="16" fill="#5d6169">and BW metrics</text>
+<path d="M238 179h19m-6 -5l6 5 -6 5" stroke="#5d6169" fill="none"/>
+<rect x="262" y="88" width="204" height="182" fill="#f7eae4" stroke="#b8442a"/>
+<path transform="translate(415 105)" d="M30 2L3 12L30 22M3 12H35M20 6Q24 12 20 18" stroke="#b8442a" stroke-width="1.8" fill="none"/>
+<text x="276" y="123" font-size="18" fill="#b8442a">02</text>
+<text x="276" y="166" font-size="21" fill="#b8442a">Embedding</text>
+<text x="276" y="199" font-size="16" fill="#5d6169">Rectangular Schatten</text>
+<text x="276" y="222" font-size="16" fill="#5d6169">Factor rises from</text>
+<text x="276" y="245" font-size="16" fill="#5d6169">1/49 to &gt;= 1/3</text>
+<path d="M470 179h19m-6 -5l6 5 -6 5" stroke="#5d6169" fill="none"/>
+<rect x="494" y="88" width="204" height="182" fill="#f8f7f4" stroke="#c9c7c1"/>
+<path transform="translate(647 105)" d="M0 22H9V16H18V9H27V2H36" stroke="#5d6169" stroke-width="1.8" fill="none"/>
+<text x="508" y="123" font-size="18" fill="#5d6169">03</text>
+<text x="508" y="166" font-size="21" fill="#141517">Rounding</text>
+<text x="508" y="199" font-size="16" fill="#5d6169">FP32 vs BF16 writes</text>
+<text x="508" y="222" font-size="16" fill="#5d6169">Find directed-round</text>
+<text x="508" y="245" font-size="16" fill="#5d6169">stall thresholds</text>
+<path d="M702 179h19m-6 -5l6 5 -6 5" stroke="#5d6169" fill="none"/>
+<rect x="726" y="88" width="204" height="182" fill="#f8f7f4" stroke="#c9c7c1"/>
+<path transform="translate(879 105)" d="M3 22V12M10 22V4M17 22V15M24 22V8M31 22V2" stroke="#5d6169" stroke-width="1.8" fill="none"/>
+<text x="740" y="123" font-size="18" fill="#5d6169">04</text>
+<text x="740" y="166" font-size="21" fill="#141517">Reference</text>
+<text x="740" y="199" font-size="16" fill="#5d6169">Check binary64 steps</text>
+<text x="740" y="222" font-size="16" fill="#5d6169">Exact rational window</text>
+<text x="740" y="245" font-size="16" fill="#5d6169">Compare held-out NLL</text>
+<text x="30" y="328" font-size="18" fill="#5d6169">N02   /   WikiText-2 byte model · 120 updates</text>
+</svg>

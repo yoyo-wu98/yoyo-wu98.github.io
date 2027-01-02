@@ -133,6 +133,30 @@ FLOW = {
         ("*steps", "Replay fills", "Apply available depth", "Track unfilled legs", "Delay residual exits"),
         ("bars", "Cash ledger", "Compare policies", "under base, instant", "and capped scenarios"),
     ]),
+    "n02": ("Gradient norms, steps and rounding", "WikiText-2 byte model · 120 updates", [
+        ("grid", "Gradient", "Compare norms", "Euclidean, polar", "and BW metrics"),
+        ("*angle", "Embedding", "Rectangular Schatten", "Factor rises from", "1/49 to >= 1/3"),
+        ("steps", "Rounding", "FP32 vs BF16 writes", "Find directed-round", "stall thresholds"),
+        ("bars", "Reference", "Check binary64 steps", "Exact rational window", "Compare held-out NLL"),
+    ]),
+    "n03": ("One spectral metric per epoch", "3,182 paired CPU runs · 8,249 SVDs", [
+        ("grid", "Epoch start", "Compute one polar", "factorization at the", "start of each epoch"),
+        ("*cycle", "Frozen metric", "Extend to a linear", "positive-definite map", "for later gradients"),
+        ("steps", "Step budget", "Carry scalar budget", "Reject failed epochs", "Check suffix noise"),
+        ("bars", "SVD audit", "16.2 vs 80.0 SVDs", "Conditional O(e^-7/4)", "No consistent time win"),
+    ]),
+    "n04": ("Shared-scale rounding and cliffs", "WikiText-2 byte model · CPU simulator", [
+        ("grid", "4-bit grid", "Shared block scale", "MXFP4 (32) or", "local NVFP4 (16)"),
+        ("*cap", "Rounding cells", "Updates rounded to 0", "or whole-block scale", "jumps (31/4 and 9)"),
+        ("wave", "Error feedback", "Virtual iterates", "Carry residuals plus", "Walsh peak rotation"),
+        ("bars", "Byte LM", "NVFP4 352.6 -> 2.426", "MXFP4 2.550 -> 2.430", "Higher NLL than FP32"),
+    ]),
+    "n05": ("Skipping polar steps via stable rank", "Boundary tests & WikiText-2 CPU", [
+        ("grid", "Gradient", "Estimate top singular", "value without SVD", "Track row sparsity"),
+        ("*fork", "Interval gate", "Two-sided stable-rank", "bounds: peak (1+√k)²/4", "and 1 at both ends"),
+        ("cycle", "Route update", "Skip polar when bound", "clears tau, else run", "polar or damped BW"),
+        ("bars", "Trade-off", "0 missed violations", "Sparse BW: 0/3 fails", "59.2 vs 14.9 ms CPU"),
+    ]),
 }
 
 # A compact line drawing per operation, in a 36 x 24 coordinate system.
@@ -590,6 +614,104 @@ def votes(c, t):
                    GREEN if i == 2 else AMBER, BODY, align="r")
 
 
+def norms(c, t):
+    # Rectangular Schatten embedding factor and FP32/BF16 write rounding.
+    c.text(36, 114, "Norm geometry vs write precision", 19, INK, HEAD)
+    cx, cy = 152, 232
+    for i in range(4):
+        r = 26 + 22*i
+        rx = r * (1.0 + 0.25*ramp(t))
+        ry = r * (1.0 - 0.18*ramp(t))
+        c.d.ellipse((2*(cx-rx), 2*(cy-ry), 2*(cx+rx), 2*(cy+ry)), None, MIST if i < 3 else RED, 3)
+    c.text(152, 336, "Schatten >= 1/3", 17, RED, align="m")
+    # Right side: FP32 vs BF16 stall bar
+    c.line([(300, 145), (300, 315)], MIST, 2)
+    rows = [("AdamW", 2.5315, GREEN), ("Polar", 2.5748, INK), ("SGD-M", 2.6695, GRAY)]
+    for i, (name, val, col) in enumerate(rows):
+        y = 175 + 52*i
+        w = int((val - 2.35) * 440 * ramp(t - 0.4 - 0.2*i))
+        c.text(292, y, name, 16, GRAY, align="r")
+        c.box(304, y-12, max(6, w), 24, col)
+        if t > 1.3 + 0.2*i:
+            c.text(312 + max(6, w), y, f"{val:.4f}", 15, col)
+
+
+def epochs(c, t):
+    # Compare PolarMuon (SVD every step) against epoch-frozen metric (1 SVD/epoch).
+    c.text(36, 114, "SVD calls across 10 gradient steps", 19, INK, HEAD)
+    c.text(36, 168, "PolarMuon", 17, GRAY)
+    c.text(36, 258, "Frozen HJ", 17, RED)
+    shown = min(10, max(1, math.ceil(t * 3.8)))
+    for i in range(10):
+        x = 152 + i * 35
+        c.box(x, 152, 26, 32, PAPER, MIST)
+        c.box(x, 242, 26, 32, PAPER, MIST)
+        if i < shown:
+            c.box(x+3, 155, 20, 26, AMBER)
+            is_svd = (i % 5 == 0)
+            c.box(x+3, 245, 20, 26, RED if is_svd else LINE)
+            c.text(x+13, 168, "S", 15, PAPER, align="m")
+            c.text(x+13, 258, "S" if is_svd else ".", 15, PAPER if is_svd else GRAY, align="m")
+    c.text(152, 314, "S = polar SVD    . = reuse epoch metric", 16, GRAY)
+    if t > 2.0:
+        c.text(496, 202, "80.0 SVDs", 16, AMBER, align="r")
+        c.text(496, 292, "16.2 SVDs", 16, RED, align="r")
+
+
+def cliff(c, t):
+    # Shared block scale cliff and virtual-iterate error feedback.
+    c.text(36, 114, "Block scale jump vs error feedback", 19, INK, HEAD)
+    c.line([(42, 304), (496, 304)], MIST, 2)
+    c.line([(42, 146), (42, 304)], MIST, 2)
+    # Piecewise staircase showing dead zone + sudden scale cliff
+    pts = [(42, 286), (170, 286), (170, 232), (310, 232), (310, 166), (490, 166)]
+    c.line(pts, GRAY, 2)
+    c.text(106, 270, "dead zone", 15, AMBER, align="m")
+    c.line([(310, 232), (310, 166)], RED, 4)
+    c.text(320, 198, "scale cliff", 15, RED)
+    # Moving point showing virtual iterate carrying residual across the jump
+    p = ramp(t / 2.4)
+    x = 64 + 380 * p
+    y_true = 286 - 115 * p
+    y_q = 286 if x < 170 else (232 if x < 310 else 166)
+    c.dot(x, y_q, 6, RED)
+    if t > 1.0:
+        c.line([(x, y_q), (x, y_true)], GREEN, 2)
+        c.dot(x, y_true, 6, GREEN)
+        c.text(492, 332, "green = virtual iterate (EF)", 15, GREEN, align="r")
+
+
+def rank_gate(c, t):
+    # Fixed-stable-rank envelope peaking at (1+sqrt(k))^2/4, collapsing to 1 at ends.
+    c.text(36, 114, "Polar / gradient decrease ceiling", 19, INK, HEAD)
+    x0, x1, y0, y1 = 56, 488, 306, 152
+    c.line([(x0, y0), (x1, y0)], MIST, 2)
+    c.line([(x0, y1), (x0, y0)], MIST, 2)
+    # Tau threshold line
+    ytau = 248
+    c.line([(x0, ytau), (x1, ytau)], GREEN, 2)
+    c.text(x1, ytau - 14, "skip threshold tau", 15, GREEN, align="r")
+    # Smooth arch peaking near left-middle (s < 2), returning to 1 at both ends
+    curve = []
+    for i in range(41):
+        u = i / 40
+        h = math.sin(math.pi * (u ** 0.55)) ** 1.3
+        curve.append((x0 + (x1 - x0) * u, y0 - 138 * h))
+    c.line(curve, INK, 3)
+    # Moving interval [s_lo, s_hi] sweeping from low rank to middle and high rank
+    u = 0.08 + 0.78 * ramp(t / 2.5)
+    lo_x = x0 + (x1 - x0) * max(0.0, u - 0.07)
+    hi_x = x0 + (x1 - x0) * min(1.0, u + 0.07)
+    h_max = max(math.sin(math.pi * (max(0.0, u + d) ** 0.55)) ** 1.3 for d in (-0.07, 0.0, 0.07))
+    y_hi = y0 - 138 * h_max
+    skip = y_hi >= ytau
+    col = GREEN if skip else RED
+    c.box(lo_x, y_hi, hi_x - lo_x, y0 - y_hi, TINT if not skip else "#e2f0e9", col)
+    c.text(x0, 332, "s = 1 (skip)", 15, GRAY)
+    c.text(x1, 332, "s = k (skip)", 15, GRAY, align="r")
+    c.text((lo_x + hi_x)/2, max(142, y_hi - 14), "skip SVD" if skip else "run polar", 15, col, align="m")
+
+
 # Each row: plotter, the three active cues, benchmark readout and scope.
 SCENES = {
     "f01": (block, [
@@ -682,6 +804,30 @@ SCENES = {
         ("Check unanimity", "Accept at the cap"),
     ], "Simulation   /   Mean fast draws   Fixed8 8.0000   Bellman 5.7312",
         "Both routes reached 87.09% accuracy, falling to 67.09% under shared bias."),
+    "n02": (norms, [
+        ("Vary the norm", "Embedding factor >= 1/3"),
+        ("Fix scalar step", "Strips lose rank/cond."),
+        ("Round writes", "Compare FP32 vs BF16"),
+    ], "WikiText-2 CPU   /   AdamW 2.5315    PolarMuon 2.5748    SGD-M 2.6695 NLL",
+        "120 updates, 3 seeds. AdamW had the lowest held-out NLL under both writes."),
+    "n03": (epochs, [
+        ("Factor once", "One SVD per epoch"),
+        ("Freeze metric", "Reuse damped map"),
+        ("Check budget", "Retain O(e^-7/4) bound"),
+    ], "Factorization   /   PolarMuon 80.0 SVDs -> Frozen HJ rel. 16.2 SVDs",
+        "Fewer SVDs did not consistently cut CPU time or improve digits accuracy."),
+    "n04": (cliff, [
+        ("Map rounding", "Dead zones & cliffs"),
+        ("Store residual", "Virtual-iterate EF32"),
+        ("Rotate peaks", "Walsh + error feedback"),
+    ], "WikiText-2 CPU   /   NVFP4 RTN 352.6 -> EF32 2.426    MXFP4 R-EF 2.430 NLL",
+        "CPU simulator only. Both 4-bit polar variants trailed FP32 Polar (2.390 NLL)."),
+    "n05": (rank_gate, [
+        ("Bound rank", "Two-sided interval"),
+        ("Check ceiling", "Peak (1+sqrt(k))^2/4"),
+        ("Skip or run", "0 missed violations"),
+    ], "Boundaries   /   100% skip, 0 misses    Sparse BW: Frozen 3/3 -> Stream 0/3",
+        "On CPU WikiText-2, Python checks made Routed slower than Polar (59.2 vs 14.9 ms)."),
 }
 
 
@@ -761,7 +907,7 @@ def command_lines(item):
 
 def mono_size(columns, width):
     # Check the shipped typeface, not an approximate characters-per-em ratio.
-    return next(s for s in range(21, 14, -1) if font(MONO, 2*s).getlength("0"*columns) <= 2*width)
+    return next(s for s in range(21, 10, -1) if font(MONO, 2*s).getlength("0"*columns) <= 2*width)
 
 
 def benchmark_screen(slug, item, count):

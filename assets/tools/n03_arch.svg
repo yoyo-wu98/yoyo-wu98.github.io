@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="360" viewBox="0 0 960 360" role="img" aria-labelledby="title">
+<title id="title">varstep_geo_opt: One spectral metric per epoch</title>
+<style>@font-face{font-family:Plate;src:url(data:font/woff2;base64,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)} text{font-family:Plate}</style>
+<rect width="960" height="360" fill="#f8f7f4"/>
+<path d="M30 70H930M30 291H930" stroke="#e4e2dc"/>
+<path d="M30 70H84" stroke="#b8442a" stroke-width="3"/>
+<text x="30" y="52" font-size="30" fill="#141517">One spectral metric per epoch</text>
+<text x="930" y="50" font-size="19" fill="#b8442a" text-anchor="end">varstep_geo_opt</text>
+<rect x="30" y="88" width="204" height="182" fill="#f8f7f4" stroke="#c9c7c1"/>
+<path transform="translate(183 105)" d="M2 1H34V23H2ZM13 1V23M23 1V23M2 12H34" stroke="#5d6169" stroke-width="1.8" fill="none"/>
+<text x="44" y="123" font-size="18" fill="#5d6169">01</text>
+<text x="44" y="166" font-size="21" fill="#141517">Epoch start</text>
+<text x="44" y="199" font-size="16" fill="#5d6169">Compute one polar</text>
+<text x="44" y="222" font-size="16" fill="#5d6169">factorization at the</text>
+<text x="44" y="245" font-size="16" fill="#5d6169">start of each epoch</text>
+<path d="M238 179h19m-6 -5l6 5 -6 5" stroke="#5d6169" fill="none"/>
+<rect x="262" y="88" width="204" height="182" fill="#f7eae4" stroke="#b8442a"/>
+<path transform="translate(415 105)" d="M27 7A10 10 0 1 0 28 15M28 0V8H20" stroke="#b8442a" stroke-width="1.8" fill="none"/>
+<text x="276" y="123" font-size="18" fill="#b8442a">02</text>
+<text x="276" y="166" font-size="21" fill="#b8442a">Frozen metric</text>
+<text x="276" y="199" font-size="16" fill="#5d6169">Extend to a linear</text>
+<text x="276" y="222" font-size="16" fill="#5d6169">positive-definite map</text>
+<text x="276" y="245" font-size="16" fill="#5d6169">for later gradients</text>
+<path d="M470 179h19m-6 -5l6 5 -6 5" stroke="#5d6169" fill="none"/>
+<rect x="494" y="88" width="204" height="182" fill="#f8f7f4" stroke="#c9c7c1"/>
+<path transform="translate(647 105)" d="M0 22H9V16H18V9H27V2H36" stroke="#5d6169" stroke-width="1.8" fill="none"/>
+<text x="508" y="123" font-size="18" fill="#5d6169">03</text>
+<text x="508" y="166" font-size="21" fill="#141517">Step budget</text>
+<text x="508" y="199" font-size="16" fill="#5d6169">Carry scalar budget</text>
+<text x="508" y="222" font-size="16" fill="#5d6169">Reject failed epochs</text>
+<text x="508" y="245" font-size="16" fill="#5d6169">Check suffix noise</text>
+<path d="M702 179h19m-6 -5l6 5 -6 5" stroke="#5d6169" fill="none"/>
+<rect x="726" y="88" width="204" height="182" fill="#f8f7f4" stroke="#c9c7c1"/>
+<path transform="translate(879 105)" d="M3 22V12M10 22V4M17 22V15M24 22V8M31 22V2" stroke="#5d6169" stroke-width="1.8" fill="none"/>
+<text x="740" y="123" font-size="18" fill="#5d6169">04</text>
+<text x="740" y="166" font-size="21" fill="#141517">SVD audit</text>
+<text x="740" y="199" font-size="16" fill="#5d6169">16.2 vs 80.0 SVDs</text>
+<text x="740" y="222" font-size="16" fill="#5d6169">Conditional O(e^-7/4)</text>
+<text x="740" y="245" font-size="16" fill="#5d6169">No consistent time win</text>
+<text x="30" y="328" font-size="18" fill="#5d6169">N03   /   3,182 paired CPU runs · 8,249 SVDs</text>
+</svg>
