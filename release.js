@@ -391,24 +391,28 @@ python3 -m bw_mlx generate --model qwen_nvfp4 --prompt "The river" --max-tokens 
       tr("02 / Light Theme", "02 / 浅色界面"),
       tr("03 / Session & Draft Review", "03 / 历史对话与草稿筛选")
     ];
-    const image = (src, alt) => `<a class="chart-link" href="${escape(prefix + src)}" target="_blank" rel="noopener">
-      <img src="${escape(prefix + src)}" width="1200" height="865" loading="lazy" alt="${escape(alt)}">
-    </a>`;
-    const gallery = u.previews?.length ? `<details class="tool-bench-details" id="bench-${u.slug}" open>
-        <summary>${tr("Screenshots", "界面预览")}</summary>
-        <div class="prune-gallery">
-          ${u.previews.map((src, i) => `<figure>
-            ${image(src, captions[i])}
-            <figcaption>${captions[i]}</figcaption>
-          </figure>`).join("")}
-        </div>
+    const figure = (src, caption, width = 1200, height = 865) => {
+      const path = escape(prefix + src);
+      return `<figure>
+        <a class="chart-link" href="${path}" target="_blank" rel="noopener">
+          <img src="${path}" width="${width}" height="${height}" loading="lazy" alt="${escape(caption)}">
+        </a>
+        <figcaption>${flags(caption)}</figcaption>
+      </figure>`;
+    };
+    const gallery = (id, title, figures) => figures?.length ? `<details class="tool-bench-details" id="${id}-${u.slug}" open>
+        <summary>${title}</summary>
+        <div class="prune-gallery">${figures.join("")}</div>
       </details>` : "";
     return `<article class="engine utility-entry" id="${u.slug}" aria-label="${escape(tr(u.title_en, u.title_zh))}">
       ${toolHead(u, zh, { mark: u.mark && prefix + u.mark, standalone: subpage })}
       <p class="utility-tagline">${escape(tr(u.tagline_en, u.tagline_zh))}</p>
       ${subpage ? visuals(u, zh) : ""}
       ${summary(u, zh, utilityFields(u))}
-      ${gallery}
+      ${subpage ? gallery("demos", tr("Feature demos", "功能演示"),
+        u.demos?.map(d => figure(d.src, tr(d.caption_en, d.caption_zh), d.width, d.height))) : ""}
+      ${gallery("bench", tr("Screenshots", "界面预览"),
+        u.previews?.map((src, i) => figure(src, captions[i])))}
       <div class="actions">
         ${utilityLinks(u, zh, prefix)}
       </div>

@@ -3424,6 +3424,23 @@ window.SITE_DATA = {
         "python3 app.py"
       ].join("\n"),
       demo: "assets/prune/demo.gif",
+      demos: [
+        {
+          src: "assets/prune/demo-mcp-app.gif", width: 900, height: 560,
+          caption_en: "01 / The embedded MCP App opens immediately. The progress bar advances with each scan chunk. The preview groups files by risk.",
+          caption_zh: "01 / 宿主内的 MCP App 面板即时打开。进度条随分块扫描更新，清理预览按风险分级。"
+        },
+        {
+          src: "assets/prune/demo-statusbar.gif", width: 900, height: 560,
+          caption_en: "02 / The status bar shows live disk usage estimates for this session, the current harness and all 28 AI tools.",
+          caption_zh: "02 / 状态栏实时估算本次会话、当前 harness 和全部 28 类 AI 工具的磁盘占用。"
+        },
+        {
+          src: "assets/prune/demo-install.gif", width: 900, height: 416,
+          caption_en: "03 / After one-step installation, --install-harness all previews changes across detected harnesses by default.",
+          caption_zh: "03 / 一键安装后，--install-harness all 默认只预览各个 harness 的配置变更。"
+        }
+      ],
       previews: [
         "assets/prune/preview-ascii.png",
         "assets/prune/preview-light.png",
