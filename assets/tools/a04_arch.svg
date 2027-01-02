@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="360" viewBox="0 0 960 360" role="img" aria-labelledby="title">
+<title id="title">geom_stabilizer: A row-specific gain guard</title>
+<style>@font-face{font-family:Plate;src:url(data:font/woff2;base64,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)} text{font-family:Plate}</style>
+<rect width="960" height="360" fill="#f8f7f4"/>
+<path d="M30 70H930M30 291H930" stroke="#e4e2dc"/>
+<path d="M30 70H84" stroke="#b8442a" stroke-width="3"/>
+<text x="30" y="52" font-size="30" fill="#141517">A row-specific gain guard</text>
+<text x="930" y="50" font-size="19" fill="#b8442a" text-anchor="end">geom_stabilizer</text>
+<rect x="30" y="88" width="204" height="182" fill="#f8f7f4" stroke="#c9c7c1"/>
+<path transform="translate(183 105)" d="M2 1H34V23H2ZM13 1V23M23 1V23M2 12H34" stroke="#5d6169" stroke-width="1.8" fill="none"/>
+<text x="44" y="123" font-size="18" fill="#5d6169">01</text>
+<text x="44" y="166" font-size="21" fill="#141517">QK-Norm</text>
+<text x="44" y="199" font-size="16" fill="#5d6169">Normalize queries</text>
+<text x="44" y="222" font-size="16" fill="#5d6169">and keys · compute</text>
+<text x="44" y="245" font-size="16" fill="#5d6169">attention scores</text>
+<path d="M238 179h19m-6 -5l6 5 -6 5" stroke="#5d6169" fill="none"/>
+<rect x="262" y="88" width="204" height="182" fill="#f8f7f4" stroke="#c9c7c1"/>
+<path transform="translate(415 105)" d="M3 22V12M10 22V4M17 22V15M24 22V8M31 22V2" stroke="#5d6169" stroke-width="1.8" fill="none"/>
+<text x="276" y="123" font-size="18" fill="#5d6169">02</text>
+<text x="276" y="166" font-size="21" fill="#141517">Row limit</text>
+<text x="276" y="199" font-size="16" fill="#5d6169">Estimate the safe</text>
+<text x="276" y="222" font-size="16" fill="#5d6169">gain for each row</text>
+<text x="276" y="245" font-size="16" fill="#5d6169">with a learned guard</text>
+<path d="M470 179h19m-6 -5l6 5 -6 5" stroke="#5d6169" fill="none"/>
+<rect x="494" y="88" width="204" height="182" fill="#f7eae4" stroke="#b8442a"/>
+<path transform="translate(647 105)" d="M0 22L20 6H36M0 6H4M8 6H12" stroke="#b8442a" stroke-width="1.8" fill="none"/>
+<text x="508" y="123" font-size="18" fill="#b8442a">03</text>
+<text x="508" y="166" font-size="21" fill="#b8442a">Guard</text>
+<text x="508" y="199" font-size="16" fill="#5d6169">Keep lower gains</text>
+<text x="508" y="222" font-size="16" fill="#5d6169">unchanged · limit</text>
+<text x="508" y="245" font-size="16" fill="#5d6169">excess amplification</text>
+<path d="M702 179h19m-6 -5l6 5 -6 5" stroke="#5d6169" fill="none"/>
+<rect x="726" y="88" width="204" height="182" fill="#f8f7f4" stroke="#c9c7c1"/>
+<path transform="translate(879 105)" d="M0 13Q5 -8 10 13T20 13T30 13T36 13" stroke="#5d6169" stroke-width="1.8" fill="none"/>
+<text x="740" y="123" font-size="18" fill="#5d6169">04</text>
+<text x="740" y="166" font-size="21" fill="#141517">Attention</text>
+<text x="740" y="199" font-size="16" fill="#5d6169">Read softmax weights</text>
+<text x="740" y="222" font-size="16" fill="#5d6169">Count majority rows</text>
+<text x="740" y="245" font-size="16" fill="#5d6169">Check test perplexity</text>
+<text x="30" y="328" font-size="18" fill="#5d6169">A04   /   QK-Norm · majority attention rows</text>
+</svg>

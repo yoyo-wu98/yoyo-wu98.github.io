@@ -436,6 +436,80 @@
         dot([p,f(p)],j===1?red:ink,j===1?3.1:2);
       }
       tag("log λⱼ",0,-.065,ink,"left");tag("Hₜ",1,1.07,red,"right");
+    } else if (key === "paper-10") {
+      // Full source, p=1/5, t=1/2, q=3/4. The horizontal axis is c/(1/8).
+      const low = x => (1 + x) / 4;
+      const review = x => (.25 + .5 * low(x)) / (5 * low(x));
+      const approve = x => 1 / (5 * (1 - low(x)));
+      const height = v => .89 - 6 * (v - .27);
+      const value = x => height(max(review(x), approve(x)));
+      field((x, y) => y < value(x) || y > .93 ? 0 :
+        (.55 + .28 * cos(36 * x + 17 * y)) * bell((y - value(x)) / .36));
+      for (const f of [review, approve]) {
+        path(curve(x => min(.93, height(f(x)))), muted, .6, 1, [3, 4]);
+      }
+      path(curve(value), ink, 1, 1.6);
+      path([[0, .93], [1, .93]], ink, .6);
+      const x = .5 + .48 * phase;
+      path([[x, .93], [x, value(x)]], red, 1, 1.5);
+      dot([x, value(x)], red, 3.3);
+      tag("V(c)   q = 3/4", 0, .04, ink);
+      tag("0", 0, 1.02);
+      tag("c = 1/8", 1, 1.02, red, "right");
+    } else if (key === "short-05") {
+      // The lock and the edited definition agree at 14 but disagree at 3.
+      tag("n % 2 = 0", 0, .02, ink);
+      tag("n % 1 = 0", 0, .97, red);
+      for (let n = 0; n <= 14; n++) {
+        const x = .04 + .92 * n / 14, odd = n % 2;
+        const a = [x, .27], b = [x, .76];
+        const color = odd ? red : ink;
+        path([a, b], color, odd ? .75 : .26, 1, odd ? [3, 4] : []);
+        dot(a, ink, 3.4);
+        if (odd) dot(a, paper, 2.2);
+        dot(b, color, 3.4);
+        if (odd) {
+          const r = 4 + cos(.8 * n - t);
+          dot([x, .5], paper, 7);
+          for (const s of [-1, 1]) path([[x - r / W, .5 - s * r / H], [x + r / W, .5 + s * r / H]], red, 1, 1.5);
+        }
+        if (n === 3 || n === 14) tag(String(n), x, .14, color, "center");
+      }
+    } else if (key === "short-06") {
+      // Project onto a score bisector in screen coordinates to keep the right angle.
+      const slope = .55;
+      const point = (u, v) => [.5 + (u - slope * v) / aspect, .5 + slope * u + v];
+      field((x, y) => {
+        const d = (x - .5) * aspect + slope * (y - .5);
+        return (d < 0 ? 1 : -1) * (.58 + .28 * cos(34 * d)) * bell(d / .64);
+      });
+      path([point(0, -.5), point(0, .5)], ink, 1, 1.5);
+      const v = .13 * phase, a = point(-.46, v), b = point(0, v);
+      path([a, b], red, 1, 2);
+      path([point(-.06, v), point(-.06, v + .06), point(0, v + .06)], ink);
+      dot(a, ink, 3.3);
+      dot(b, red, 3.3);
+      tag("s₁", 0, .04, ink);
+      tag("s₂", 1, .96, red, "right");
+    } else if (key === "short-07") {
+      // The eight-vote benchmark escalates at the first disagreement.
+      const vote = (n, k) => [.04 + .115 * n, .5 + .055 * (n - 2 * k)];
+      for (let n = 0; n <= 8; n++) {
+        for (let k = 0; k <= n; k++) {
+          const a = vote(n, k), unanimous = k === 0 || k === n;
+          if (n < 8) {
+            for (const next of [k, k + 1]) {
+              path([a, vote(n + 1, next)], ink, unanimous ? .85 : .21);
+            }
+          }
+          dot(a, ink, unanimous ? 2.6 : 1.3);
+        }
+      }
+      const stop = Math.round(5 + 3 * phase), end = vote(stop, stop - 1);
+      path([vote(0, 0), vote(stop - 1, stop - 1), end], red, 1, 2);
+      dot(end, red, 3.6);
+      tag("K = 8", 0, .04, ink);
+      tag("defer", 0, .96, red);
     } else if (key.startsWith("short-")) {
       window.shortPlate(Number(key.slice(6)),t,{aspect,field,path,dot,label:tag,ink,muted,red,hero:false});
     } else if (key === "paper-01") {
@@ -572,6 +646,51 @@
       });
       tag("K_code + T_comp", 0, .02, red, "left");
       tag("B_param", 1, 1.02, muted, "right");
+    } else if (key === "note-04") {
+      const front = .54 + .16 * phase;
+      field((x, y) => {
+        if (y < .11 || y > .89 || abs(x - .21) * W < 6) return 0;
+        const d = x - front - .055 * sin(7 * y + .5) - .025 * cos(15 * y);
+        const bands = .5 + .5 * cos(44 * d + 2 * sin(9 * y));
+        if (abs(d) < .038) return -.95;
+        return d < 0 ? .28 + .54 * bands : .15 + .13 * sin(90 * x + 73 * y);
+      });
+      path([[.21, .08], [.21, .92]], muted, .8, .85, [3, 4]);
+      tag("E_t", 0, .02, ink, "left");
+      tag("R_t = Ω ∖ E_t", 1, .02, muted, "right");
+    } else if (key === "note-05") {
+      const probe = .47 + .35 * phase;
+      const tree = x => .33 * clamp((x - .08) / .32);
+      field((x, y) => {
+        if (x > .43) {
+          const d = hypot((x - probe) * aspect, y - .5);
+          return -.95 * bell(d / .14) - .33 * bell((y - .5) / .058) * bell((x - .68) / .25);
+        }
+        const gap = abs(y - .5) - tree(x);
+        return .84 * bell(gap / .065) + .61 * bell((y - .5) / .052);
+      });
+      path([[.60,.08],[.60,.92]], muted, .8, .9, [3,4]);
+      path([[.43,.5],[.86,.5]], red, .92, 1.2);
+      dot([probe,.5], red, 3.2);
+      tag("Z", 0, .02, ink, "left");
+      tag("LVD", 1, .02, red, "right");
+    } else if (key === "note-06") {
+      const probe = .55 + .29 * phase;
+      const gap = x => .28 * sin(PI * (x - .26) / .58);
+      field((x, y) => {
+        if (x < .26) {
+          const r = hypot((x - .135) / .125, (y - .5) / .255);
+          return bell((r - 1) / .31) * (.76 + .21 * cos(13 * y - t));
+        }
+        if (x > .84) return -.95 * bell(hypot((x - .91) / .07, (y - .5) / .14));
+        const d = abs(y - .5);
+        return (d < gap(x) / 2 ? -1 : 1) * bell(min(d, abs(d - gap(x))) / .063);
+      });
+      dot([probe, .5 - gap(probe)], red, 3.2);
+      tag("c", .135, .5, ink, "center");
+      tag("FP TE HD", 0, .02, ink, "left");
+      tag("FA CA CE", 1, .02, red, "right");
+      tag("test", 1, .98, muted, "right");
     }
   }
 
@@ -580,8 +699,9 @@
     phaseOffset = Number(e.target.value) * tau / 46;
     kick();
   });
-  let visible = new Set();
-  let observer, frame = 0, last = 0;
+  const visible = new Set();
+  let observed = [], frame = 0, last = 0;
+  let resizeTimer;
 
   function drawAll(t) {
     for (const c of visible) paintThumb(c, t);
@@ -603,33 +723,32 @@
     if (!reduced.matches && visible.size && !document.hidden) frame = requestAnimationFrame(tick);
   }
 
+  const observer = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (isIntersecting) visible.add(target);
+      else visible.delete(target);
+    }
+    kick();
+  }, { rootMargin: "200px" });
+
   function bind() {
-    if (observer) observer.disconnect();
-    visible.clear();
     const list = [...document.querySelectorAll(".home-thumb-canvas, .catalog-canvas")];
-    if (!list.length) return;
-    observer = new IntersectionObserver(entries => {
-      for (const e of entries) {
-        if (e.isIntersecting) {
-          visible.add(e.target);
-          paintThumb(e.target, reduced.matches ? 0 : performance.now() / 1000);
-        } else {
-          visible.delete(e.target);
-        }
-      }
-      kick();
-    }, { rootMargin: "120px" });
-    list.forEach(c => {
-      paintThumb(c, reduced.matches ? 0 : performance.now() / 1000);
-      observer.observe(c);
-    });
+    if (list.length === observed.length && list.every((c, i) => c === observed[i])) return;
+    observer.disconnect();
+    observer.takeRecords();
+    visible.clear();
+    observed = list;
+    list.forEach(c => observer.observe(c));
   }
 
   document.addEventListener("thumbsready", bind);
   document.addEventListener("themechange", kick);
   document.addEventListener("visibilitychange", kick);
   reduced.addEventListener("change", kick);
-  addEventListener("resize", kick);
-  document.fonts.ready.then(() => { bind(); kick(); });
+  addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(kick, 120);
+  });
+  document.fonts.ready.then(kick);
   bind();
 })();

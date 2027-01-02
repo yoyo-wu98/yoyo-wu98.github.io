@@ -7,8 +7,8 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath stroke='%23b8442a' stroke-width='3' d='M16 2v28M4 9l24 14M4 23L28 9'/%3E%3C/svg%3E">
   <title>Shuang (Yoyo) Wu · Mathematical Research</title>
   <meta name="description" content="Independent research in high-dimensional probability, convex geometry, minimax optimization, polynomial certificates, and information design.">
-  <script src="theme.js?v=20270103v41"></script>
-  <link rel="stylesheet" href="styles.css?v=20270103v41">
+  <script src="theme.js?v=20270103v48"></script>
+  <link rel="stylesheet" href="styles.css?v=20270103v48">
 </head>
 <body id="top">
   <canvas id="ascii-canvas" aria-hidden="true"></canvas>
@@ -16,9 +16,6 @@
     <a class="brand" href="#top">Shuang (Yoyo) Wu</a>
     <nav>
       <a href="#papers" data-i18n="papers">Papers</a>
-      <a href="#nonconvex" data-i18n="nonconvexNav">Nonconvex optimization</a>
-      <a href="#frontier" data-i18n="frontierNav">Quantization and spectra</a>
-      <a href="#atg-theory">ATG</a>
       <a href="#tools" data-i18n="toolsNav">Tools</a>
       <a href="#short-papers" data-i18n="shortNav">Short papers</a>
       <a href="#notes" data-i18n="notes">Notes</a>
@@ -37,7 +34,7 @@
         <p class="hero-email"><a href="mailto:wushuang.nji@gmail.com">wushuang.nji@gmail.com</a></p>
         <div class="actions">
           <a class="down" href="#papers" data-i18n="read">View papers</a>
-          <a class="down" href="#tools" data-i18n="openTools">Tools &amp; Engines</a>
+          <a class="down" href="#tools" data-i18n="openTools">Engineering tools</a>
         </div>
       </div>
       <div class="plate">
@@ -49,12 +46,11 @@
     </section>
     <div class="reading">
       <section id="papers">
-        <h2 data-i18n="core">Monographs</h2>
-        <ol id="paper-list"></ol>
-      </section>
-      <section id="nonconvex">
-        <h2 data-i18n="nonconvex">Nonconvex optimization and adaptive geometry (d ≥ 7 and related cases, M01, N01–N07)</h2>
-        <ol id="nonconvex-list"></ol>
+        <h2 id="papers-heading" data-i18n="papers">Papers</h2>
+        <div id="paper-tabs" role="tablist" aria-labelledby="papers-heading"></div>
+        <div id="paper-panel" role="tabpanel">
+          <ol id="paper-list"></ol>
+        </div>
       </section>
       <section id="tools">
         <h2 data-i18n="engines">Engineering tools</h2>
@@ -63,29 +59,14 @@
         <details id="setup-guide">
           <summary data-i18n="setup">Install all 15 CPU packages (Python 3.11+) and view the original CPU charts</summary>
           <div id="installer"></div>
-          <figure class="tool-overview-fig">
-            <a class="chart-link" href="assets/charts/engines_overview.svg" target="_blank" rel="noopener">
-              <img src="assets/charts/engines_overview.svg" width="1040" height="620" alt="CPU results, baselines and limits for each tool" loading="lazy">
-            </a>
+          <figure class="tool-overview-fig" id="overview-figure">
+            <a href="assets/charts/engines_overview.svg" target="_blank" rel="noopener" data-i18n="overviewLink">Open the CPU benchmark chart ↗</a>
             <figcaption data-i18n="overviewCaption"></figcaption>
           </figure>
         </details>
         <div id="m4-benchmarks"></div>
         <ol id="engine-list"></ol>
-      </section>
-      <section id="frontier">
-        <h2 data-i18n="frontier">Quantization, Attention &amp; Spectral Theory</h2>
-        <ol id="frontier-list"></ol>
-      </section>
-      <section id="atg-theory">
-        <h2 data-i18n="theory">Arithmetic Tensor Geometry: Theory</h2>
-        <a class="series-link down" href="#atg-applied" data-i18n="seeApplied">Applied &amp; Systems</a>
-        <ol id="theory-list"></ol>
-      </section>
-      <section id="atg-applied">
-        <h2 data-i18n="applied">Arithmetic Tensor Geometry: Applied &amp; Systems</h2>
-        <a class="series-link" href="#atg-theory" data-i18n="seeTheory">Theory ↑</a>
-        <ol id="applied-list"></ol>
+        <ol id="utility-list"></ol>
       </section>
       <section id="short-papers">
         <h2 data-i18n="shortPapers">Short Papers</h2>
@@ -102,11 +83,11 @@
       </footer>
     </div>
   </main>
-  <script src="papers-data.js?v=20270103v41"></script>
-  <script src="release.js?v=20270103v41"></script>
-  <script src="app.js?v=20270103v41"></script>
-  <script src="short-plates.js?v=20270103v41"></script>
-  <script src="home-thumbs.js?v=20270103v41"></script>
-  <script src="ascii-field.js?v=20270103v41"></script>
+  <script src="papers-data.js?v=20270103v48"></script>
+  <script src="release.js?v=20270103v48"></script>
+  <script src="app.js?v=20270103v48"></script>
+  <script src="short-plates.js?v=20270103v48"></script>
+  <script src="home-thumbs.js?v=20270103v48"></script>
+  <script src="ascii-field.js?v=20270103v48"></script>
 </body>
 </html>

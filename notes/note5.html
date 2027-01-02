@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Shuang (Yoyo) Wu · Bank of China">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath stroke='%23b8442a' stroke-width='3' d='M16 2v28M4 9l24 14M4 23L28 9'/%3E%3C/svg%3E">
+  <meta name="date" content="2026-12-31">
+  <title>冻结权重下的读与写：潜空间编程、拉盖尔几何地图与四元能力边界 · Shuang (Yoyo) Wu</title>
+  <link rel="stylesheet" href="../styles.css?v=20261231v46">
+  <script src="../theme.js?v=20261231v46"></script>
+  <link rel="stylesheet" href="note-page.css?v=20261231v46">
+</head>
+<body>
+  <canvas id="note-bg-canvas" aria-hidden="true"></canvas>
+  <header class="bar">
+    <a class="brand" href="../">Shuang (Yoyo) Wu</a>
+    <nav>
+      <a href="../#papers" data-i18n="papers">Papers</a>
+      <a href="../#tools" data-i18n="toolsNav">Tools</a>
+      <a href="../#short-papers" data-i18n="shortNav">Short</a>
+      <a href="../#notes" data-i18n="notes">Notes</a>
+      <button id="lang-toggle">EN</button>
+      <button id="theme-toggle"></button>
+    </nav>
+  </header>
+  <div class="reading-grid">
+    <aside class="live-toc" aria-label="Contents"></aside>
+  <main class="note-shell">
+    <p class="meta affiliation">吴双（Shuang (Yoyo) Wu） · 中国银行</p>
+    <article class="note-article" lang="zh-CN">
+      <h1>冻结权重下的读与写：潜空间编程、拉盖尔几何地图与四元能力边界</h1>
+<figure class="note-hero">
+  <canvas data-ascii-figure="note5-hero" aria-hidden="true"></canvas>
+  <figcaption>权重冻结时的两条路径。左侧，程序根据输出反馈反复修改潜变量 $Z$。右侧，把一个隐藏状态沿单词元路径送到输出层，读出它落在哪个拉盖尔单元。两图中的 $Z$ 泛指中间表征。</figcaption>
+</figure>
+<blockquote>
+<p><strong>写作边界</strong>：截至 2026 年底，可以把两项工作放在同一坐标系下考察。卡内基梅隆大学（CMU）的<a href="https://latent-space-programming.github.io/">潜空间编程（Latent Space Programming，LSP）</a>研究怎样写入中间表征。Ma 和 Wolfinger 的<a href="https://arxiv.org/abs/2607.10578">拉盖尔几何与几何透镜（Geometric Lens，arXiv:2607.10578）</a>研究能从表征中读出什么。下文固定目标模型的权重及其比特预算 $B_{\text{param}}$，区分两项工作已有的证据和读写结合后仍待检验的设想。视频潜变量与语言模型隐藏状态并不共用一张决策地图。</p>
+</blockquote>
+<hr>
+<h2>一、冻结权重推理态的“写”：潜空间编程与四元能力边界的实证</h2>
+<p>镜头绕着滑板运动员转动，背景随之移动，运动员的姿势应当保持不变。怎样把这两项要求交给视频模型？在 CMU 的<a href="https://latent-space-programming.github.io/#how-it-works">演示</a>中，语言模型写了一段程序，直接搬运编码器里的背景特征。后来运动员手的上方出现一个杂点。在涉及的三帧里，程序只改动了 154,560 个潜变量位置中的 290 个，就去掉了这个杂点。</p>
+<p>经典缩放律研究参数规模、训练数据量与计算量对损失的影响。推理时还可以问：参数量不变，增加一段程序会怎样？<a href="https://rikiyat.github.io/blog/weight-space-programming/">MIT 的权重空间编程</a>直接读写权重。LSP 保留原权重，只改变当前生成过程。用<a href="note3.html">笔记 03</a>的记号，四元能力边界猜想中的表达约束为</p>
+<p>$$H_\varepsilon(\mathcal{F}) \le I_{\text{prior}}(K_{\text{code}}) + \Phi(B_{\text{param}}, T_{\text{comp}}).$$</p>
+<p>左侧表示在精度 $\varepsilon$ 下区分任务族所需的信息量。右侧分别计入代码携带的先验和权重与测试时计算共同提供的表达能力。第四项资源是数据质量 $Q_{\text{data}}$，它影响哪些规律能从观测中辨认出来，未在这条表达约束中单列。</p>
+<p>在视频管线里，语言模型可以在变分自编码器（VAE）中移动特征，在扩散 Transformer（DiT）去噪时修改 $Z$，也可以给选定位置的注意力分数加偏置。项目列出<a href="https://latent-space-programming.github.io/#skill-library">七类操作</a>：特征搬运、局部去噪、注意力引导、潜变量细化、场景记忆、样本复用和运动规划。程序执行后，语言模型查看生成结果，再据此改写程序。</p>
+<p>在<a href="https://latent-space-programming.github.io/#physics">Physics-IQ Verified 图生视频（I2V）评测</a>中，执行与视觉反馈最多循环 5 轮。冻结的 MiniMax-H3 得分为 39.8%，由 Sol 6.2 编程时为 61.1%，由 Astra 6.3 编程时为 64.9%。后一组提高了 25.1 个百分点。换一个任务，改善的指标和未改善的指标可以同时出现。</p>
+<ul>
+<li><strong>蛋白构象。</strong>固定序列、随机种子和权重，<a href="https://latent-space-programming.github.io/#protein-folding">ESMFold2 的 CD73 预测</a>在引导至开放态时，与开放态参照的 TM-score 从 0.620 升至 0.882。引导至闭合态时，相对闭合态参照却从 0.921 降至 0.911。这个分数衡量结构相似度。</li>
+<li><strong>细胞成像。</strong>在 100 个测试视野上，<a href="https://latent-space-programming.github.io/#microscopy">CELL-Diff3D</a> 的细胞核掩膜 mAP 为 0.611。同等推理预算下，只接触输入输出的外部程序得到 0.676，LSP 得到 0.707。细节相关性则相反，外部程序为 0.315，高于 LSP 的 0.295。</li>
+<li><strong>机器人策略。</strong>在 400 组配对仿真中，<a href="https://latent-space-programming.github.io/#policy">GR00T N1.6</a> 把杯子放进抽屉并关好抽屉的成功次数从 22 次增至 57 次，仍有 343 次未完成。</li>
+</ul>
+<p>这些结果表明，在给定的生成模型上，紧凑代码先验 $K_{\text{code}}$ 和额外计算 $T_{\text{comp}}$ 可以扩展可完成的任务范围。编程模型本身也带有先验，反复执行也有成本。这些对照没有分离两者的贡献，因而不能据此估计资源间的兑换比例或证明上述不等式。</p>
+<p>还有三处边界。第一，改动位置少，不能保证输出变化小。仍缺少一套显式的几何坐标系，用来界定局部编辑对非目标区域的扰动上界。第二，物理评测的 5 轮是预算上限，未说明何时值得再运行一轮。第三，视觉自审会漏判。<a href="https://latent-space-programming.github.io/#limitations">绘画示例</a>中，笔尖还没到，屋顶右侧的线条已经出现，需由人指出。与<a href="note1.html">笔记 01</a>、<a href="note4.html">笔记 04</a>讨论的情形一样，生成者与评分者可能忽略同一条约束。</p>
+<hr>
+<h2>二、冻结权重推理态的“读”：拉盖尔几何与静态树-跨词元搬运分解</h2>
+<p>给语言模型加上一句与问题无关的设定：“马赛和里昂互换了名字。”再问卢浮宫在哪座城市。如果末层首选里昂，能否判断模型在前面的层里从未给过巴黎这个答案？先要说明怎样从中间层读出一个词元。</p>
+<p>设输出投影（unembedding）接收的向量为 $h$，词元 $j$ 的分数为 $W_j^\top h+b_j$。把输出空间中的任意点记为 $z$。按<a href="https://arxiv.org/html/2607.10578v1#S4.SS1">原文第 4.1 节</a>，给每个词元指定站点和权重：</p>
+<p>$$c_j = \frac{1}{2}W_j,\qquad \nu_j = b_j + \frac{1}{4}\|W_j\|_2^2.$$</p>
+<p>将站点 $j$ 的幂距离记作 $P_j(z)$。展开平方项，得到 $\|z-c_j\|_2^2-\nu_j=\|z\|_2^2-W_j^\top z-b_j$。第一项对所有词元相同。在 $z=h$ 处选最高分，等价于在拉盖尔图（Laguerre-Voronoi Diagram，LVD，也称 Power Diagram）中找最小幂距离：</p>
+<p>$$\mathcal{R}(z) = \arg\min_j \bigl(\|z - c_j\|_2^2 - \nu_j\bigr).$$</p>
+<p>这一步是恒等变换。两个站点 $i,j$ 的等幂超平面满足</p>
+<p>$$2(c_j-c_i)^\top z = \|c_j\|^2-\|c_i\|^2-(\nu_j-\nu_i).$$</p>
+<p>只有这两项同时优于其余候选的部分才是公共决策边界。如果当前点紧贴边界，一个很小的位移就可能改变首选词元。</p>
+<p>再看<a href="https://arxiv.org/html/2607.10578v1#S4.E16">多词元前向计算</a>。这里 $i$ 改指序列位置，按行向量记第 $\ell$ 层的注意力输入，省略偏置并把归一化计入输入。若只允许当前位置关注自身，注意力权重为 1，输出为 $h_i^{(\ell)} W^{V(\ell)} W^{O(\ell)}$。它和残差连接、分段线性的多层感知机（MLP）一起构成单词元的静态路径。按终点单元归并这些路径，就得到静态树。</p>
+<p>多词元注意力的实际输出记作 $\Delta\text{attn}_i^{(\ell)}$。与只看自身相比，多出的搬运位移为</p>
+<p>$$\Delta = \Delta\text{attn}_i^{(\ell)} - h_i^{(\ell)} W^{V(\ell)} W^{O(\ell)}.$$</p>
+<figure class="note-fig">
+  <canvas data-ascii-figure="note5-fig1" aria-hidden="true"></canvas>
+  <figcaption>静态树与跨词元搬运。左侧分支表示单词元路径。把两条路径的终点画在同一输出平面上，红箭头表示 $\Delta$ 经后续层传播产生的位移。越过虚线后，首选词元由 $i$ 变为 $j$。</figcaption>
+</figure>
+<p>Geometric Lens 从选定层的隐藏状态另开一条读出路径，保留已经写入的上下文，在后续各层令 $\Delta=0$，沿静态树一直算到输出单元。它无需训练探针，也有别于直接把中间向量交给输出头。</p>
+<p>在卢浮宫的<a href="https://arxiv.org/html/2607.10578v1#S5.F7">干扰示例</a>中，中层读出的首选曾是 <code>_Paris</code>，原路径末层贪心输出却是 <code>_Lyon</code>。论文<a href="https://arxiv.org/html/2607.10578v1#S5.T3">表 3</a>统一在第 20 层读出。Phi-2 在 Paris 组的 100 条提示中读对 56 条，末层贪心为 0 条，Logit Lens 为 5 条，Patchscopes 为 55 条。在 Gemma-2-9B 的 London 组，几何透镜只读对 6 条，末层贪心读对 3 条。</p>
+<ol>
+<li><strong>读出与因果。</strong>置零发生在读出分支。它说明移去后续跨词元信息会读到什么，尚未验证在原生成路径中只阻尼某一层的 $\Delta$ 能否纠错。</li>
+<li><strong>选层。</strong>不同深度的模型共用第 20 层，无法保证处在同一推理阶段。要按样本选层，还缺少判断何时停止读取的依据。</li>
+<li><strong>支配与包含。</strong>原文<a href="https://arxiv.org/html/2607.10578v1#S4.E10">式 10 与定理 4.4</a>把有向超球支配与单元包含联系起来。将支配分数记作 $D=\text{Domination}(j\to j')$，则
+<p>$$D = \nu_j-\nu_{j'}-\|c_j-c_{j'}\|^2.$$</p>
+$D>0$ 只说明在 $c_{j'}$ 处，$j$ 比 $j'$ 的幂距离小。它不能推出整个单元包含。取一维站点 0 和 1，权重分别为 2 和 0。支配分数为 1，分界点却在 $3/2$，两个非空单元各占一侧。按唯一胜者定义的单元彼此不交，闭单元可以共享边界。
+<p>扣除随机背景分数后，层级识别准确率也随类别变化。<a href="https://arxiv.org/html/2607.10578v1#S5.T2">表 2</a>中 Pythia-70M 在 Animal 上为 92.45%，随机基线为 54.02%；在 Cognition 上为 45.20%，低于随机基线 53.84%。<a href="https://arxiv.org/html/2607.10578v1#A1.T5">附表 5</a>中 Gemma-2-2B 在 Animal 上为 56.67%，也低于随机基线 57.92%。这是层级识别，与城市问答的读出准确率分属两项实验。</p></li>
+<li><strong>近似误差。</strong>对 GELU、SwiGLU 等非线性模块，分段线性描述依赖给定数据集上的 $\epsilon$ 有效近似。即使各词元的分数误差都不超过 $\epsilon$，当头两名相差不超过 $2\epsilon$ 时，仍不能排除排名翻转。</li>
+</ol>
+<hr>
+<h2>三、读写闭环的三个交汇点：因果阻尼、停时调度与四比特量化诊断</h2>
+<p><strong>一、只阻尼可能越界的分量。</strong>假设外部证据已经确认事实词元 $i$，干扰词元为 $j$。等幂面的法向量是 $n_{ij}=2(c_j-c_i)$。设搬运前 $i$ 领先 $j$ 的分数为 $m&gt;0$，搬运引起的输出空间位移为 $d$。两者交换次序的条件是 $n_{ij}^\top d&gt;m$。</p>
+<p>可以借用本站 <a href="../papers/a04.html">A04 <code>geom_stabilizer</code></a> 在拐点以下不改变输入的做法。设 $n=n_{ij}$ 非零，要让 $i$ 的分数不低于 $j$，欧氏距离下改动最小的位移是</p>
+<p>$$d_* = d - \frac{\max(0,n^\top d-m)}{\|n\|^2} n.$$</p>
+<p>未越界时保留原位移，越界时仅削去法向超出的部分，切向分量不动。投影到边界只能保证两者打平，不能保证 $i$ 在整个词表中胜出。若要在第 $\ell$ 层直接修改 $\Delta^{(\ell)}$，需用后续映射的雅可比矩阵 $J_\ell$ 把方向拉回到 $J_\ell^\top n_{ij}$。这只给出局部近似。检验时应在原路径重跑，同时记录干扰题改对率和无干扰题改错率，并与等范数的随机方向干预比较。</p>
+<p><strong>二、按剩余预算决定再读一层还是再改一轮。</strong>参照 <a href="../papers/a03.html">A03 <code>lambert_rlvr</code></a> 的有限预算停时思路，在留出样本上估计继续计算能减少多少损失。对几何透镜，逐层记录首选词元是否稳定、与最近竞争者的裕度多大，并计入每次跑完剩余网络的成本。对 LSP，逐轮核验目标误差和应保持不变的区域。预期减少的损失不足以抵偿下一步成本时停止；若仍不符合约束，就报告未通过。比较时统一总预算，分别以固定读第 20 层和最多编辑 5 轮为基线。</p>
+<p><strong>三、分开诊断四比特量化误差。</strong>本站 <a href="../papers/a06.html">A06 <code>tri_quant</code></a> 在 12 篇 WikiText-2 文章上做了投影替换实验。直接四比特舍入的 Qwen2.5-0.5B 困惑度为 18.16。只换入联合平衡后量化的 $W_V$ 与 $W_O$，困惑度升至 5528.22；只换入 $W_Q$ 与 $W_K$，困惑度为 18.11。这是稠密 CPU 模拟的解码结果。</p>
+<figure class="note-fig">
+  <canvas data-ascii-figure="note5-fig2" aria-hidden="true"></canvas>
+  <figcaption>同一层输入下的两种误差路径。左侧，值与输出投影的舍入会改变静态树骨架，虚线标出原路径。右侧，查询与键投影保留骨架，改变跨词元搬运 $\Delta$。图中偏移量为示意，未按困惑度缩放。</figcaption>
+</figure>
+<p>在只关注自身的路径上，注意力分配恒为 1。此时 $W_V W_O$ 决定每层写入残差流的值，舍入误差既能扭曲静态树骨架，也能影响搬运项。查询与键决定注意力分数，固定该层输入时，$W_Q W_K^\top$ 的变化只通过跨词元搬运起作用。传到下一层后，两类误差都可能继续累积。</p>
+<p>这给出一个可检验的解释：值与输出投影的误差可能使基准轨迹连续偏移，导致多层读出的 LVD 单元翻转。A06 测到了困惑度差异，未直接测量翻转。可以在相同词元前缀上逐层配对，比较两组替换前后的单词元终点、决策裕度和翻转率。若两组翻转率相近，仅靠单元翻转就难以解释困惑度差异。</p>
+<hr>
+<h2>四、结语：带坐标系的推理态控制</h2>
+<p>冻结权重后，潜空间编程给出了若干任务上已达到的成绩，离能力上限还有多远仍不清楚。拉盖尔几何为线性输出头给出一套免训练的决策坐标。要把经验试探变成可验证的推理态控制，每次写入还要回答三个问题：哪条边界被跨过，哪些不变量由外部核验，何时应当停止。不同量化方案下的配对轨迹可以用来检验这套解释的边界。</p>
+    </article>
+    <footer><a rel="prev" href="note4.html"></a><a rel="next" href="note6.html"></a></footer>
+  </main>
+  </div>
+  <script defer src="../assets/katex/katex.min.js?v=20261231v46"></script>
+  <script defer src="../assets/katex/auto-render.min.js?v=20261231v46" onload="renderMathInElement(document.querySelector('article'), {output: 'mathml', delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+  <script src="../papers-data.js?v=20261231v46"></script>
+  <script src="../app.js?v=20261231v46"></script>
+  <script src="note-ascii.js?v=20261231v46"></script>
+  <script defer src="../live-toc.js?v=20261231v46"></script>
+</body>
+</html>

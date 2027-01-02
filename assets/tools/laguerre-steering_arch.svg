@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="360" viewBox="0 0 960 360" role="img" aria-labelledby="title">
+<title id="title">laguerre-steering: Correcting a single boundary crossing</title>
+<style>@font-face{font-family:Plate;src:url(data:font/woff2;base64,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)} text{font-family:Plate}</style>
+<rect width="960" height="360" fill="#f8f7f4"/>
+<path d="M30 70H930M30 291H930" stroke="#e4e2dc"/>
+<path d="M30 70H84" stroke="#b8442a" stroke-width="3"/>
+<text x="30" y="52" font-size="30" fill="#141517">Correcting a single boundary crossing</text>
+<text x="930" y="50" font-size="19" fill="#b8442a" text-anchor="end">laguerre-steering</text>
+<rect x="30" y="88" width="204" height="182" fill="#f8f7f4" stroke="#c9c7c1"/>
+<path transform="translate(183 105)" d="M2 1H34V23H2ZM13 1V23M23 1V23M2 12H34" stroke="#5d6169" stroke-width="1.8" fill="none"/>
+<text x="44" y="123" font-size="18" fill="#5d6169">01</text>
+<text x="44" y="166" font-size="21" fill="#141517">Geometry</text>
+<text x="44" y="199" font-size="16" fill="#5d6169">Logits to power cells</text>
+<text x="44" y="222" font-size="16" fill="#5d6169">Resolve ties by index</text>
+<text x="44" y="245" font-size="16" fill="#5d6169">Track pairwise gaps</text>
+<path d="M238 179h19m-6 -5l6 5 -6 5" stroke="#5d6169" fill="none"/>
+<rect x="262" y="88" width="204" height="182" fill="#f8f7f4" stroke="#c9c7c1"/>
+<path transform="translate(415 105)" d="M0 22H9V16H18V9H27V2H36" stroke="#5d6169" stroke-width="1.8" fill="none"/>
+<text x="276" y="123" font-size="18" fill="#5d6169">02</text>
+<text x="276" y="166" font-size="21" fill="#141517">Layer cut</text>
+<text x="276" y="199" font-size="16" fill="#5d6169">Read self-only suffixes</text>
+<text x="276" y="222" font-size="16" fill="#5d6169">Look for a supported</text>
+<text x="276" y="245" font-size="16" fill="#5d6169">reversal</text>
+<path d="M470 179h19m-6 -5l6 5 -6 5" stroke="#5d6169" fill="none"/>
+<rect x="494" y="88" width="204" height="182" fill="#f7eae4" stroke="#b8442a"/>
+<path transform="translate(647 105)" d="M30 2L3 12L30 22M3 12H35M20 6Q24 12 20 18" stroke="#b8442a" stroke-width="1.8" fill="none"/>
+<text x="508" y="123" font-size="18" fill="#b8442a">03</text>
+<text x="508" y="166" font-size="21" fill="#b8442a">Projection</text>
+<text x="508" y="199" font-size="16" fill="#5d6169">Gate by jump size</text>
+<text x="508" y="222" font-size="16" fill="#5d6169">Minimum correction</text>
+<text x="508" y="245" font-size="16" fill="#5d6169">for one half-space</text>
+<path d="M702 179h19m-6 -5l6 5 -6 5" stroke="#5d6169" fill="none"/>
+<rect x="726" y="88" width="204" height="182" fill="#f8f7f4" stroke="#c9c7c1"/>
+<path transform="translate(879 105)" d="M27 7A10 10 0 1 0 28 15M28 0V8H20" stroke="#5d6169" stroke-width="1.8" fill="none"/>
+<text x="740" y="123" font-size="18" fill="#5d6169">04</text>
+<text x="740" y="166" font-size="21" fill="#141517">Replay</text>
+<text x="740" y="199" font-size="16" fill="#5d6169">Check buffer and winner</text>
+<text x="740" y="222" font-size="16" fill="#5d6169">Revert rejected edits</text>
+<text x="740" y="245" font-size="16" fill="#5d6169">to the original output</text>
+<text x="30" y="328" font-size="18" fill="#5d6169">U03   /   Synthetic prompts · 20 paired seeds</text>
+</svg>

@@ -1,4 +1,4 @@
-// Shared by the index and the eleven companion pages. Only copies, never executes.
+// Shared by the index, tool pages and companion papers. Only copies, never executes.
 (() => {
   const script = "curl -fsSL https://raw.githubusercontent.com/yoyo-wu98/mathematical-monographs/main/wheels/install_all.sh | bash";
   const guide = "https://github.com/yoyo-wu98/mathematical-monographs/blob/main/wheels/README.md";
@@ -75,29 +75,107 @@
   }
 
   function badge(e, zh) {
+    if (e.badge_en) return `<span class="tier-label">${escape(zh ? e.badge_zh : e.badge_en)}</span>`;
     const short = ["", "Improvement on a tested task", "Research prototype", "Diagnostic tool"];
     return `<span class="tier-label" title="${escape(zh ? e.tier_zh : e.tier_en)}">Tier ${e.tier} · ${zh ? e.tier_zh : short[e.tier]}</span>`;
   }
 
-  function summary(e, zh) {
-    const fields = [
-      ["replaces", "Comparison", "对照方法"],
-      ["what_changed", "What changed", "改动"],
-      ["tangible_gain", "Results", "实测结果"],
-      ["gap", "Limitations", "局限"]
-    ];
-    return `<dl class="engineering-summary">${fields.map(([key, en, cn]) =>
-      `<div><dt>${zh ? cn : en}</dt><dd>${escape(e[key + (zh ? "_zh" : "_en")])}</dd></div>`).join("")}</dl>`;
+  const engineFields = [
+    ["replaces", "Comparison", "对照方法"],
+    ["what_changed", "What changed", "改动"],
+    ["tangible_gain", "Results", "实测结果"],
+    ["gap", "Limitations", "局限"]
+  ];
+
+  function summary(e, zh, fields = engineFields, className = "engineering-summary") {
+    return `<dl class="${className}">${fields.map(([key, en, cn, format = escape]) =>
+      `<div><dt>${zh ? cn : en}</dt><dd>${format(e[key + (zh ? "_zh" : "_en")])}</dd></div>`).join("")}</dl>`;
   }
 
-  function trackE(e, zh, onPaper) {
+  function toolHead(item, zh, { href, mark, standalone } = {}) {
+    const tag = standalone ? "h1" : "h3";
+    const icon = mark ? `<img class="utility-mark" src="${escape(mark)}" width="20" height="20" alt=""> ` : "";
+    const name = `${icon}${escape(item.package)}${href && item.mlx ? " + bw_mlx" : ""} <span>v${escape(item.version)}</span>`;
+    return `<div class="engine-head">
+      <div class="engine-name">
+        <span class="meta">${item.id}</span>
+        <${tag}>${href ? `<a href="${href}">${name}</a>` : name}</${tag}>
+      </div>
+      ${badge(item, zh)}
+    </div>`;
+  }
+
+  function engineCard(e, zh) {
+    const tr = (en, cn) => zh ? cn : en;
+    const slug = e.id.toLowerCase();
+    const href = `tools/${slug}.html`;
+    // F01 leads with the hardware result; its per-format breakdown stays on the tool page.
+    const fields = [
+      ["replaces", "What it does", "做了什么"],
+      ["what_changed", "Innovation", "核心创新"],
+      ["tangible_gain", "Measured gain", "优化效果", value => escape(e.mlx ? value.split("\n", 1)[0] : value)]
+    ];
+    return `<article class="engine tool-card">
+      ${toolHead(e, zh, { href })}
+      ${summary(e, zh, fields, "paper-brief")}
+      <div class="actions">
+        <a class="tool-open" href="${href}">${tr("Details &amp; benchmarks →", "查看详情与实测 →")}</a>
+        <a href="papers/${slug}.html">${tr("Paper", "论文")}</a>
+        <a class="external" href="${escape(e.repo)}">${tr("GitHub Source", "GitHub 源码")}</a>
+      </div>
+    </article>`;
+  }
+
+  const flags = text => escape(text).replace(/--[a-z-]+/g, "<code>$&</code>");
+  function utilityFields(u) {
+    const coverage = ["coverage", "What it does", "做了什么"];
+    const limits = ["limits", "Scope &amp; limits", "适用范围与局限", flags];
+    return u.pdf ? [
+      coverage,
+      ["method", "Method", "方法"],
+      ["results", "Test results", "测试结果"],
+      ["controls", "Controls", "对照检验"],
+      limits
+    ] : [
+      coverage,
+      ["review", "MCP App", "MCP 应用"],
+      ["interfaces", "Status bar", "状态栏"],
+      ["setup", "Integration", "工具接入", flags],
+      limits
+    ];
+  }
+
+  function utilityLinks(u, zh, prefix = "") {
+    const link = (url, label) => `<a class="external" href="${escape(url)}">${label}</a>`;
+    return [
+      u.release && link(u.release, (zh ? "下载 " : "GitHub Release ") + "v" + escape(u.version)),
+      u.pdf && link(prefix + u.pdf, zh ? "论文 PDF" : "Paper PDF"),
+      link(u.repo, zh ? "GitHub 源码" : "GitHub Source"),
+      u.pr && link(u.pr, zh ? "上游仓库" : "Upstream Repo")
+    ].filter(Boolean).join("");
+  }
+
+  function utilityCard(u, zh) {
+    const href = `tools/${u.slug}.html`;
+    return `<article class="engine tool-card utility-card" id="${u.slug}">
+      ${toolHead(u, zh, { href })}
+      <p class="utility-tagline">${escape(zh ? u.tagline_zh : u.tagline_en)}</p>
+      ${summary(u, zh, utilityFields(u).slice(0, 3), "paper-brief")}
+      <div class="actions">
+        <a class="tool-open" href="${href}">${zh ? "演示与用法 →" : "Demo &amp; usage →"}</a>
+        ${utilityLinks(u, zh)}
+      </div>
+    </article>`;
+  }
+
+  function trackE(e, zh, prefix) {
     const tr = (en, cn) => zh ? cn : en;
     const read = key => escape(e[key + (zh ? "_zh" : "_en")]);
-    const path = (onPaper ? "../" : "") + e.llm_3b_chart;
+    const path = prefix + e.llm_3b_chart;
     const tables = e.llm_table.map(({ size, format, rows }) => {
-      const columns = [tr("Method", "方法"), tr("Mean accuracy ↑", "平均准确率 ↑"), tr("Difference from BF16 (points)", "相对 BF16（百分点）"), tr("WT2 PPL ↓", "WT2 困惑度 ↓"), tr("PY PPL ↓", "PY 困惑度 ↓"), tr("Calibration (s)", "校准（秒）")];
+      const columns = [tr("Method", "方案"), tr("Avg ↑", "平均 ↑"), tr("Δ vs BF16 (pp)", "较 BF16 (百分点)"), "WT2 ↓", "PY ↓", tr("Cal (s)", "校准 (秒)")];
       const bf16Avg = Number(rows[0][1]);
-      // BF16 is the uncompressed 16-bit reference. Mark the best 4-bit result per quality column.
+      // BF16 is the uncompressed 16-bit reference ceiling. Mark the best 4-bit result per quality column.
       const best = [0, 1, 2].map(i => {
         const col = rows.slice(1).map(row => Number(row[i + 1]));
         return i === 0 ? Math.max(...col) : Math.min(...col);
@@ -130,20 +208,20 @@
         <tbody>${body}</tbody></table>`;
     }).join("");
     const why4bit = `<div class="bf16-note">
-      <p><strong>${tr("4-bit memory, speed and accuracy", "4 位量化的内存、速度和准确率")}</strong> ${tr(
-        "In native M4 Pro tests, the uncompressed 16-bit BF16 reference used 6.19 GB at 18.27 tok/s. BF16 used 3.1–3.6× the peak memory of the 4-bit runs. The reported 1.73–2.15× decoding range comes from separate measurements, not QDQ. In 3B MXFP4 QDQ, five-task accuracy differed from BF16 by −4.77 points for QuaRot and −1.51 points for cs_diag. The gap was 68% smaller with cs_diag.",
-        "M4 Pro 原生测试中，未压缩的 16 位 BF16 占用 6.19 GB，解码速度为 18.27 tok/s。BF16 峰值内存是 4 位方案的 3.1–3.6 倍。报告的 1.73–2.15 倍解码速度来自独立测试。3B MXFP4 QDQ 中，QuaRot 和 cs_diag 的五项平均准确率与 BF16 分别相差 −4.77 和 −1.51 个百分点。cs_diag 的差距小 68%。"
+      <p><strong>${tr("Why 4-bit when BF16 is highest?", "为什么表里 BF16 最高还要用 4 位？")}</strong> ${tr(
+        "4-bit weights take less space. This replay measures the accuracy trade-off, not decoding speed. On 3B MXFP4, cs_diag reduced the gap to BF16 from QuaRot’s 4.77 percentage points to 1.51 points (68.3% smaller).",
+        "4 位权重更省空间。这次回放测的是压缩后损失了多少准确率，不测生成速度。3B MXFP4 上，cs_diag 把与 BF16 的差距从 QuaRot 的 4.77 个百分点降到 1.51 个百分点，缩小 68.3%。"
       )}</p>
-      <p class="pareto-line"><strong>${tr("Different model sizes and memory use", "模型规模和内存用量不同")}</strong> ${tr(
-        "Reported memory: Qwen2.5-0.5B BF16 1.00 GB, Qwen2.5-3B 4-bit MXFP4 1.71 GB. In QDQ, the smaller model averaged 48.48% (WT2 13.08). On the larger model, cs_diag averaged 60.65% (+12.17 points; WT2 9.12). The WT2 score of 9.07 was for bw_dkron.",
-        "报告的内存用量：Qwen2.5-0.5B BF16 为 1.00 GB，Qwen2.5-3B 4 位 MXFP4 为 1.71 GB。QDQ 中，小模型均分为 48.48%（WT2 13.08）。大模型用 cs_diag 时均分为 60.65%（+12.17 个百分点，WT2 9.12）。WT2 9.07 来自 bw_dkron。"
+      <p class="pareto-line"><strong>${tr("Model size matters:", "换个模型大小再看：")}</strong> ${tr(
+        "Uncompressed 0.5B scored 48.48% (WT2 13.08). The 4-bit 3B model with cs_diag scored 60.65% (12.17 points higher, WT2 9.12). With bw_dkron it scored 59.51% but had slightly better WT2 perplexity (9.07).",
+        "未压缩的 0.5B 准确率为 48.48%（WT2 为 13.08）。压到 4 位的 3B 用 cs_diag 得到 60.65%（高 12.17 个百分点，WT2 为 9.12）；换用 bw_dkron，准确率为 59.51%，但 WT2 困惑度略好（9.07）。"
       )}</p>
     </div>`;
     return `<div class="track-e">
       <h4>${read("track_e_title")}</h4>
       ${why4bit}
       <a class="chart-link" href="${path}" target="_blank" rel="noopener" title="${tr("Open full-size chart", "查看原图")}">
-        <img src="${path}" width="960" height="440" alt="${tr("Qwen2.5 3B and 0.5B: accuracy and perplexity with MXFP4 and NVFP4", "Qwen2.5 3B 与 0.5B 使用 MXFP4 和 NVFP4 时的准确率和困惑度")}">
+        <img src="${path}" width="960" height="440" alt="${tr("Qwen2.5 3B and 0.5B: MXFP4 and NVFP4 accuracy and perplexity", "Qwen2.5 两种规模的 MXFP4 与 NVFP4 准确率和困惑度")}">
       </a>
       <p class="track-reading">${read("reading")}</p>
       <p class="track-key">${read("protocol")}</p>
@@ -154,40 +232,40 @@
     </div>`;
   }
 
-  function mlxPanel(mlx, zh, onPaper) {
+  function mlxPanel(mlx, zh, prefix) {
     const tr = (en, cn) => zh ? cn : en;
-    const path = (onPaper ? "../" : "") + mlx.chart;
-    const nvPath = mlx.nvfp4_chart ? (onPaper ? "../" : "") + mlx.nvfp4_chart : "";
-    const mxPath = mlx.mxfp4_chart ? (onPaper ? "../" : "") + mlx.mxfp4_chart : "";
+    const path = prefix + mlx.chart;
+    const nvPath = mlx.nvfp4_chart ? prefix + mlx.nvfp4_chart : "";
+    const mxPath = mlx.mxfp4_chart ? prefix + mlx.mxfp4_chart : "";
     const repo = "https://github.com/yoyo-wu98/mathematical-monographs/tree/main/engines/bw_mlx";
     const command = `python3 -m pip install https://raw.githubusercontent.com/yoyo-wu98/mathematical-monographs/main/wheels/bw_mlx-0.3.0-py3-none-any.whl
-# NVFP4: 1.74 GB weights, Max κ = 1.0, 5.5 s build
+# Lowest 4-bit WT2 perplexity in this test: 1.74 GB NVFP4 (max κ = 1.0, 5.5 s):
 python3 -m bw_mlx quantize --model ./local-qwen --mode nvfp4 --method nvfp4_e4m3_clip --out qwen_nvfp4
-# MXFP4: 1.64 GB weights, Max κ = 1.0, 5.4 s build
+# Smallest 1.64 GB MXFP4 (Max κ = 1.0, 5.4 s):
 python3 -m bw_mlx quantize --model ./local-qwen --mode mxfp4 --method mxfp4_e8m0_clip --out qwen_mxfp4
 python3 -m bw_mlx generate --model qwen_nvfp4 --prompt "The river" --max-tokens 48`;
     const bf16Peak = Number(mlx.rows[0][3]);
     const bf16Tps = Number(mlx.rows[0][4]);
     const payoff = `<dl class="mlx-payoff">
-      <div><dt>${tr("Peak memory ratio, BF16 to 4-bit (3B)", "峰值内存比，BF16 除以 4 位方案（3B）")}</dt><dd><b>3.1×–3.6×</b><span>${tr("BF16 6.19 GB, 4-bit 1.71–2.00 GB", "BF16 6.19 GB，4 位方案 1.71–2.00 GB")}</span></dd></div>
-      <div><dt>${tr("Reported decode ratios (M4 Pro, different batches)", "解码速度比（M4 Pro，不同批次）")}</dt><dd><b>1.67×–2.15×</b><span>${tr("Table reference: 18.27 tok/s. Selected runs: 25.7–39.3 tok/s. Scaling adds 0 inference FLOPs.", "表内参照为 18.27 tok/s，部分测试为 25.7–39.3 tok/s。缩放新增推理浮点运算 0 次。")}</span></dd></div>
-      <div><dt>${tr("Reduction in the PPL gap to BF16 (3 formats)", "与 BF16 的困惑度差距缩小比例（3 种格式）")}</dt><dd><b>28%–52%</b><span>${tr("WT2, MLX default to selected method: NVFP4 15.71→14.71 (-50%), Affine 15.78→15.06 (-35%), MXFP4 17.04→16.10 (-28%).", "WT2 从 MLX 默认值变到所列方法的结果：NVFP4 15.71→14.71（-50%），Affine 15.78→15.06（-35%），MXFP4 17.04→16.10（-28%）。")}</span></dd></div>
+      <div><dt>${tr("Peak memory saved (3B)", "节省峰值内存（3B）")}</dt><dd><b>67.7%–72.4%</b><span>6.19 GB (BF16) → 1.71–2.00 GB</span></dd></div>
+      <div><dt>${tr("bw_mlx speed vs BF16", "bw_mlx 相对 BF16 的生成速度")}</dt><dd><b>1.41×–2.15×</b><span>18.27 → 25.67–39.30 tok/s</span></dd></div>
+      <div><dt>${tr("Gap to BF16 closed (WT2 & Python)", "与 BF16 的困惑度差距缩小（WT2 和 Python）")}</dt><dd><b>28.3%–52.1%</b><span>WT2: NVFP4 50.1% · Affine ≈35% · MXFP4 28.3%</span></dd></div>
     </dl>`;
     const formatNote = `<div class="bf16-note">
-      <p><strong>${tr("Compare methods within each format", "在同一格式内比较方法")}</strong> ${tr(
-        "NVFP4 (1.74 GB), Affine 4-bit (1.93 GB) and MXFP4 (1.64 GB) describe how MLX stores weights. In each format, compare Apple MLX default, SmoothQuant and bw_mlx. The selected bw_mlx method had lower WT2 and Python PPL than both baselines, but fewer tokens per second in the displayed rows. Timings come from different batches.",
-        "NVFP4（1.74 GB）、Affine 4 位（1.93 GB）和 MXFP4（1.64 GB）是 MLX 的权重存储格式。每种格式分别比较 Apple MLX 默认方法、SmoothQuant 和 bw_mlx。表中选出的 bw_mlx 方法在 WT2 和 Python 上的困惑度都低于两项基线，每秒生成的词元数也较少。计时来自不同批次。"
+      <p><strong>${tr("Compare within each format:", "在同一种格式内比较：")}</strong> ${tr(
+        "NVFP4, Affine and MXFP4 are ways to store weights. Within each format, the highlighted bw_mlx method had lower WT2 and Python perplexity than both MLX default and SmoothQuant, but generated fewer tokens per second than the default. Lower WT2 and Python scores mean better prediction.",
+        "NVFP4、Affine 和 MXFP4 是存储权重的三种格式。每种格式下，高亮标注的 bw_mlx 方法在文本和代码上的困惑度都低于 MLX 默认打包和 SmoothQuant，但每秒生成的词元少于默认打包。WT2 和 Python 两列越低越好。"
       )}</p>
     </div>`;
-    const labels = [tr("Format", "格式"), tr("Method", "方法"),
-      tr("Peak memory (GB) ↓", "峰值内存（GB）↓"), tr("BF16 peak / method peak", "BF16 峰值 / 本方法峰值"), "tok/s ↑", tr("Method speed / BF16 speed", "本方法速度 / BF16 速度"),
-      tr("WT2 PPL ↓", "WT2 困惑度 ↓"), tr("Python PPL ↓", "Python 困惑度 ↓")];
+    const labels = [tr("Format", "存储格式"), tr("Method", "方法"),
+      tr("Peak GB ↓", "峰值 GB ↓"), tr("BF16 / peak", "BF16 峰值比"), "tok/s ↑", tr("vs BF16 speed", "相对 BF16 速度"),
+      "WT2 ↓", "Python ↓"];
     const fmtLabel = (format, method) => {
-      if (method === "ref") return `<span class="origin-tag origin-ref">${tr("Uncompressed reference", "未压缩参照")}</span>`;
+      if (method === "ref") return `<span class="origin-tag origin-ref">${tr("Uncompressed", "未压缩")}</span>`;
       if (method === "default") return `mlx_default <span class="origin-tag origin-apple">${tr("MLX default", "MLX 默认")}</span>`;
-      if (method === "sq_weight") return `SmoothQuant <span class="origin-tag origin-apple">${tr("Baseline", "对照方法")}</span>`;
-      if (method === "nvfp4_e4m3_clip") return `nvfp4_e4m3_clip <span class="origin-tag origin-ours">${tr("bw_mlx v0.3", "bw_mlx v0.3")}</span>`;
-      if (method === "mxfp4_e8m0_clip") return `mxfp4_e8m0_clip <span class="origin-tag origin-ours">${tr("bw_mlx v0.2", "bw_mlx v0.2")}</span>`;
+      if (method === "sq_weight") return `SmoothQuant <span class="origin-tag origin-apple">${tr("Baseline", "经典基线")}</span>`;
+      if (method === "nvfp4_e4m3_clip") return `nvfp4_e4m3_clip <span class="origin-tag origin-ours">bw_mlx v0.3</span>`;
+      if (method === "mxfp4_e8m0_clip") return `mxfp4_e8m0_clip <span class="origin-tag origin-ours">bw_mlx v0.2</span>`;
       if (method === "bw_fold" && format === "Affine") return `bw_fold <span class="origin-tag origin-ours">bw_mlx</span>`;
       return `bw_fold <span class="origin-tag origin-muted">bw_mlx v0.1</span>`;
     };
@@ -214,30 +292,30 @@ python3 -m bw_mlx generate --model qwen_nvfp4 --prompt "The river" --max-tokens 
       </tr>`;
     }).join("");
     const nvfp4Block = nvPath ? `<div class="bf16-note">
-      <p><strong>${tr("NVFP4: FP8 E4M3 scale selection (bw_mlx v0.3.0, nvfp4_e4m3_clip)", "NVFP4：选择 FP8 E4M3 缩放值（bw_mlx v0.3.0，nvfp4_e4m3_clip）")}</strong> ${tr(
-        "MLX 0.32.1 uses no outer per-tensor scale for native NVFP4. In Qwen2.5, >95% of 16-weight blocks used subnormal FP8 E4M3 scales (u = 1..7). In 3B, 3.63% of blocks rounded entirely to zero (6.99M blocks; 7.39% of up_proj blocks). On Metal, nvfp4_e4m3_clip uses activation-weighted error to select an E4M3 code per 16-weight block without rescaling coordinates (Max κ = 1.0). Build: 5.5 s. Weights: 1.74 GB. Extra inference FLOPs: 0. Of the all-zero blocks, 95.4% became nonzero (6.67M / 6.99M). Parentheses show the share of the default PPL gap to BF16 closed. 3B: WT2 15.71 → 14.71 (+50.1%, 8/8 windows improved, 0/8 reversals), Python 2.54 → 2.42 (+52.1%). Affine bw_fold used 1.93 GB and scored 15.06 on WT2. 0.5B: WT2 30.13 → 26.26 (+50.4%), Python 4.12 → 3.60 (+52.3%); 8/8 windows improved, 0/8 reversals.",
-        "MLX 0.32.1 的原生 NVFP4 未对整个张量另设缩放值。Qwen2.5 中，超过 95% 的块使用 FP8 E4M3 次正规缩放值（u = 1..7），每块含 16 个权重。3B 中有 3.63% 的块舍入后全为零（699 万块，up_proj 中占 7.39%）。nvfp4_e4m3_clip 在 Metal 上按激活值加权，为每 16 个权重选一个 E4M3 编码，不缩放坐标（Max κ = 1.0）。构建用时 5.5 秒，权重 1.74 GB，新增推理浮点运算 0 次。原先全零的块中，95.4% 变为非零（667 万 / 699 万）。括号中的百分比表示默认方法与 BF16 的困惑度差距缩小了多少。3B：WT2 15.71 → 14.71（+50.1%，8/8 个窗口改善，0/8 次反转），Python 2.54 → 2.42（+52.1%）。Affine bw_fold 权重 1.93 GB，WT2 为 15.06。0.5B：WT2 30.13 → 26.26（+50.4%），Python 4.12 → 3.60（+52.3%）；两项均为 8/8 个窗口改善，0/8 次反转。"
+      <p><strong>${tr("NVFP4: recovering weights rounded to zero (bw_mlx v0.3.0)", "NVFP4：找回被舍入成零的权重（bw_mlx v0.3.0）")}</strong> ${tr(
+        "In MLX 0.32.1, over 95% of Qwen2.5’s 16-weight blocks used the smallest E4M3 scale codes (1 to 7). On 3B, 3.63% of blocks became all zeros (7.39% in up_proj). Choosing a scale for each block restored 6.67M of 6.99M affected blocks (95.4%). The 1.74 GB NVFP4 model had lower WT2 perplexity than 1.93 GB Affine (14.71 vs 15.06). On 0.5B, WT2 fell from 30.13 to 26.26 and Python from 4.12 to 3.60, closing 50.4% and 52.3% of the respective gaps to BF16. Both sizes improved on 8/8 windows with 0/8 reversals.",
+        "MLX 0.32.1 把 Qwen2.5 的权重按 16 个一组存储，超过 95% 的组只能用最小的几档 E4M3 刻度（1 至 7）。3B 模型有 3.63% 的组全变成零，up_proj 层达到 7.39%。逐组选刻度后，699 万组中有 667 万组变为非零（95.4%）。1.74 GB 的 NVFP4 在 WT2 上的困惑度低于 1.93 GB 的 Affine（14.71 对 15.06）。0.5B 的 WT2 从 30.13 降到 26.26，Python 从 4.12 降到 3.60，与 BF16 的差距分别缩小 50.4% 和 52.3%。两个规模均为 8/8 个窗口改善，0/8 次反转。"
       )}</p>
     </div>
     <a class="chart-link" href="${nvPath}" target="_blank" rel="noopener">
-      <img src="${nvPath}" width="1240" height="880" loading="lazy" alt="${tr("NVFP4 FP8 E4M3 scale tests on Qwen2.5 0.5B and 3B", "Qwen2.5 0.5B 与 3B 的 NVFP4 FP8 E4M3 缩放测试")}">
+      <img src="${nvPath}" width="1240" height="880" loading="lazy" alt="${tr("NVFP4 FP8 E4M3 discrete scale optimization on Qwen2.5 0.5B and 3B", "Qwen2.5 0.5B 与 3B 上的 NVFP4 离散 E4M3 缩放优化消融图")}">
     </a>` : "";
     const mxfp4Block = mxPath ? `<div class="bf16-note">
-      <p><strong>${tr("MXFP4: bounding the scale ratio and selecting E8M0 exponents (bw_mlx v0.2.0, mxfp4_e8m0_clip)", "MXFP4：限制缩放比例与选择 E8M0 指数（bw_mlx v0.2.0，mxfp4_e8m0_clip）")}</strong> ${tr(
-        "For 3B sq_fold, limiting the condition number to κ ≤ 4 reduced WT2 PPL from 16,021.96 to 42.46. Separately, native MLX MXFP4 rounds scales to the nearest power of two. This clipped active weights in 24.4% of blocks. mxfp4_e8m0_clip selects an E8M0 exponent per 32-weight block without rescaling coordinates (Max κ = 1.0, 5.4 s build, 0 extra inference FLOPs, 1.64 GB weights). The percentages show how much the PPL gap to BF16 narrowed. 3B: WT2 17.04 → 16.10 (+28.3%), Python 2.87 → 2.66 (+37.9%). 0.5B: WT2 36.32 → 31.26 (+36.5%), Python 5.09 → 4.39 (+35.6%). Leaving out one window at a time gave 0/8 reversals.",
-        "3B sq_fold 将条件数限制在 κ ≤ 4 后，WT2 困惑度从 16,021.96 降到 42.46。另一项测试中，原生 MLX MXFP4 将缩放值取到最近的 2 的幂，24.4% 的块出现权重截断。mxfp4_e8m0_clip 每 32 个权重选一个 E8M0 指数，不缩放坐标（Max κ = 1.0，构建用时 5.4 秒，新增推理浮点运算 0 次，权重 1.64 GB）。百分比表示与 BF16 的困惑度差距缩小了多少。3B：WT2 17.04 → 16.10（+28.3%），Python 2.87 → 2.66（+37.9%）。0.5B：WT2 36.32 → 31.26（+36.5%），Python 5.09 → 4.39（+35.6%）。每次去掉一个窗口复测，反转次数为 0/8。"
+      <p><strong>${tr("MXFP4: avoiding clipped weights (bw_mlx v0.2.0)", "MXFP4：减少权重截断（bw_mlx v0.2.0）")}</strong> ${tr(
+        "Limiting the scale change (κ ≤ 4) cut 3B sq_fold perplexity on WT2 from 16,021.96 to 42.46. MLX rounds scales to the nearest power of two, clipping weights in 24.4% of blocks. Choosing an E8M0 scale for each group of 32 weights brought 3B WT2 down to 16.10. On 0.5B, WT2 fell from 36.32 to 31.26 and Python from 5.09 to 4.39, closing 36.5% and 35.6% of the gaps to BF16. Leaving out one window at a time reversed the result in 0/8 tests.",
+        "限制缩放幅度（κ ≤ 4）后，3B 的 sq_fold 在 WT2 上的困惑度从 16,021.96 降到 42.46。MLX 默认把刻度取到最接近的 2 的幂，导致 24.4% 的组出现截断。改为每 32 个权重单独选 E8M0 刻度，3B 的 WT2 降至 16.10。0.5B 的 WT2 从 36.32 降到 31.26，Python 从 5.09 降到 4.39，与 BF16 的差距分别缩小 36.5% 和 35.6%。每次去掉一个窗口重测，0/8 次反转。"
       )}</p>
     </div>
     <a class="chart-link" href="${mxPath}" target="_blank" rel="noopener">
-      <img src="${mxPath}" width="1240" height="1060" loading="lazy" alt="${tr("Qwen2.5 0.5B and 3B: MXFP4 scale limits and E8M0 exponent selection", "Qwen2.5 0.5B 与 3B：MXFP4 缩放限制和 E8M0 指数选择")}">
+      <img src="${mxPath}" width="1240" height="1060" loading="lazy" alt="${tr("MXFP4 bounded scaling and E8M0 exponent optimization on Qwen2.5 0.5B and 3B", "Qwen2.5 0.5B 与 3B 上的 MXFP4 缩放限制与 E8M0 指数选择消融图")}">
     </a>` : "";
     return `<section class="track-e" id="mlx-benchmark">
-      <h4>${tr("MLX 4-bit decoding on Apple Silicon", "Apple 芯片上的 MLX 4 位解码测试")} (bw_mlx v0.3.0 · M4 Pro Metal)</h4>
+      <h4>${tr("Native Apple Silicon MLX 4-Bit Hardware Benchmark", "Apple 芯片原生 MLX 4 位硬件实测")} (bw_mlx v0.3.0 · M4 Pro Metal)</h4>
       ${payoff}
       ${formatNote}
       <div class="tool-table-wrap" tabindex="0">
         <table style="white-space:normal;font-variant-numeric:tabular-nums">
-          <caption>Qwen2.5-3B · ${tr("Apple MLX default, SmoothQuant and bw_mlx by format. BF16 is the uncompressed 16-bit reference.", "分格式比较 Apple MLX 默认方法、SmoothQuant 和 bw_mlx。BF16 为未压缩的 16 位参照。")}</caption>
+          <caption>Qwen2.5-3B · ${tr("MLX default, SmoothQuant and bw_mlx vs uncompressed BF16", "MLX 默认打包、SmoothQuant、bw_mlx 与未压缩 BF16 对照")}</caption>
           <thead><tr>${labels.map((v,i) => `<th scope="col" style="padding-inline:4px" class="${i>1?'numeric':''}">${v}</th>`).join("")}</tr></thead>
           <tbody>${body}</tbody>
         </table>
@@ -245,9 +323,9 @@ python3 -m bw_mlx generate --model qwen_nvfp4 --prompt "The river" --max-tokens 
       ${nvfp4Block}
       ${mxfp4Block}
       <a class="chart-link" href="${path}" target="_blank" rel="noopener">
-        <img src="${path}" width="1470" height="1150" loading="lazy" alt="${tr("Qwen2.5 3B and 0.5B: BF16 and native MLX 4-bit decoding", "Qwen2.5 3B 与 0.5B：BF16 和原生 MLX 4 位解码")}">
+        <img src="${path}" width="1470" height="1150" loading="lazy" alt="${tr("Qwen2.5 3B and 0.5B: BF16 vs native MLX 4-bit overview", "Qwen2.5 两种规模：BF16 与原生 MLX 4 位总览对比")}">
       </a>
-      <p class="track-key">${tr("Peak memory was measured during generation. Weights on disk: BF16 6.17 GB, MXFP4 1.64 GB, NVFP4 1.74 GB, Affine 1.93 GB. Each domain used 2,040 target tokens. The v0.2/v0.3 retests used the same corpus and protocol. Within v0.3, BF16 ran at 15.41 tok/s and NVFP4 nvfp4_e4m3_clip at 25.67 tok/s (1.67×). Within v0.2, BF16 ran at 15.32 tok/s and MXFP4 mxfp4_e8m0_clip at 29.06 tok/s (1.90×). NVFP4 had lower WT2 PPL (14.71, 1.74 GB); MXFP4 used less disk space (1.64 GB).", "峰值内存取生成阶段的最大值。磁盘权重：BF16 6.17 GB，MXFP4 1.64 GB，NVFP4 1.74 GB，Affine 1.93 GB。每类数据评估 2,040 个目标词元。v0.2/v0.3 复测使用相同语料和流程。v0.3 批次：BF16 为 15.41 tok/s，NVFP4 nvfp4_e4m3_clip 为 25.67 tok/s（1.67×）。v0.2 批次：BF16 为 15.32 tok/s，MXFP4 mxfp4_e8m0_clip 为 29.06 tok/s（1.90×）。NVFP4 的 WT2 困惑度较低（14.71，1.74 GB），MXFP4 占用的磁盘空间较少（1.64 GB）。")}</p>
+      <p class="track-key">${tr("Peak memory is measured during generation. Weight files: BF16 6.17 GB, MXFP4 1.64 GB, NVFP4 1.74 GB, Affine 1.93 GB. Each domain used 2,040 targets. The table uses 18.27 tokens/s as the BF16 reference. Separate paired runs used their own BF16 speeds: NVFP4 v0.3 went from 15.41 to 25.67 tokens/s (1.67×); MXFP4 v0.2 went from 15.32 to 29.06 (1.90×).", "峰值内存取自生成阶段。权重文件大小：BF16 6.17 GB、MXFP4 1.64 GB、NVFP4 1.74 GB、Affine 1.93 GB。每类文本各测 2,040 个词元。上表以 BF16 每秒 18.27 个词元为参照。另两次配对测试各用同批次的 BF16 作参照：NVFP4 v0.3 从每秒 15.41 个升到 25.67 个（1.67 倍），MXFP4 v0.2 从 15.32 个升到 29.06 个（1.90 倍）。")}</p>
       <div class="actions"><a class="external" href="${repo}">GitHub · bw_mlx v0.3.0</a></div>
       <p class="track-key">${tr("Apple Silicon · Python 3.11+. Replace ./local-qwen with a local Qwen2.5 checkpoint. No weights included.", "Apple 芯片 · Python 3.11 及以上。请将 ./local-qwen 替换为本地 Qwen2.5 模型目录。安装包不含权重。")}</p>
       <div class="tool-example">${copy(command, tr("Copy commands", "复制命令"))}
@@ -256,15 +334,15 @@ python3 -m bw_mlx generate --model qwen_nvfp4 --prompt "The river" --max-tokens 
     </section>`;
   }
 
-  function benchmark(e, zh, onPaper) {
+  function benchmark(e, zh, prefix) {
     const tr = (en, cn) => zh ? cn : en;
     const table = e.benchmark_table;
     const columns = tr(table.columns_en, table.columns_zh);
-    const path = (onPaper ? "../" : "") + e.chart_site_path;
+    const path = prefix + e.chart_site_path;
     const alt = e.id + " · " + tr(e.short + " benchmark", e.short_zh + "实测对照图");
     const caption = e.id + " · " + tr("Evaluation table", "实测对照表");
     // A09 reports intervals only for Study B. Keep missing entries distinct from zero.
-    const missing = "\u2014";
+    const missing = "Not reported";
     const cell = value => escape(value === missing ? tr("Not reported", "未报告") : value);
     const numeric = columns.map((_, i) => table.rows.every(row => row[i] === missing || /^(?:[+-]?\d|\[)/.test(row[i])));
     const align = i => numeric[i] ? ' class="numeric"' : "";
@@ -273,10 +351,10 @@ python3 -m bw_mlx generate --model qwen_nvfp4 --prompt "The river" --max-tokens 
         `<td${align(i + 1)}>${cell(v)}</td>`).join("")}</tr>`).join("");
 
     return `<div class="tool-benchmark">
-      ${e.mlx ? mlxPanel(e.mlx, zh, onPaper) : ""}
-      ${e.llm_3b_chart ? trackE(e, zh, onPaper) + `<h4 class="cpu-title">${tr(
-        "Monograph Table 1: CPU rounding error on Gaussian data only",
-        "专著表 1：仅列高斯数据上的 CPU 舍入误差")}</h4>` : ""}
+      ${e.mlx ? mlxPanel(e.mlx, zh, prefix) : ""}
+      ${e.llm_3b_chart ? trackE(e, zh, prefix) + `<h4 class="cpu-title">${tr(
+        "Locked CPU monograph Table 1 · Gaussian rounding error only",
+        "锁定的 CPU 专著表 1 · 仅核验高斯数据的舍入误差")}</h4>` : ""}
       <a class="chart-link" href="${path}" target="_blank" rel="noopener"
          title="${tr("Open full-size chart", "查看原图")}">
         <img src="${path}" width="960" height="400" loading="lazy" alt="${escape(alt)}">
@@ -293,10 +371,40 @@ python3 -m bw_mlx generate --model qwen_nvfp4 --prompt "The river" --max-tokens 
     </div>`;
   }
 
-  function engine(e, zh, onPaper = false) {
+  function visuals(item, zh) {
+    if (item.no_visuals) return "";
+    const slug = item.slug || item.id.toLowerCase();
+    const base = `assets/tools/${slug}`;
+    const tr = (en, cn) => zh ? cn : en;
+    const figure = (src, width, height, caption, arch = false) => {
+      const path = escape("../" + src);
+      return `<figure${arch ? ' class="tool-arch-fig"' : ""}>
+        <figcaption>${caption}</figcaption>
+        <a class="chart-link" href="${path}" target="_blank" rel="noopener">
+          <img src="${path}" width="${width}" height="${height}"${arch ? "" : ' loading="lazy"'}
+            alt="${escape(item.package)} · ${caption}">
+        </a>
+      </figure>`;
+    };
+    const usage = tr("03 / Usage Walkthrough", "03 / 使用流程演示");
+    return `<section class="tool-visuals">
+      <h2>${tr("Principle, Architecture &amp; Usage", "原理演示 · 架构流程 · 使用演示")}</h2>
+      ${figure(base + "_arch.svg", 960, 360, tr("01 / Architecture &amp; Flowchart", "01 / 架构与流程图"), true)}
+      <div class="tool-gif-grid">
+        ${figure(base + "_principle.gif", 840, 460, tr("02 / Principle Animation", "02 / 核心原理演示"))}
+        ${item.demo ? figure(item.demo, 1200, 865, usage) : figure(base + "_usage.gif", 840, 440, usage)}
+      </div>
+      ${item.demo ? `<p class="meta">${tr("Demo with fake data · no real files touched", "模拟数据演示 · 不碰真实文件")}</p>` : ""}
+    </section>`;
+  }
+
+  function engine(e, zh, mode = "home") {
+    const onPaper = mode === true || mode === "paper";
+    const subpage = onPaper || mode === "tool";
+    const prefix = subpage ? "../" : "";
     const tr = (en, cn) => zh ? cn : en;
     const slug = e.id.toLowerCase();
-    const results = benchmark(e, zh, onPaper);
+    const results = benchmark(e, zh, prefix);
     const quickstart = tr("Python quickstart", "Python 快速上手");
     const example = `<div class="tool-example">
       ${copy(e.quickstart_py, tr("Copy Python", "复制 Python"))}
@@ -304,15 +412,10 @@ python3 -m bw_mlx generate --model qwen_nvfp4 --prompt "The river" --max-tokens 
     </div>`;
 
     return `<article class="engine" aria-label="${escape(tr(e.title, e.title_zh))}">
-      <div class="engine-head">
-        <div class="engine-name">
-          <span class="meta">${e.id}</span>
-          <h3>${e.package} <span>v${e.version}</span></h3>
-        </div>
-        ${badge(e, zh)}
-      </div>
+      ${toolHead(e, zh, { standalone: mode === "tool" })}
+      ${mode === "tool" ? visuals(e, zh) : ""}
       ${summary(e, zh)}
-      ${onPaper ? results : `
+      ${subpage ? results : `
         <details class="tool-bench-details" id="bench-${slug}"${e.id === "F01" ? " open" : ""}>
           <summary>${e.llm_3b_chart ? tr("Qwen2.5 · 3B and 0.5B results", "Qwen2.5 · 3B 与 0.5B 整模测试") : tr("Benchmark chart and data", "测试图表与数据")}</summary>
           ${results}
@@ -320,11 +423,11 @@ python3 -m bw_mlx generate --model qwen_nvfp4 --prompt "The river" --max-tokens 
       <div class="actions">
         ${copy("pip install " + e.release_download_url, tr("Copy pip install", "复制 pip install"))}
         <a class="external" href="${e.release_download_url}">Wheel (.whl)</a>
-        ${onPaper ? "" : `<a href="papers/${slug}.html">${tr("Paper", "论文")}</a>`}
+        ${onPaper ? "" : `<a href="${prefix}papers/${slug}.html">${tr("Paper", "论文")}</a>`}
         <a class="external" href="${e.showcase_repo_url}">${tr("View example", "查看示例")}</a>
         <a class="external" href="${e.repo}">${tr("GitHub Source", "GitHub 源码")}</a>
       </div>
-      ${onPaper ? `<h4 class="quickstart-title">${quickstart}</h4>${example}` :
+      ${subpage ? `<h4 class="quickstart-title">${quickstart}</h4>${example}` :
         `<details id="python-${slug}"><summary>${quickstart}</summary>${example}</details>`}
       <details id="api-${slug}">
         <summary>${tr("Public API", "公开 API")} (${e.public_api.length}) · SHA-256</summary>
@@ -332,6 +435,47 @@ python3 -m bw_mlx generate --model qwen_nvfp4 --prompt "The river" --max-tokens 
         <p class="usage">${escape(tr(e.check, e.check_zh))}</p>
         <code class="digest">${e.wheel_sha256}</code>
       </details>
+    </article>`;
+  }
+
+  function utility(u, zh, subpage = false) {
+    const prefix = subpage ? "../" : "";
+    const tr = (en, cn) => zh ? cn : en;
+    const captions = [
+      tr("01 / File Tree View", "01 / 文件树明细"),
+      tr("02 / Light Theme", "02 / 浅色界面"),
+      tr("03 / Session & Draft Review", "03 / 历史对话与草稿筛选")
+    ];
+    const figure = (src, caption, width = 1200, height = 865) => {
+      const path = escape(prefix + src);
+      return `<figure>
+        <a class="chart-link" href="${path}" target="_blank" rel="noopener">
+          <img src="${path}" width="${width}" height="${height}" loading="lazy" alt="${escape(caption)}">
+        </a>
+        <figcaption>${flags(caption)}</figcaption>
+      </figure>`;
+    };
+    const gallery = (id, title, figures) => figures?.length ? `<details class="tool-bench-details" id="${id}-${u.slug}" open>
+        <summary>${title}</summary>
+        <div class="prune-gallery">${figures.join("")}</div>
+      </details>` : "";
+    return `<article class="engine utility-entry" id="${u.slug}" aria-label="${escape(tr(u.title_en, u.title_zh))}">
+      ${toolHead(u, zh, { mark: u.mark && prefix + u.mark, standalone: subpage })}
+      <p class="utility-tagline">${escape(tr(u.tagline_en, u.tagline_zh))}</p>
+      ${subpage ? visuals(u, zh) : ""}
+      ${summary(u, zh, utilityFields(u))}
+      ${subpage ? gallery("demos", tr("Feature demos", "功能演示"),
+        u.demos?.map(d => figure(d.src, tr(d.caption_en, d.caption_zh), d.width, d.height))) : ""}
+      ${gallery("bench", tr("Screenshots", "界面预览"),
+        u.previews?.map((src, i) => figure(src, captions[i])))}
+      <div class="actions">
+        ${utilityLinks(u, zh, prefix)}
+      </div>
+      <h4 class="quickstart-title" id="cli-${u.slug}">${tr("Quickstart", "快速上手")}</h4>
+      <div class="tool-example">
+        ${copy(u.quickstart, tr("Copy commands", "复制命令"))}
+        <pre><code>${escape(u.quickstart)}</code></pre>
+      </div>
     </article>`;
   }
 
@@ -365,5 +509,5 @@ python3 -m bw_mlx generate --model qwen_nvfp4 --prompt "The river" --max-tokens 
     button.textContent = zh ? "已复制" : "Copied";
     timers.set(button, setTimeout(() => { button.textContent = button.dataset.label; }, 1800));
   });
-  window.Release = { engine, installer, badge, m4Highlights };
+  window.Release = { engine, engineCard, utility, utilityCard, installer, badge, m4Highlights };
 })();

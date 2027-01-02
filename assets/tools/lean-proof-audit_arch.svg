@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="360" viewBox="0 0 960 360" role="img" aria-labelledby="title">
+<title id="title">lean-proof-audit: Tracing a changed definition</title>
+<style>@font-face{font-family:Plate;src:url(data:font/woff2;base64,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)} text{font-family:Plate}</style>
+<rect width="960" height="360" fill="#f8f7f4"/>
+<path d="M30 70H930M30 291H930" stroke="#e4e2dc"/>
+<path d="M30 70H84" stroke="#b8442a" stroke-width="3"/>
+<text x="30" y="52" font-size="30" fill="#141517">Tracing a changed definition</text>
+<text x="930" y="50" font-size="19" fill="#b8442a" text-anchor="end">lean-proof-audit</text>
+<rect x="30" y="88" width="204" height="182" fill="#f8f7f4" stroke="#c9c7c1"/>
+<path transform="translate(183 105)" d="M2 4H5M10 4H34M2 12H5M10 12H29M2 20H5M10 20H24" stroke="#5d6169" stroke-width="1.8" fill="none"/>
+<text x="44" y="123" font-size="18" fill="#5d6169">01</text>
+<text x="44" y="166" font-size="21" fill="#141517">Source</text>
+<text x="44" y="199" font-size="16" fill="#5d6169">Lean 4 file or project</text>
+<text x="44" y="222" font-size="16" fill="#5d6169">Optional reference lock</text>
+<text x="44" y="245" font-size="16" fill="#5d6169">Static by default</text>
+<path d="M238 179h19m-6 -5l6 5 -6 5" stroke="#5d6169" fill="none"/>
+<rect x="262" y="88" width="204" height="182" fill="#f8f7f4" stroke="#c9c7c1"/>
+<path transform="translate(415 105)" d="M0 12H13L24 3H36M13 12L24 21H36" stroke="#5d6169" stroke-width="1.8" fill="none"/>
+<text x="276" y="123" font-size="18" fill="#5d6169">02</text>
+<text x="276" y="166" font-size="21" fill="#141517">Trace</text>
+<text x="276" y="199" font-size="16" fill="#5d6169">Read declarations</text>
+<text x="276" y="222" font-size="16" fill="#5d6169">Follow lexical links</text>
+<text x="276" y="245" font-size="16" fill="#5d6169">Inspect helper uses</text>
+<path d="M470 179h19m-6 -5l6 5 -6 5" stroke="#5d6169" fill="none"/>
+<rect x="494" y="88" width="204" height="182" fill="#f7eae4" stroke="#b8442a"/>
+<path transform="translate(647 105)" d="M0 9V1H9M27 1H36V9M0 15V23H9M27 23H36V15M4 12H32" stroke="#b8442a" stroke-width="1.8" fill="none"/>
+<text x="508" y="123" font-size="18" fill="#b8442a">03</text>
+<text x="508" y="166" font-size="21" fill="#b8442a">Compare</text>
+<text x="508" y="199" font-size="16" fill="#5d6169">Run four rule classes</text>
+<text x="508" y="222" font-size="16" fill="#5d6169">Check locked headers</text>
+<text x="508" y="245" font-size="16" fill="#5d6169">and definition bodies</text>
+<path d="M702 179h19m-6 -5l6 5 -6 5" stroke="#5d6169" fill="none"/>
+<rect x="726" y="88" width="204" height="182" fill="#f8f7f4" stroke="#c9c7c1"/>
+<path transform="translate(879 105)" d="M3 11L13 21L33 2" stroke="#5d6169" stroke-width="1.8" fill="none"/>
+<text x="740" y="123" font-size="18" fill="#5d6169">04</text>
+<text x="740" y="166" font-size="21" fill="#141517">Review</text>
+<text x="740" y="199" font-size="16" fill="#5d6169">Rule and location</text>
+<text x="740" y="222" font-size="16" fill="#5d6169">PASS · WARN · FAIL</text>
+<text x="740" y="245" font-size="16" fill="#5d6169">CLI · JSON · MCP</text>
+<text x="30" y="328" font-size="18" fill="#5d6169">U02   /   16 handwritten regression cases</text>
+</svg>
