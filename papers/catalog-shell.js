@@ -14,16 +14,16 @@
   const tr = (en, cn) => zh ? cn : en;
   const read = (key, p = paper) => p[zh ? key + "_zh" : key];
   const labels = {
-    papers: ["Papers", "论文"], frontierNav: ["Frontier", "前沿"], toolsNav: ["Tools", "工具"],
+    papers: ["Papers", "论文"], nonconvexNav: ["Nonconvex", "非凸优化"], frontierNav: ["Spectral", "量化与谱"], toolsNav: ["Tools", "工具"],
     shortNav: ["Short", "短论文"], notes: ["Notes", "随笔"], phase: ["Phase", "相位"],
     download: ["Download PDF", "下载 PDF"], source: ["GitHub Source", "GitHub 源码"],
-    archive: ["Pure-pdflatex Archive (.tar.gz)", "纯 pdfLaTeX 源码包 (.tar.gz)"],
+    archive: ["LaTeX Source / Archive", "LaTeX 源码 / 源码包"],
     abstract: ["Abstract", "摘要"], results: ["Key results", "主要结论"],
     verification: ["Verification scope", "核验范围"], install: ["Engine benchmarks ↓", "引擎实测 ↓"],
     use: ["Engineering results", "工程实测与适用边界"],
     limits: [
-      "The release checks cover PDF hashes, author lines, page counts and archive builds. They do not rerun training or establish the proofs. Some research checks require files outside the public archive.",
-      "发布核验涵盖 PDF 哈希、作者署名、页数和源码包编译，不含重新训练或数学证明的验证。部分研究核验还需要公开源码包以外的文件。"
+      "The release checks cover PDF hashes, author lines, page counts and reproducible builds. They do not rerun large-scale training or establish analytic proofs. Some research checks require files outside the public archive.",
+      "发布核验涵盖 PDF 哈希、作者署名、页数和可复现编译，不含重新训练或数学证明的验证。部分研究核验还需要公开源码包以外的文件。"
     ]
   };
 

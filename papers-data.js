@@ -1315,6 +1315,278 @@ window.SITE_DATA = {
       "archive": "https://github.com/yoyo-wu98/mathematical-monographs/raw/main/atg_applied/A10_arb_tensor_engine/paper_arxiv.tar.gz",
       "verifier": "https://github.com/yoyo-wu98/mathematical-monographs/blob/main/atg_applied/A10_arb_tensor_engine/code/verify.py",
       "engine": "arb_tensor_engine"
+    },
+    {
+      "code": "M01",
+      "num": "M01",
+      "series": "nonconvex_d7",
+      "slug": "m01",
+      "pages": "19 pp.",
+      "date": "2027-01-03",
+      "title": "Geometric Complexity, Variable-Stepsize Acceleration, and Discrete-Lattice Nonconvex Optimization (Unified Synthesis A–G)",
+      "title_zh": "几何复杂度、变步长加速与离散格点非凸优化（A–G 合集专著）",
+      "short": "Nonconvex d ≥ 7 Unified Monograph",
+      "short_zh": "非凸 d ≥ 7 合集专著",
+      "summary": "Unifies seven audited manuscripts (N01–N07), four CPU reference wheels, an external Autumn 2026 crosswalk, and four Apple M4 Pro hardware benchmarks with full negative controls.",
+      "summary_zh": "统合七篇独立审定论文（N01–N07）、四个 CPU 参考工具包、外部前沿文献对标，以及四组含完整负面对照的 Apple M4 Pro 端到端硬件实测。",
+      "abstract": "The discovery by Zhou, Liu, and Suzuki (2026) that gradient descent is minimax optimal for smooth nonconvex stationarity search in every fixed dimension $d\\ge 7$ opened a crisp geometric program: what happens below the constant-dimension threshold, under stochastic or higher-order smoothness, under non-Euclidean matrix geometries, under variable-stepsize schedules, and when iterates must live on finite block-floating-point lattices? This 19-page unified monograph synthesizes seven standalone manuscripts (N01–N07) and four CPU reference packages (geo_minimax_opt v0.2.14, varstep_geo_opt v0.2.17, lattice_opt v0.2.9, reff_geo_opt v0.2.11), embedding all eleven locked vector figures verbatim and closing with four candid Apple M4 Pro empirical bridges (W4A4 Flagship 48 runs, EntropyStabilityGateV2, Fast-FlashSpecMuon, and CayleyDeltaNet).",
+      "abstract_zh": "Zhou、Liu 与 Suzuki（2026）证明光滑非凸驻点搜索中梯度下降在固定维数 $d\\ge 7$ 即达极小极大最优后，引出一组紧密耦合的几何与算法问题：临界维数以下如何演变？随机噪声与高阶光滑下临界维数如何迁移？非欧矩阵几何、变步长加速、稳定秩跳步以及低比特分块浮点格点上真正改变的是什么？这本 19 页合集专著统合七篇独立论文（N01–N07）与四个 CPU 参考工具包，逐字节嵌入全部 11 张锁定矢量图，并在末尾给出四组含完整负面对照的 Apple M4 Pro 硬件实测。",
+      "results": [
+        "Part I (N01, N06, N07): sharp mesoscopic exponents in d = 4, 5, 6 (6/5, (25+√17)/19, (695+15√89)/463), stochastic GD optimality at constant dimension d* = 14, and Ω(Δ√L₂ ε⁻³/²) Lipschitz-Hessian complexity already in R⁶.",
+        "Part II (N02, N03, N05): rectangular Schatten embedding improved from 1/49 to ≥ 1/3, log-free O(ε⁻⁷/⁴) epoch-frozen spectral transfer, and SVD-free stable-rank polar skipping with scale-independent streaming BW whitening.",
+        "Part III (N04 & M4 Pro bridges): exact MXFP4/NVFP4 dead zones and scale cliffs, plus four end-to-end Apple M4 Pro benchmarks (W4A4 Track E, EntropyStabilityGateV2, Fast-FlashSpecMuon, CayleyDeltaNet) with candid negative controls."
+      ],
+      "results_zh": [
+        "第一篇（N01、N06、N07）：给出 d = 4, 5, 6 的紧介观指数（6/5、(25+√17)/19、(695+15√89)/463）、常数维 d* = 14 的随机梯度下降最优性，以及 R⁶ 上的 Ω(Δ√L₂ ε⁻³/²) Lipschitz-Hessian 下界。",
+        "第二篇（N02、N03、N05）：将矩形 Schatten 嵌入常数从 1/49 提升至 ≥ 1/3，实现无对数因子 O(ε⁻⁷/⁴) 周期冻结谱迁移，并建立免 SVD 稳定秩跳步门控与尺度无关流式 BW 白化。",
+        "第三篇（N04 与 M4 Pro 硬件桥接）：刻画 MXFP4/NVFP4 精确死区与缩放悬崖，并汇集四组端到端 Apple M4 Pro 实测（W4A4 Track E、EntropyStabilityGateV2、Fast-FlashSpecMuon、CayleyDeltaNet）与诚实负面对照。"
+      ],
+      "check": "11/11 byte-identical figures · 71 embedded / 0 unembedded fonts · 11/11 SHA-256 digests",
+      "check_zh": "11/11 逐字节一致矢量图 · 71 嵌入 / 0 未嵌入字体 · 11/11 SHA-256 校验通过",
+      "pdf": "assets/papers/nonconvex_d7_monograph.pdf",
+      "pdf_sha256": "9c7129e47525b349b7c74f4e37c40ed452f723ffe0fc660a81912a9c17a45594",
+      "repo": "https://github.com/yoyo-wu98/mathematical-monographs/tree/main/nonconvex_d7/M01_nonconvex_d7_monograph",
+      "archive": "https://github.com/yoyo-wu98/mathematical-monographs/blob/main/nonconvex_d7/M01_nonconvex_d7_monograph/monograph.tex",
+      "verifier": "https://github.com/yoyo-wu98/mathematical-monographs/blob/main/nonconvex_d7/M01_nonconvex_d7_monograph/code/verify_monograph.py",
+      "engine": null
+    },
+    {
+      "code": "N01",
+      "num": "N01",
+      "series": "nonconvex_d7",
+      "slug": "n01",
+      "pages": "18 pp.",
+      "date": "2027-01-02",
+      "title": "Mesoscopic Non-Self-Similar Riverbeds: Randomized First-Order Lower Bounds in Dimensions 4–6, Constrained–Unconstrained Separation, and a Scaling Obstruction for Hessian-Lipschitz Smoothness",
+      "title_zh": "介观非自相似河床：4–6 维随机一阶下界、约束–无约束分离与 Hessian-Lipschitz 缩放障碍",
+      "short": "Mesoscopic riverbeds (d = 4–6)",
+      "short_zh": "介观河床（d = 4–6）",
+      "summary": "Stopping a descent-channel partition while each leaf retains polynomial length sharpens smooth nonconvex lower bounds in d = 4, 5, 6 and separates unconstrained search from the unit cube in d = 5, 6.",
+      "summary_zh": "在每个叶子仍保持多项式长度时停止河床时间划分，可收紧 d = 4, 5, 6 的光滑非凸下界，并在 d = 5, 6 分离无约束搜索与单位立方体约束。",
+      "abstract": "A query that finds a future segment of a random descent channel can bypass many leaves of its time partition. We stop the partition while each leaf still has polynomial length. This reduces both the number of leaves to be found and the number of opportunities to bypass a given leaf. We optimize this tradeoff for the smooth channel of Zhou, Liu and Suzuki. For Lipschitz gradients in dimensions four, five and six the resulting lower-bound exponents, up to arbitrary fixed losses, are $6/5$, $(25+\\sqrt{17})/19$, and $(695+15\\sqrt{89})/463$. In dimensions five and six a fixed partition already separates the unconstrained problem from the unit cube. We compute the supremum of the schedule linear programs for all gradient Holder orders and prove a Taylor obstruction for isotropically normalized Hessian-Lipschitz channels.",
+      "abstract_zh": "命中随机下降河床未来片段的查询会跳过划分中的大量叶子。我们在每个叶子仍保留多项式长度时停止划分，兼顾待寻叶数与跳过机会的折中。将其应用于 Zhou、Liu、Suzuki 的光滑河床，在 4、5、6 维对 Lipschitz 梯度得到下界指数 $6/5$、$(25+\\sqrt{17})/19$ 与 $(695+15\\sqrt{89})/463$。在 5、6 维，固定划分即可分离无约束问题与单位立方体问题；我们求出所有梯度 Hölder 阶的排程线性规划上确界，并给出各向同性归一化 Hessian-Lipschitz 河床的泰勒缩放障碍。",
+      "results": [
+        "For Lipschitz gradients in d = 4, 5, 6, mesoscopic leaf stopping gives sharp lower-bound exponents 6/5, (25+√17)/19 ≈ 1.5328, and (695+15√89)/463 ≈ 1.8067.",
+        "In dimensions 5 and 6, a fixed partition already separates unconstrained stationarity search from the unit cube.",
+        "3/3 unanimous blind Codex lock audit PASS (9.8 / 9.6 / 9.6; 0 Critical, 0 Major, 0 Minor)."
+      ],
+      "results_zh": [
+        "对 d = 4, 5, 6 的 Lipschitz 梯度，介观停叶给出紧下界指数 6/5、(25+√17)/19 ≈ 1.5328 与 (695+15√89)/463 ≈ 1.8067。",
+        "在 5 维与 6 维，固定划分即可严格分离无约束驻点搜索与单位立方体问题。",
+        "三审 Codex 盲审全票零缺陷锁定（9.8 / 9.6 / 9.6；0C / 0M / 0m）。"
+      ],
+      "check": "Exact mesoscopic LP exponents · 3/3 Codex-locked (9.8/9.6/9.6)",
+      "check_zh": "精确介观线性规划指数 · 三审 Codex 锁定（9.8/9.6/9.6）",
+      "pdf": "assets/papers/N01_mesoscopic_riverbed.pdf",
+      "pdf_sha256": "879fc484f0c4b73b81f08b956829633fb3a56f422487416ff6c28d7d6e9dbea6",
+      "repo": "https://github.com/yoyo-wu98/mathematical-monographs/tree/main/nonconvex_d7/N01_mesoscopic_riverbed",
+      "archive": "https://github.com/yoyo-wu98/mathematical-monographs/blob/main/nonconvex_d7/N01_mesoscopic_riverbed/paper/paper.tex",
+      "verifier": "https://github.com/yoyo-wu98/mathematical-monographs/blob/main/nonconvex_d7/N01_mesoscopic_riverbed/code/verify_paper_a.py",
+      "engine": null
+    },
+    {
+      "code": "N02",
+      "num": "N02",
+      "series": "nonconvex_d7",
+      "slug": "n02",
+      "pages": "19 pp.",
+      "date": "2027-01-02",
+      "title": "What changes under a new gradient geometry? Oracle rates, step restrictions and rounded writes",
+      "title_zh": "更换梯度几何究竟改变了什么？预言机复杂度、步长限制与舍入写回",
+      "short": "Non-Euclidean minimax geometry",
+      "short_zh": "非欧极小极大几何",
+      "summary": "Separates oracle-class invariance from fixed-step restrictions and floating-point write barriers; improves the rectangular Schatten embedding multiplier from 1/49 to at least 1/3.",
+      "summary_zh": "严格区分预言机类不变性、固定步长限制与低精度写回障碍，将矩形 Schatten 嵌入常数从 1/49 提升至至少 1/3。",
+      "abstract": "We distinguish a change of oracle class from a restriction on the update and from rounding the stored iterate. A fixed positive metric preserves randomized query complexity by a two-way simulation. For Lipschitz gradients in dimension at least seven, even an arbitrary norm inherits the Euclidean order by a determinant argument. On rectangular Schatten spaces an explicit embedding improves the guaranteed multiplier from $1/49$ to at least $1/3$, and to one in a single row or column. At the operator endpoint a partial polar step attains the upper rate. Fixed class-wide scalar steps can lose factors of condition number or rank on smooth nonconvex strips. On a CPU byte language model (120 updates, three paired seeds), AdamW achieved the lowest held NLL under both FP32 and BF16 writes.",
+      "abstract_zh": "本文严格区分预言机类变化、更新形式限制与存储迭代值的舍入效应。固定正定度量通过双向模拟保持随机查询复杂度不变；在 $d\\ge 7$ 时任意范数经行列式论证继承欧氏阶。在矩形 Schatten 空间上，显式嵌入将保证乘子从 $1/49$ 提升至至少 $1/3$（单行或单列可达 $1$）。固定类步长在光滑非凸条带上可能损失条件数或秩因子；在 CPU 字节语言模型 120 步实测中，FP32 与 BF16 写回下均由 AdamW 取得最低留出集 NLL。",
+      "results": [
+        "Explicit rectangular Schatten embedding sharpens the guaranteed complexity multiplier from 1/49 to at least 1/3 (and to 1 in a single row or column).",
+        "In the WikiText-2 CPU byte benchmark (120 updates, 3 seeds), AdamW leads held NLL under both FP32 (2.5315) and BF16 (2.5312) writes ahead of PolarMuon (2.5748 / 2.5777) and SGD-M (2.6695 / 2.6869).",
+        "Companion CPU wheel geo_minimax_opt v0.2.14 passed 813/813 pytest and 3/3 unanimous 10.0/10.0/10.0 blind Codex lock audit."
+      ],
+      "results_zh": [
+        "显式矩形 Schatten 嵌入将复杂度保证乘子从 1/49 提升至至少 1/3（单行/单列达 1）。",
+        "在 WikiText-2 CPU 字节实测（120 步，3 种子）中，AdamW 在 FP32（2.5315）与 BF16（2.5312）写回下均领先 PolarMuon（2.5748 / 2.5777）与 SGD-M（2.6695 / 2.6869）。",
+        "配套 CPU 工具包 geo_minimax_opt v0.2.14 通过 813/813 pytest 与三审 Codex 全票 10.0/10.0/10.0 零缺陷锁定。"
+      ],
+      "check": "813/813 pytest · 3/3 Codex-locked (10.0/10.0/10.0) · geo_minimax_opt v0.2.14",
+      "check_zh": "813/813 pytest · 三审 Codex 锁定（10.0/10.0/10.0）· geo_minimax_opt v0.2.14",
+      "pdf": "assets/papers/N02_noneuclidean_minimax.pdf",
+      "pdf_sha256": "2aade0aee98a6df8f903570005f23e83a8506739f01424dd5bb06b26361b31ab",
+      "repo": "https://github.com/yoyo-wu98/mathematical-monographs/tree/main/nonconvex_d7/N02_noneuclidean_minimax",
+      "archive": "https://github.com/yoyo-wu98/mathematical-monographs/blob/main/nonconvex_d7/N02_noneuclidean_minimax/paper/paper.tex",
+      "verifier": "https://github.com/yoyo-wu98/mathematical-monographs/blob/main/nonconvex_d7/N02_noneuclidean_minimax/code/verify_theory_b.py",
+      "engine": "geo_minimax_opt"
+    },
+    {
+      "code": "N03",
+      "num": "N03",
+      "series": "nonconvex_d7",
+      "slug": "n03",
+      "pages": "14 pp.",
+      "date": "2027-01-03",
+      "title": "Epoch-Frozen Spectral Metrics for Variable-Step Nonconvex Matrix Optimization",
+      "title_zh": "面向变步长非凸矩阵优化的周期冻结谱度量",
+      "short": "Epoch-frozen variable steps",
+      "short_zh": "周期冻结变步长",
+      "summary": "Transfers log-free O(ε⁻⁷/⁴) variable-stepsize acceleration to matrix polar geometry with one SVD per epoch, certifies all-Schatten raw polar ascent obstructions, and isolates suffix-gain noise laws.",
+      "summary_zh": "以每周期单次 SVD 将无对数因子 O(ε⁻⁷/⁴) 变步长加速迁移至矩阵极几何，证伪全 Schatten 原始极更新上升障碍，并给出噪声后缀增益律。",
+      "abstract": "A polar direction computed at the beginning of a gradient epoch admits a linear, positive-definite extension to subsequent gradients. We show how to choose that extension and what is lost if the direction is recomputed instead. Under uniform metric smoothness bounds, a persistent scalar budget and rejection of failed epochs preserve the log-free $O(\\eps^{-7/4})$ gradient bound of He and Jiang. We give a separate refresh rule for clipped Chebyshev descent (NACC) and certify ascent for every Schatten scaling on raw polar schedules. Paired CPU trials across 3,182 runs show fewer spectral factorizations (16.2 vs 80.0 SVDs on factorization), without consistent CPU wall-time or generalization wins over PolarMuon.",
+      "abstract_zh": "在梯度周期起点计算的极方向可自然延拓为后续梯度的线性正定度量。在一致度量光滑性下，持久标量预算与失败周期回退将 He–Jiang 的无对数因子 $O(\\eps^{-7/4})$ 梯度界完整迁移至矩阵极几何；我们另给出 NACC 裁剪切比雪夫下降的刷新规则，并构造出对任意 Schatten 缩放均导致上升的原始极步反例。3,182 组配对 CPU 试验显示谱分解次数显著降低（矩阵分解 16.2 对 80.0 次 SVD），但未带来一致的 CPU 墙钟或泛化优势。",
+      "results": [
+        "Preserves log-free O(Δ L¹/² ρ¹/⁴ ε⁻⁷/⁴) complexity in epoch-frozen spectral metrics while cutting mean SVDs from 80.0 (PolarMuon) to 16.2 on factorization and 16.1 on Rosenbrock.",
+        "Certifies raw polar ascent across every Schatten norm scaling and derives exact suffix-gain noise amplification laws for HJ vs NACC schedules.",
+        "Frozen at varstep_geo_opt v0.2.17: 0 Critical / 0 Major across 5 consecutive 3× Codex rounds, 4,565/4,565 pytest, 258/258 eval parity (8,249 SVDs); CLI audit is scoped to schema/count checks while code/replay_c.py verifies full trajectories."
+      ],
+      "results_zh": [
+        "在周期冻结谱度量下保持无对数因子 O(Δ L¹/² ρ¹/⁴ ε⁻⁷/⁴) 复杂度，并将平均 SVD 次数从 PolarMuon 的 80.0 降至 16.2（矩阵分解）与 16.1（Rosenbrock）。",
+        "严格认证原始变步长极更新在全部 Schatten 范数缩放下的上升反例，并推导 HJ 与 NACC 的精确噪声后缀增益律。",
+        "定格于 varstep_geo_opt v0.2.17：连续 5 轮三审 Codex 核心算法/数学/论文 0C/0M，4,565/4,565 pytest、258/258 评测逐项一致（8,249 次 SVD）；CLI audit 限定于 schema/计数校验，完整轨迹复现见 code/replay_c.py。"
+      ],
+      "check": "4,565/4,565 pytest · 258/258 eval parity · 0C/0M (5×3 Codex rounds) · varstep_geo_opt v0.2.17",
+      "check_zh": "4,565/4,565 pytest · 258/258 评测一致 · 连续 5 轮核心 0C/0M · varstep_geo_opt v0.2.17",
+      "pdf": "assets/papers/N03_varstep_polar_muon.pdf",
+      "pdf_sha256": "eea702bd9199d1803370390c878eb91eda0a3910c850744cc99e565960ce57d3",
+      "repo": "https://github.com/yoyo-wu98/mathematical-monographs/tree/main/nonconvex_d7/N03_varstep_polar_muon",
+      "archive": "https://github.com/yoyo-wu98/mathematical-monographs/blob/main/nonconvex_d7/N03_varstep_polar_muon/paper/paper.tex",
+      "verifier": "https://github.com/yoyo-wu98/mathematical-monographs/blob/main/nonconvex_d7/N03_varstep_polar_muon/code/verify_theory_c.py",
+      "engine": "varstep_geo_opt"
+    },
+    {
+      "code": "N04",
+      "num": "N04",
+      "series": "nonconvex_d7",
+      "slug": "n04",
+      "pages": "12 pp.",
+      "date": "2027-01-02",
+      "title": "Dead Zones and Scale Cliffs in Block-Floating-Point Optimization",
+      "title_zh": "分块浮点优化中的死区与缩放悬崖",
+      "short": "Block-floating-point lattices",
+      "short_zh": "分块浮点格点优化",
+      "summary": "Computes exact dead-zone cells and scale-cliff jumps on MXFP4 and NVFP4 lattices, proves an all-stepsize minimax barrier, and tests error feedback, Walsh rotation, and polar steps.",
+      "summary_zh": "精确计算 MXFP4 与 NVFP4 格点上的死区胞腔与缩放悬崖跳变，证明全步长极小极大障碍，并在字节语言模型与矩阵任务上检验误差反馈、Walsh 旋转与极步。",
+      "abstract": "A first-order step on a shared-scale grid can vanish in every coordinate, or move an entire block in response to an arbitrarily small perturbation of one entry. We separate these effects by conditioning on the scale selector. For covering scales and round-to-nearest-even, we compute exact cells and the largest one-sided jumps from represented blocks at unit scale (right jump squared 31/4 for MXFP4, 9 for NVFP4). We prove an all-stepsize minimax barrier on anchored smooth nonconvex families, separate residual compression from weight rounding via virtual iterates, and benchmark BF16, FP8 E4M3FN, MXFP4, and local NVFP4 grids on WikiText-2 byte prediction and two matrix tasks.",
+      "abstract_zh": "共享缩放格点上的一阶步长既可能使全部坐标归零（死区），也可能因单个元素的微小扰动引发整块剧烈跳变（缩放悬崖）。本文对覆盖缩放与就近偶数舍入算出精确死区与最大单侧跳变（MXFP4 平方跳变 31/4，NVFP4 为 9），证明锚定光滑非凸族上的全步长极小极大障碍，用虚拟迭代分离残差压缩与权重舍入，并在 WikiText-2 字节预测与两项矩阵任务上对比 BF16/FP8/MXFP4/NVFP4。",
+      "results": [
+        "Exact unit-scale cliff squared jumps: 31/4 (MXFP4) and 9 (NVFP4), plus an all-stepsize minimax impossibility of a universal positive gradient floor on anchored families.",
+        "On WikiText-2 byte LM, FP32/FP16 error feedback rescues catastrophic NVFP4 RTN divergence (352.6 → 2.426 NLL, PPL 11.32) and improves MXFP4 RTN (2.550 → 2.430 with R-EF); candidly, neither 4-bit polar variant matches FP32 Polar (2.390 NLL).",
+        "Companion CPU wheel lattice_opt v0.2.9 passed 1,479/1,479 pytest and 3/3 unanimous blind Codex lock audit (9.3 / 9.2 / 9.3; 0C/0M/0m)."
+      ],
+      "results_zh": [
+        "精确刻画单位尺度单侧缩放悬崖平方跳变（MXFP4 为 31/4，NVFP4 为 9），并证明锚定族上全步长正梯度下界的不可能性。",
+        "WikiText-2 字节模型上，误差反馈把 NVFP4 RTN 的灾难性发散（352.6 NLL）拉回 2.426（PPL 11.32），并改善 MXFP4 RTN（2.550 → 2.430）；诚实负对照：两种 4 位极步方案均未追平 FP32 Polar（2.390 NLL）。",
+        "配套 CPU 工具包 lattice_opt v0.2.9 通过 1,479/1,479 pytest 与三审 Codex 全票零缺陷锁定（9.3 / 9.2 / 9.3）。"
+      ],
+      "check": "1,479/1,479 pytest · 3/3 Codex-locked (9.3/9.2/9.3) · lattice_opt v0.2.9",
+      "check_zh": "1,479/1,479 pytest · 三审 Codex 锁定（9.3/9.2/9.3）· lattice_opt v0.2.9",
+      "pdf": "assets/papers/N04_lattice_lowbit_opt.pdf",
+      "pdf_sha256": "1755a8644e2cb441ecae03c1c4c852e77cc7519869a4699e8a50a6d58b623cab",
+      "repo": "https://github.com/yoyo-wu98/mathematical-monographs/tree/main/nonconvex_d7/N04_lattice_lowbit_opt",
+      "archive": "https://github.com/yoyo-wu98/mathematical-monographs/blob/main/nonconvex_d7/N04_lattice_lowbit_opt/paper/paper.tex",
+      "verifier": "https://github.com/yoyo-wu98/mathematical-monographs/blob/main/nonconvex_d7/N04_lattice_lowbit_opt/code/verify_theory_d.py",
+      "engine": "lattice_opt"
+    },
+    {
+      "code": "N05",
+      "num": "N05",
+      "series": "nonconvex_d7",
+      "slug": "n05",
+      "pages": "11 pp.",
+      "date": "2027-01-02",
+      "title": "When Can We Skip the Polar Step? Sharp Stable-Rank Certificates for Adaptive Geometry and Streaming Damped Bures–Wasserstein Transport",
+      "title_zh": "何时可以跳过极分解步？自适应几何的紧稳定秩证书与流式阻尼 Bures–Wasserstein 输运",
+      "short": "Stable-rank polar skipping",
+      "short_zh": "稳定秩极步跳过门控",
+      "summary": "Solves both fixed-stable-rank extremal problems for polar-vs-gradient descent, turns them into a conservative SVD-free interval gate, and derives a scale-independent condition ceiling for streaming BW whitening.",
+      "summary_zh": "求解固定稳定秩下极步对比梯度步的上下极值问题，将其转化为保守免 SVD 区间门控，并推导流式阻尼 Bures–Wasserstein 白化的尺度无关条件数上界。",
+      "abstract": "A polar update maximizes the linearized decrease at a given spectral norm. How much of its smoothness guarantee can a rescaled gradient recover? We solve both fixed-stable-rank extremal problems for this comparison. The largest possible ratio at matrix width $k$ is $(1+\\sqrt{k})^2/4$, yet the ratio collapses to one at both endpoints. We turn these bounds into a conservative, SVD-free gate using a two-sided interval, exhibit the failure of a power estimate alone, and derive a scale-independent condition ceiling for streaming Kronecker whitening via Gaussian transport. CPU tests separate model gains, kernel cost and held-out losses: none implies the others.",
+      "abstract_zh": "在给定谱范数下，极更新极大化线性化下降；重标度梯度最多能恢复其中多大比例？本文精确求解固定稳定秩下的上下极值：矩阵宽度为 $k$ 时最大比值为 $(1+\\sqrt{k})^2/4$，而在两端均坍塌至 $1$。由此构造免 SVD 双侧区间保守门控（并证伪单点幂迭代估计），另推导高斯输运下流式 Kronecker 白化的尺度无关条件数上界。CPU 实测将模型收益、算子耗时与留出集损失清楚分开：三者互不蕴含。",
+      "results": [
+        "Sharp fixed-stable-rank envelope peaks at (1+√k)²/4 and collapses to 1 at both rank-1 and flat endpoints; the two-sided interval gate skips 100% of polar steps in both boundary regimes with 0 ceiling misses (vs 4 misses for point power estimates).",
+        "Streaming damped BW whitening eliminates 3/3 sparse-stress divergences of FrozenBW (0/3 failures), while candidly CPU Python power-iteration gate overhead makes Routed slower than direct Polar on WikiText-2 byte LM (59.2 vs 14.9 ms/step).",
+        "Companion CPU wheel reff_geo_opt v0.2.11 passed 3,352/3,352 pytest and 3/3 unanimous 10.0/10.0/10.0 blind Codex lock audit."
+      ],
+      "results_zh": [
+        "紧稳定秩包络在中间态峰值达 (1+√k)²/4 并在近秩 1 与平坦谱两端坍塌至 1；双侧区间门控在两端跳过 100% 极步且 0 次漏判（单点幂迭代漏判 4 次）。",
+        "流式阻尼 BW 消除 FrozenBW 在稀疏压力下的 3/3 发散（降至 0/3）；诚实负对照：WikiText-2 字节 CPU 实测中 Python 幂迭代门控开销使 Routed 慢于直接 Polar（59.2 对 14.9 ms/步）。",
+        "配套 CPU 工具包 reff_geo_opt v0.2.11 通过 3,352/3,352 pytest 与三审 Codex 全票 10.0/10.0/10.0 零缺陷锁定。"
+      ],
+      "check": "3,352/3,352 pytest · 3/3 Codex-locked (10.0/10.0/10.0) · reff_geo_opt v0.2.11",
+      "check_zh": "3,352/3,352 pytest · 三审 Codex 锁定（10.0/10.0/10.0）· reff_geo_opt v0.2.11",
+      "pdf": "assets/papers/N05_reff_routed_opt.pdf",
+      "pdf_sha256": "52e341a8c5ef64cc0a9881040141f4ec27e4405fdce40747e56a6b4f1c89bfb8",
+      "repo": "https://github.com/yoyo-wu98/mathematical-monographs/tree/main/nonconvex_d7/N05_reff_routed_opt",
+      "archive": "https://github.com/yoyo-wu98/mathematical-monographs/blob/main/nonconvex_d7/N05_reff_routed_opt/paper/paper.tex",
+      "verifier": "https://github.com/yoyo-wu98/mathematical-monographs/blob/main/nonconvex_d7/N05_reff_routed_opt/code/verify_theory_e.py",
+      "engine": "reff_geo_opt"
+    },
+    {
+      "code": "N06",
+      "num": "N06",
+      "series": "nonconvex_d7",
+      "slug": "n06",
+      "pages": "19 pp.",
+      "date": "2027-01-02",
+      "title": "Stochastic Nonconvex Optimization in Constant Dimension: Gaussian Lower Bounds, Mesoscopic Riverbeds and Mean-Squared Smoothness",
+      "title_zh": "常数维随机非凸优化：高斯噪声下界、介观河床与均方光滑性",
+      "short": "Stochastic critical dimension d* = 14",
+      "short_zh": "随机临界维数 d* = 14",
+      "summary": "Proves that fourteen dimensions already suffice for stochastic gradient descent to be minimax optimal under independent additive Gaussian gradient noise, plus cubic lower bounds under mean-squared smoothness.",
+      "summary_zh": "证明仅需 14 维即可在独立加性高斯梯度噪声下确立随机梯度下降的极小极大最优性，并给出均方光滑配对预言机下的三次方下界。",
+      "abstract": "How many dimensions suffice for stochastic gradient descent to be optimal? For a smooth objective with bounded initial gap, fourteen suffice, even for independent additive Gaussian gradient noise. In dimensions one and two we give gradient-only algorithms with respective powers two and three, up to logarithms, under just a variance bound. The lower bound compares the real experiment separately to a censored experiment at each leaf of a random descent channel; stopping before a deterministic information budget makes the charges summable. A separate vector-valued oracle based on dyadic signal sizes gives the cubic lower bound under mean-squared smoothness with paired evaluations.",
+      "abstract_zh": "多少维足以让随机梯度下降达到极小极大最优？对有界初值差的光滑目标，即便仅施加独立加性高斯梯度噪声，14 维即已足够。在 1 维与 2 维我们给出仅依赖方差界与梯度的算法，复杂度幂次在对数因子内分别为 2 与 3。下界通过逐叶截尾对比与确定性信息预算可加性完成；另以二进信号尺度向量预言机给出配对均方光滑下的三次方下界。",
+      "results": [
+        "Establishes Ω(ε⁻⁴) minimax optimality of SGD in fixed constant dimension d* = 14 under independent additive Gaussian gradient noise.",
+        "Gives gradient-only Õ(ε⁻²) (d = 1) and Õ(ε⁻³) (d = 2) upper bounds and a dyadic-signal Ω(ε⁻³) lower bound under mean-squared smoothness.",
+        "3/3 unanimous blind Codex lock audit PASS (9.5 / 9.5 / 9.5; 0 Critical, 0 Major, 0 Minor)."
+      ],
+      "results_zh": [
+        "在独立加性高斯梯度噪声下，于固定常数维 d* = 14 建立随机梯度下降的 Ω(ε⁻⁴) 极小极大最优性。",
+        "给出 d = 1 的 Õ(ε⁻²) 与 d = 2 的 Õ(ε⁻³) 仅梯度上界，以及配对均方光滑下的 Ω(ε⁻³) 下界。",
+        "三审 Codex 盲审全票零缺陷锁定（9.5 / 9.5 / 9.5；0C / 0M / 0m）。"
+      ],
+      "check": "d* = 14 stochastic SGD optimality · 3/3 Codex-locked (9.5/9.5/9.5)",
+      "check_zh": "d* = 14 随机 SGD 最优性 · 三审 Codex 锁定（9.5/9.5/9.5）",
+      "pdf": "assets/papers/N06_stochastic_critical_dim.pdf",
+      "pdf_sha256": "c397f14cc73694dda4927a9c291ac4a0cafe6d47f216af6721875dacbdb8bf81",
+      "repo": "https://github.com/yoyo-wu98/mathematical-monographs/tree/main/nonconvex_d7/N06_stochastic_critical_dim",
+      "archive": "https://github.com/yoyo-wu98/mathematical-monographs/blob/main/nonconvex_d7/N06_stochastic_critical_dim/paper/paper.tex",
+      "verifier": "https://github.com/yoyo-wu98/mathematical-monographs/blob/main/nonconvex_d7/N06_stochastic_critical_dim/code/verify_paper_f.py",
+      "engine": null
+    },
+    {
+      "code": "N07",
+      "num": "N07",
+      "series": "nonconvex_d7",
+      "slug": "n07",
+      "pages": "19 pp.",
+      "date": "2027-01-02",
+      "title": "Stationarity with a Lipschitz Hessian in Six Dimensions: Smooth Riverbeds, Serial Sheets and the Cost of Quadratic Gates",
+      "title_zh": "六维空间中的 Lipschitz-Hessian 驻点复杂度：光滑河床、串行薄片与二次门控代价",
+      "short": "Lipschitz-Hessian in R⁶",
+      "short_zh": "六维 Lipschitz-Hessian 下界",
+      "summary": "Constructs smooth functions on R⁶ requiring Ω(Δ√L₂ ε⁻³/²) exact value–gradient queries for randomized stationarity search, matching higher-order p ≥ 2 exponents in six dimensions.",
+      "summary_zh": "在 R⁶ 上构造光滑随机函数族，证明随机驻点搜索需 Ω(Δ√L₂ ε⁻³/²) 次精确函数值与梯度查询，并在同样六维覆盖全部 p ≥ 2 高阶光滑指数。",
+      "abstract": "We construct a distribution of smooth functions on $\\mathbb{R}^6$ requiring $\\Omega(\\Delta\\sqrt{L_2}\\,\\eps^{-3/2})$ exact value–gradient queries for randomized stationarity search, provided $L_1\\ge C\\Delta^{1/3}L_2^{2/3}$ and the displayed scale is sufficiently large. A quartic well controls the third derivative; a growing hierarchy with a bounded terminal scale removes the loss in the exponent. The same six coordinates suffice for the regularization exponent at every integer order $p\\ge 2$. We also solve the multi-axial serial-sheet scale programs and quantify the dimension cost of scheduled quadratic cascades.",
+      "abstract_zh": "我们在 $\\mathbb{R}^6$ 上构造光滑函数分布，在 $L_1\\ge C\\Delta^{1/3}L_2^{2/3}$ 下证明任何随机驻点算法都至少需要 $\\Omega(\\Delta\\sqrt{L_2}\\,\\eps^{-3/2})$ 次精确函数值与梯度查询。四次势阱控制三阶导数，有界终端尺度的递增层级消除了指数损失；同样的六维坐标足以覆盖任意整数阶 $p\\ge 2$ 的正则化指数，并刻画多轴串行薄片排程与二次级联的维数代价。",
+      "results": [
+        "Proves Ω(Δ√L₂ ε⁻³/²) randomized first-order query complexity for Lipschitz-Hessian stationarity already in R⁶ (and matches p ≥ 2 regularization exponents in the same six dimensions).",
+        "Solves multi-axial serial-sheet scale programs showing rank-1 riverbeds achieve the optimal certificate threshold, and quantifies scheduled quadratic-cascade dimension costs.",
+        "3/3 unanimous blind Codex lock audit PASS (9.5 / 9.5 / 9.5; 0 Critical, 0 Major, 0 Minor)."
+      ],
+      "results_zh": [
+        "在六维空间 R⁶ 证明 Lipschitz-Hessian 驻点搜索的 Ω(Δ√L₂ ε⁻³/²) 随机一阶查询下界，并以同样六维覆盖所有 p ≥ 2 阶正则化指数。",
+        "求解多轴串行薄片尺度规划，证明秩 1 河床已达该证书类的最优阈值，并量化排程二次级联的维数代价。",
+        "三审 Codex 盲审全票零缺陷锁定（9.5 / 9.5 / 9.5；0C / 0M / 0m）。"
+      ],
+      "check": "R⁶ Ω(ε⁻³/²) Lipschitz-Hessian bound · 3/3 Codex-locked (9.5/9.5/9.5)",
+      "check_zh": "R⁶ Ω(ε⁻³/²) Lipschitz-Hessian 下界 · 三审 Codex 锁定（9.5/9.5/9.5）",
+      "pdf": "assets/papers/N07_beyond_1d_riverbed.pdf",
+      "pdf_sha256": "0b03ebdc9c1a5d5fc61a08d0744fd5401cdb821ff7d1d34ccb6e87f6f3656d61",
+      "repo": "https://github.com/yoyo-wu98/mathematical-monographs/tree/main/nonconvex_d7/N07_beyond_1d_riverbed",
+      "archive": "https://github.com/yoyo-wu98/mathematical-monographs/blob/main/nonconvex_d7/N07_beyond_1d_riverbed/paper/paper.tex",
+      "verifier": "https://github.com/yoyo-wu98/mathematical-monographs/blob/main/nonconvex_d7/N07_beyond_1d_riverbed/code/verify_paper_g.py",
+      "engine": null
     }
   ],
 
@@ -1325,7 +1597,7 @@ window.SITE_DATA = {
       "version": "3.10.0",
       "wheel_name": "bw_precond-3.10.0-py3-none-any.whl",
       "wheel_sha256": "733c7f8167c0c966c98d179766a0a7fc26f96e7f2628af4b1c06e4a185cd29dc",
-      "release_download_url": "https://github.com/yoyo-wu98/mathematical-monographs/releases/download/v3.0.0/bw_precond-3.10.0-py3-none-any.whl",
+      "release_download_url": "https://github.com/yoyo-wu98/mathematical-monographs/releases/download/v4.0.0/bw_precond-3.10.0-py3-none-any.whl",
       "public_api": [
         "BWLinear",
         "solve_bw_full",
@@ -1769,7 +2041,7 @@ window.SITE_DATA = {
       "version": "0.4.0",
       "wheel_name": "kv_geom_cache-0.4.0-py3-none-any.whl",
       "wheel_sha256": "886f60c971427eb17083f151183ab34662fc2a0b03821093219b66daeb829e0d",
-      "release_download_url": "https://github.com/yoyo-wu98/mathematical-monographs/releases/download/v3.0.0/kv_geom_cache-0.4.0-py3-none-any.whl",
+      "release_download_url": "https://github.com/yoyo-wu98/mathematical-monographs/releases/download/v4.0.0/kv_geom_cache-0.4.0-py3-none-any.whl",
       "public_api": [
         "KVGeomCache",
         "Gauge",
@@ -1887,7 +2159,7 @@ window.SITE_DATA = {
       "version": "0.4.0",
       "wheel_name": "cheby_muon-0.4.0-py3-none-any.whl",
       "wheel_sha256": "48e883a96099d1940567060dd7c28ccd0e5e719729d4f6bba15681cfc37e40d8",
-      "release_download_url": "https://github.com/yoyo-wu98/mathematical-monographs/releases/download/v3.0.0/cheby_muon-0.4.0-py3-none-any.whl",
+      "release_download_url": "https://github.com/yoyo-wu98/mathematical-monographs/releases/download/v4.0.0/cheby_muon-0.4.0-py3-none-any.whl",
       "public_api": [
         "ChebySoftPolarMuon",
         "chebyshev_mp",
@@ -2007,7 +2279,7 @@ window.SITE_DATA = {
       "version": "0.3.0",
       "wheel_name": "lambert_rlvr-0.3.0-py3-none-any.whl",
       "wheel_sha256": "bcd425a462e936f9ba4b853dd4dd4eec0208162600a9cfd057a8a5bf1f66461f",
-      "release_download_url": "https://github.com/yoyo-wu98/mathematical-monographs/releases/download/v3.0.0/lambert_rlvr-0.3.0-py3-none-any.whl",
+      "release_download_url": "https://github.com/yoyo-wu98/mathematical-monographs/releases/download/v4.0.0/lambert_rlvr-0.3.0-py3-none-any.whl",
       "public_api": [
         "LambertBellmanScheduler",
         "CollapseMonitor",
@@ -2137,7 +2409,7 @@ window.SITE_DATA = {
       "version": "0.3.0",
       "wheel_name": "geom_stabilizer-0.3.0-py3-none-any.whl",
       "wheel_sha256": "df3b9378ad684fed8bc99fc2d54091271c4e1bfadab3f361b5f1714d9f67e6eb",
-      "release_download_url": "https://github.com/yoyo-wu98/mathematical-monographs/releases/download/v3.0.0/geom_stabilizer-0.3.0-py3-none-any.whl",
+      "release_download_url": "https://github.com/yoyo-wu98/mathematical-monographs/releases/download/v4.0.0/geom_stabilizer-0.3.0-py3-none-any.whl",
       "public_api": [
         "GeomAttentionGuard",
         "DepthScaledMuon",
@@ -2281,7 +2553,7 @@ window.SITE_DATA = {
       "version": "0.3.0",
       "wheel_name": "skip_cayley_ssm-0.3.0-py3-none-any.whl",
       "wheel_sha256": "eb5a91e5ed1d9f4218576d095c0777d0a5782893a4d98816885d3617547c69a1",
-      "release_download_url": "https://github.com/yoyo-wu98/mathematical-monographs/releases/download/v3.0.0/skip_cayley_ssm-0.3.0-py3-none-any.whl",
+      "release_download_url": "https://github.com/yoyo-wu98/mathematical-monographs/releases/download/v4.0.0/skip_cayley_ssm-0.3.0-py3-none-any.whl",
       "public_api": [
         "SkipCayleyHybridBlock",
         "SkipRouter",
@@ -2406,7 +2678,7 @@ window.SITE_DATA = {
       "version": "0.2.1",
       "wheel_name": "tri_quant-0.2.1-py3-none-any.whl",
       "wheel_sha256": "0f6319beff31fb8fde4069bdb1129d29960f1e792801f71152430fa392fe138b",
-      "release_download_url": "https://github.com/yoyo-wu98/mathematical-monographs/releases/download/v3.0.0/tri_quant-0.2.1-py3-none-any.whl",
+      "release_download_url": "https://github.com/yoyo-wu98/mathematical-monographs/releases/download/v4.0.0/tri_quant-0.2.1-py3-none-any.whl",
       "public_api": [
         "balance_qkv",
         "encode_decode",
@@ -2535,7 +2807,7 @@ window.SITE_DATA = {
       "version": "0.3.0",
       "wheel_name": "dyadic_muon-0.3.0-py3-none-any.whl",
       "wheel_sha256": "960263e90741c3bcf6a56430bb7d9e149a3b53029eafab86b245efd2b65c6689",
-      "release_download_url": "https://github.com/yoyo-wu98/mathematical-monographs/releases/download/v3.0.0/dyadic_muon-0.3.0-py3-none-any.whl",
+      "release_download_url": "https://github.com/yoyo-wu98/mathematical-monographs/releases/download/v4.0.0/dyadic_muon-0.3.0-py3-none-any.whl",
       "public_api": [
         "DyadicMuon",
         "quantize",
@@ -2666,7 +2938,7 @@ window.SITE_DATA = {
       "version": "0.3.3",
       "wheel_name": "tt_shampoo-0.3.3-py3-none-any.whl",
       "wheel_sha256": "88b30145f6110315ed8dd7cf18f10d2caf2a54a3081a3a134e9a22c5590c2f9f",
-      "release_download_url": "https://github.com/yoyo-wu98/mathematical-monographs/releases/download/v3.0.0/tt_shampoo-0.3.3-py3-none-any.whl",
+      "release_download_url": "https://github.com/yoyo-wu98/mathematical-monographs/releases/download/v4.0.0/tt_shampoo-0.3.3-py3-none-any.whl",
       "public_api": [
         "TTShampoo",
         "diagnose",
@@ -2784,7 +3056,7 @@ window.SITE_DATA = {
       "version": "0.4.0",
       "wheel_name": "ultrametric_router-0.4.0-py3-none-any.whl",
       "wheel_sha256": "f89fadba1d034a74443b794e4f98849918ced4fe0f5536eb3162f54518c7bfe1",
-      "release_download_url": "https://github.com/yoyo-wu98/mathematical-monographs/releases/download/v3.0.0/ultrametric_router-0.4.0-py3-none-any.whl",
+      "release_download_url": "https://github.com/yoyo-wu98/mathematical-monographs/releases/download/v4.0.0/ultrametric_router-0.4.0-py3-none-any.whl",
       "public_api": [
         "UltrametricMoERouter",
         "UltrametricPrefixAttention",
@@ -2923,7 +3195,7 @@ window.SITE_DATA = {
       "version": "0.3.0",
       "wheel_name": "arb_tensor_engine-0.3.0-py3-none-any.whl",
       "wheel_sha256": "79b2fd3bdf1384317f6dc37556c241c6a83f31a14adbd6c75925b1a50bd91203",
-      "release_download_url": "https://github.com/yoyo-wu98/mathematical-monographs/releases/download/v3.0.0/arb_tensor_engine-0.3.0-py3-none-any.whl",
+      "release_download_url": "https://github.com/yoyo-wu98/mathematical-monographs/releases/download/v4.0.0/arb_tensor_engine-0.3.0-py3-none-any.whl",
       "public_api": [
         "Book",
         "solve",
@@ -3028,6 +3300,625 @@ window.SITE_DATA = {
       "tangible_gain_zh": "基础模拟中，联合规则和经验规则的期末现金分别为 22.19585 和 22.59440；限量且延迟退出时，两者均转负（−11.654 和 −7.385）。",
       "gap_en": "These are synthetic cash balances, not market returns; the engine has no live exchange connection.",
       "gap_zh": "这里只报告模拟现金余额，不代表市场收益，也没有接入实盘交易所。"
+    },
+    {
+      "id": "N02",
+      "package": "geo_minimax_opt",
+      "version": "0.2.14",
+      "wheel_name": "geo_minimax_opt-0.2.14-py3-none-any.whl",
+      "wheel_sha256": "8b4e2bb76e9f98e24fa13637d83d925dfb0657d465c38cb8970b9a7a90206b97",
+      "release_download_url": "https://github.com/yoyo-wu98/mathematical-monographs/releases/download/v4.0.0/geo_minimax_opt-0.2.14-py3-none-any.whl",
+      "public_api": [
+        "EuclideanGD",
+        "AdamWRef",
+        "PolarMuon",
+        "BWPrecondGD",
+        "LowPrecisionAdapter",
+        "polar",
+        "effective_rank",
+        "condition_number",
+        "audit",
+        "stall_threshold"
+      ],
+      "purpose": "Transactional binary64 reference optimizers, spectral descent certificates, and directed rounding thresholds.",
+      "purpose_zh": "事务性双精度参考优化器、谱下降证书与定向低精度舍入阈值。",
+      "repo": "https://github.com/yoyo-wu98/mathematical-monographs/tree/main/nonconvex_d7/N02_noneuclidean_minimax/geo_minimax_opt",
+      "quickstart": "from geo_minimax_opt import PolarMuon\nfrom importlib.metadata import version\n\nprint(version(\"geo_minimax_opt\"))  # 0.2.14",
+      "short": "Geometry-aware optimizers",
+      "short_zh": "几何感知参考优化器",
+      "abstract": "Compare Euclidean GD, AdamW, PolarMuon, and streaming/frozen BW preconditioning under FP32 and BF16 weight writes with exact bounded-window rational replay.",
+      "abstract_zh": "在 FP32 与 BF16 权重写回下对比 SGD-M、AdamW、PolarMuon 与流式/冻结 BW 预条件，支持有界窗口内精确有理数回放。",
+      "paper_code": "N02",
+      "paper_slug": "N02_noneuclidean_minimax",
+      "chart_repo_path": "mathematical-monographs/nonconvex_d7/N02_noneuclidean_minimax/benchmarks/geo_opt_chart.svg",
+      "chart_site_filename": "n02_geo_minimax_opt_bench.svg",
+      "showcase_repo_url": "https://github.com/yoyo-wu98/mathematical-monographs/blob/main/nonconvex_d7/N02_noneuclidean_minimax/README.md",
+      "tagline_en": "Separate gradient-geometry changes from fixed-step limits and FP32 vs BF16 write rounding on CPU.",
+      "tagline_zh": "在 CPU 上分离梯度几何变化、固定步长限制与 FP32/BF16 写回舍入效应。",
+      "use_cases_en": [
+        "Audit spectral effective rank and directed rounding stall thresholds.",
+        "Compare FP32 vs BF16 writes across five reference optimizers."
+      ],
+      "use_cases_zh": [
+        "审计矩阵梯度有效秩与低精度停滞阈值。",
+        "横向对比五种参考优化器在 FP32 与 BF16 写回下的表现。"
+      ],
+      "headline_metrics": [
+        {
+          "label_en": "AdamW Held NLL (FP32)",
+          "label_zh": "AdamW 留出 NLL (FP32)",
+          "value": "2.5315",
+          "context_en": "3-seed mean at 120 updates",
+          "context_zh": "120 步三测试种子均值"
+        },
+        {
+          "label_en": "PolarMuon Held NLL (FP32)",
+          "label_zh": "PolarMuon 留出 NLL (FP32)",
+          "value": "2.5748",
+          "context_en": "NS6+EMA vs SGD-M 2.6695",
+          "context_zh": "NS6+EMA，对照 SGD-M 2.6695"
+        },
+        {
+          "label_en": "Schatten Embedding",
+          "label_zh": "Schatten 嵌入常数",
+          "value": "≥ 1/3",
+          "context_en": "Sharpened from 1/49",
+          "context_zh": "从 1/49 提升至至少 1/3"
+        }
+      ],
+      "benchmark_table": {
+        "columns_en": [
+          "Write",
+          "Method",
+          "Held NLL ↓",
+          "SD",
+          "Update ms ↓"
+        ],
+        "columns_zh": [
+          "写回格式",
+          "方案",
+          "留出 NLL ↓",
+          "标准差",
+          "更新耗时 ms ↓"
+        ],
+        "rows": [
+          [
+            "FP32",
+            "AdamW",
+            "2.5315",
+            "0.0162",
+            "2.154"
+          ],
+          [
+            "FP32",
+            "PolarMuon (NS6+EMA)",
+            "2.5748",
+            "0.0139",
+            "5.763"
+          ],
+          [
+            "FP32",
+            "SGD-M",
+            "2.6695",
+            "0.0091",
+            "1.589"
+          ],
+          [
+            "FP32",
+            "BW-frozen",
+            "2.7083",
+            "0.0075",
+            "2.391"
+          ],
+          [
+            "FP32",
+            "BW-stream",
+            "2.7225",
+            "0.0054",
+            "4.387"
+          ],
+          [
+            "BF16",
+            "AdamW",
+            "2.5312",
+            "0.0170",
+            "2.666"
+          ],
+          [
+            "BF16",
+            "PolarMuon (NS6+EMA)",
+            "2.5777",
+            "0.0145",
+            "5.200"
+          ],
+          [
+            "BF16",
+            "SGD-M",
+            "2.6869",
+            "0.0102",
+            "1.426"
+          ]
+        ]
+      },
+      "boundaries_en": "CPU binary64 reference only (no GPU/Torch dependency). On the 120-update WikiText-2 byte model, AdamW outperformed PolarMuon and both BW variants on held NLL.",
+      "boundaries_zh": "仅面向 CPU 双精度参考实现（无 GPU/Torch 依赖）。在 120 步 WikiText-2 字节模型上，AdamW 留出 NLL 优于 PolarMuon 及两种 BW 变体。",
+      "quickstart_py": "import numpy as np\nfrom geo_minimax_opt import PolarMuon, audit\n\nw = np.eye(4)\nopt = PolarMuon(lr=0.05)\nprint(audit(w))",
+      "verification_summary_en": "WikiText-2 byte LM (120 updates, 3 paired seeds) verified against paper/lm.tex. Archived pytest: 813/813 passed; 3/3 blind Codex 10.0/10.0/10.0 lock.",
+      "verification_summary_zh": "WikiText-2 字节语言模型（120 步，三配对种子）已与论文核对。pytest 813/813 全过，三审 Codex 全票 10.0/10.0/10.0 锁定。",
+      "chart_site_path": "assets/charts/n02_geo_minimax_opt_bench.svg",
+      "limit_en": "CPU reference; AdamW beats PolarMuon and BW on this short 120-update byte benchmark.",
+      "limit_zh": "CPU 参考包；在 120 步短程字节基准上，AdamW 领先于 PolarMuon 与 BW。",
+      "tier": 2,
+      "tier_en": "Conditional Prototype",
+      "tier_zh": "特定条件见效的研究原型",
+      "replaces_en": "Euclidean GD, AdamW, PolarMuon, and streaming/frozen BW under FP32 vs BF16 writes.",
+      "replaces_zh": "FP32 与 BF16 权重写回下的 SGD-M、AdamW、PolarMuon 与 BW 预条件对照。",
+      "what_changed_en": "Implements transactional binary64 step verification with bounded-window exact rational replay and spectral descent diagnostics.",
+      "what_changed_zh": "实现事务性双精度步长检验、有界窗口精确有理数回放与谱下降诊断工具。",
+      "tangible_gain_en": "Certifies the tightened ≥ 1/3 rectangular Schatten embedding and separates BF16 rounding stalls from update-geometry effects with 813/813 passing tests.",
+      "tangible_gain_zh": "以 813/813 全通过测试验证紧化的 ≥ 1/3 矩形 Schatten 嵌入，并清晰分离 BF16 写回停滞与几何更新效应。",
+      "gap_en": "CPU reference only; on the 120-step byte LM AdamW still achieved lower held NLL (2.5315) than PolarMuon (2.5748) and BW-stream (2.7225).",
+      "gap_zh": "纯 CPU 参考实现；120 步字节语言模型上 AdamW（2.5315）仍优于 PolarMuon（2.5748）与 BW-stream（2.7225）。"
+    },
+    {
+      "id": "N03",
+      "package": "varstep_geo_opt",
+      "version": "0.2.17",
+      "wheel_name": "varstep_geo_opt-0.2.17-py3-none-any.whl",
+      "wheel_sha256": "3773891f938ba0f80a312f46599bb3ba225ff4672e623eab68e9d1f84dbf9a9f",
+      "release_download_url": "https://github.com/yoyo-wu98/mathematical-monographs/releases/download/v4.0.0/varstep_geo_opt-0.2.17-py3-none-any.whl",
+      "public_api": [
+        "IdentityMetric",
+        "KroneckerMetric",
+        "DampedPolarMetric",
+        "polar",
+        "EuclideanGD",
+        "HeJiangGD",
+        "NACCGD",
+        "PolarMuon",
+        "NaivePolarVarStep",
+        "EpochSpectralHJ",
+        "EpochSpectralNACC",
+        "Result",
+        "he_jiang",
+        "nacc",
+        "inspect_table"
+      ],
+      "purpose": "Epoch-frozen spectral metrics for log-free O(ε⁻⁷/⁴) variable-step matrix optimization.",
+      "purpose_zh": "面向无对数因子 O(ε⁻⁷/⁴) 变步长矩阵优化的周期冻结谱度量。",
+      "repo": "https://github.com/yoyo-wu98/mathematical-monographs/tree/main/nonconvex_d7/N03_varstep_polar_muon/varstep_geo_opt",
+      "quickstart": "from varstep_geo_opt import EpochSpectralHJ\nfrom importlib.metadata import version\n\nprint(version(\"varstep_geo_opt\"))  # 0.2.17",
+      "short": "Epoch-frozen variable steps",
+      "short_zh": "周期冻结变步长",
+      "abstract": "Reuse one polar factorization across an entire He–Jiang or NACC variable-step epoch, cutting SVD counts dramatically while preserving log-free O(ε⁻⁷/⁴) complexity.",
+      "abstract_zh": "在整个 He–Jiang 或 NACC 变步长周期内复用单次极分解，在保持无对数因子 O(ε⁻⁷/⁴) 复杂度的同时大幅削减 SVD 次数。",
+      "paper_code": "N03",
+      "paper_slug": "N03_varstep_polar_muon",
+      "chart_repo_path": "mathematical-monographs/nonconvex_d7/N03_varstep_polar_muon/benchmarks/varstep_chart.svg",
+      "chart_site_filename": "n03_varstep_geo_opt_bench.svg",
+      "showcase_repo_url": "https://github.com/yoyo-wu98/mathematical-monographs/blob/main/nonconvex_d7/N03_varstep_polar_muon/README.md",
+      "tagline_en": "Transfer log-free He–Jiang and NACC variable-step schedules to matrix polar geometry with one SVD per epoch.",
+      "tagline_zh": "以每周期单次 SVD 将无对数因子 He–Jiang 与 NACC 变步长排程迁移到矩阵极几何。",
+      "use_cases_en": [
+        "Cut per-step polar SVD calls across variable-step epochs.",
+        "Inspect exact He–Jiang and NACC step tables via CLI."
+      ],
+      "use_cases_zh": [
+        "在变步长周期内大幅削减逐步极分解 SVD 次数。",
+        "通过命令行检查精确 He–Jiang 与 NACC 步长表。"
+      ],
+      "headline_metrics": [
+        {
+          "label_en": "Factorization SVDs",
+          "label_zh": "矩阵分解平均 SVD",
+          "value": "16.2",
+          "context_en": "vs PolarMuon 80.0 (5× fewer)",
+          "context_zh": "对照 PolarMuon 80.0（减至 1/5）"
+        },
+        {
+          "label_en": "Rosenbrock SVDs",
+          "label_zh": "Rosenbrock 平均 SVD",
+          "value": "16.1",
+          "context_en": "vs PolarMuon 80.0",
+          "context_zh": "对照 PolarMuon 80.0"
+        },
+        {
+          "label_en": "CPU Regression Suite",
+          "label_zh": "CPU 回归测试",
+          "value": "4,565/4,565",
+          "context_en": "258/258 eval parity",
+          "context_zh": "258/258 评测逐项一致"
+        }
+      ],
+      "benchmark_table": {
+        "columns_en": [
+          "Method",
+          "Factor Ratio ↓",
+          "Factor SVD ↓",
+          "Rosen Ratio ↓",
+          "Rosen SVD ↓"
+        ],
+        "columns_zh": [
+          "方法",
+          "分解残差比 ↓",
+          "分解 SVD ↓",
+          "Rosen 残差比 ↓",
+          "Rosen SVD ↓"
+        ],
+        "rows": [
+          [
+            "GD",
+            "0.0077",
+            "0.0",
+            "0.0214",
+            "0.0"
+          ],
+          [
+            "PolarMuon",
+            "0.0053",
+            "80.0",
+            "0.0127",
+            "80.0"
+          ],
+          [
+            "Raw polar",
+            "0.0018",
+            "80.0",
+            "0.0072",
+            "80.0"
+          ],
+          [
+            "Frozen HJ rel.",
+            "0.0050",
+            "16.2",
+            "0.0145",
+            "16.1"
+          ],
+          [
+            "Frozen NACC",
+            "0.0038",
+            "42.1",
+            "0.0183",
+            "49.3"
+          ]
+        ]
+      },
+      "boundaries_en": "CPU NumPy reference. Fewer SVDs did not produce consistent CPU wall-time or digits-generalization wins over PolarMuon (0.943 vs 0.960 full-batch acc). The optional CLI audit helper is scoped strictly to schema/count sanity checks; use code/replay_c.py for full trajectory replay.",
+      "boundaries_zh": "CPU NumPy 参考实现。更少的 SVD 未带来一致的 CPU 墙钟提速或手写数字泛化优势（全批准确率 0.943 对 PolarMuon 0.960）。可选 CLI audit 限定于 schema/计数校验，完整轨迹复现请使用 code/replay_c.py。",
+      "quickstart_py": "import numpy as np\nfrom varstep_geo_opt import EpochSpectralHJ\n\nx0 = np.full((2, 3), 0.4)\nout = EpochSpectralHJ(L=6, rho=6, eps=1e-6).minimize(lambda x: x - 2*np.sin(x), x0, budget=200)\nprint(out.status, out.evaluations, out.solves)",
+      "verification_summary_en": "3,182 trials checked via verify_theory_c.py; 4,565/4,565 pytest; 258/258 eval parity (8,249 SVDs); 0 Critical / 0 Major across 5 consecutive 3× blind Codex rounds (v0.2.17 frozen disposition).",
+      "verification_summary_zh": "3,182 组试验经 verify_theory_c.py 核验；4,565/4,565 pytest 全过；258/258 评测一致（8,249 次 SVD）；连续 5 轮三审 Codex 核心零重大/严重缺陷（v0.2.17 定格）。",
+      "chart_site_path": "assets/charts/n03_varstep_geo_opt_bench.svg",
+      "limit_en": "Fewer SVDs on matrix benchmarks, without consistent CPU wall-time or generalization gains over PolarMuon.",
+      "limit_zh": "矩阵基准上大幅减少 SVD，但未带来一致的 CPU 墙钟或泛化优势。",
+      "tier": 2,
+      "tier_en": "Conditional Prototype",
+      "tier_zh": "特定条件见效的研究原型",
+      "replaces_en": "Per-step PolarMuon vs epoch-frozen spectral He–Jiang and NACC variable-step schedules.",
+      "replaces_zh": "逐步极分解 PolarMuon 对比周期冻结谱 He–Jiang 与 NACC 变步长方案。",
+      "what_changed_en": "Freezes the damped polar metric across each variable-step epoch and adds persistent budget / noise-gate guards.",
+      "what_changed_zh": "在每个变步长周期内冻结阻尼极度量，并加入持久预算与噪声门控保护。",
+      "tangible_gain_en": "Cuts mean SVDs from 80.0 to 16.2 on factorization (median ratio 0.0050 vs 0.0053) and 16.1 on Rosenbrock while retaining O(ε⁻⁷/⁴) guarantees.",
+      "tangible_gain_zh": "在保持 O(ε⁻⁷/⁴) 理论保证的同时，将矩阵分解平均 SVD 从 80.0 降至 16.2（中位残差比 0.0050 对 0.0053），Rosenbrock 降至 16.1。",
+      "gap_en": "Dense small-matrix CPU reference; on digits classification PolarMuon still leads accuracy (0.960 vs 0.943) and CPU wall-time.",
+      "gap_zh": "小矩阵 CPU 参考实现；手写数字分类上 PolarMuon 在准确率（0.960 对 0.943）与 CPU 墙钟时间上仍占优。"
+    },
+    {
+      "id": "N04",
+      "package": "lattice_opt",
+      "version": "0.2.9",
+      "wheel_name": "lattice_opt-0.2.9-py3-none-any.whl",
+      "wheel_sha256": "7963a444f805cd59da21a0f590ec952dde78e722a79b4230184a1dd6e05e514a",
+      "release_download_url": "https://github.com/yoyo-wu98/mathematical-monographs/releases/download/v4.0.0/lattice_opt-0.2.9-py3-none-any.whl",
+      "public_api": [
+        "BF16",
+        "FP8_E4M3FN",
+        "MXFP4",
+        "NVFP4",
+        "quantize",
+        "encode",
+        "decode",
+        "hadamard",
+        "crest_factor",
+        "spacing",
+        "stall_threshold",
+        "LatticeSGD",
+        "LatticeAdamW",
+        "LatticePolarMuon",
+        "polar"
+      ],
+      "purpose": "Block-floating-point lattice optimization, dead-zone/scale-cliff diagnostics, error feedback, and Walsh rotation.",
+      "purpose_zh": "分块浮点格点优化、死区/缩放悬崖诊断、误差反馈与 Walsh 旋转模拟。",
+      "repo": "https://github.com/yoyo-wu98/mathematical-monographs/tree/main/nonconvex_d7/N04_lattice_lowbit_opt/lattice_opt",
+      "quickstart": "from lattice_opt import LatticeSGD\nfrom importlib.metadata import version\n\nprint(version(\"lattice_opt\"))  # 0.2.9",
+      "short": "Low-bit lattice optimizers",
+      "short_zh": "低比特格点优化器",
+      "abstract": "Simulate BF16, FP8 E4M3FN, MXFP4, and local NVFP4 weight grids with RTN, stochastic rounding, error feedback, Walsh rotation, and polar updates.",
+      "abstract_zh": "模拟 BF16、FP8 E4M3FN、MXFP4 与局部 NVFP4 权重格点上的就近舍入、随机舍入、误差反馈、Walsh 旋转与极更新。",
+      "paper_code": "N04",
+      "paper_slug": "N04_lattice_lowbit_opt",
+      "chart_repo_path": "mathematical-monographs/nonconvex_d7/N04_lattice_lowbit_opt/benchmarks/lattice_opt_chart.svg",
+      "chart_site_filename": "n04_lattice_opt_bench.svg",
+      "showcase_repo_url": "https://github.com/yoyo-wu98/mathematical-monographs/blob/main/nonconvex_d7/N04_lattice_lowbit_opt/README.md",
+      "tagline_en": "Diagnose shared-exponent dead zones and scale cliffs on MXFP4/NVFP4 grids and test error feedback on CPU.",
+      "tagline_zh": "诊断 MXFP4/NVFP4 共享指数格点上的死区与缩放悬崖，并在 CPU 上检验误差反馈。",
+      "use_cases_en": [
+        "Audit MXFP4/NVFP4 stall thresholds and scale-cliff jumps via CLI.",
+        "Compare RTN, SR, EF32/EF16, Walsh rotation, and Polar updates."
+      ],
+      "use_cases_zh": [
+        "用命令行诊断 MXFP4/NVFP4 停滞阈值与缩放悬崖跳变。",
+        "对比 RTN、随机舍入、误差反馈、Walsh 旋转与极更新。"
+      ],
+      "headline_metrics": [
+        {
+          "label_en": "NVFP4 RTN → EF32",
+          "label_zh": "NVFP4 误差反馈挽救",
+          "value": "352.6 → 2.426",
+          "context_en": "WikiText-2 byte NLL (PPL 11.32)",
+          "context_zh": "WikiText-2 字节 NLL（PPL 11.32）"
+        },
+        {
+          "label_en": "MXFP4 RTN → R-EF",
+          "label_zh": "MXFP4 旋转误差反馈",
+          "value": "2.550 → 2.430",
+          "context_en": "WikiText-2 byte NLL (PPL 11.36)",
+          "context_zh": "WikiText-2 字节 NLL（PPL 11.36）"
+        },
+        {
+          "label_en": "CPU Regression Suite",
+          "label_zh": "CPU 回归测试",
+          "value": "1,479/1,479",
+          "context_en": "3/3 Codex locked",
+          "context_zh": "三审 Codex 全票锁定"
+        }
+      ],
+      "benchmark_table": {
+        "columns_en": [
+          "Grid",
+          "Method",
+          "Test NLL ↓",
+          "Test PPL ↓",
+          "State B/param"
+        ],
+        "columns_zh": [
+          "格点",
+          "方法",
+          "测试 NLL ↓",
+          "测试 PPL ↓",
+          "状态字节/参数"
+        ],
+        "rows": [
+          [
+            "FP32",
+            "Polar (ref)",
+            "2.390",
+            "10.92",
+            "4"
+          ],
+          [
+            "FP32",
+            "AdamW (ref)",
+            "2.424",
+            "11.29",
+            "8"
+          ],
+          [
+            "MXFP4",
+            "RTN",
+            "2.550",
+            "12.80",
+            "8"
+          ],
+          [
+            "MXFP4",
+            "R-EF (Walsh + EF)",
+            "2.430",
+            "11.36",
+            "12"
+          ],
+          [
+            "MXFP4",
+            "P-H-EF (Polar)",
+            "2.435",
+            "11.42",
+            "8"
+          ],
+          [
+            "NVFP4",
+            "RTN",
+            "352.6",
+            "diverged",
+            "8"
+          ],
+          [
+            "NVFP4",
+            "SR",
+            "2.984",
+            "19.82",
+            "8"
+          ],
+          [
+            "NVFP4",
+            "EF32",
+            "2.426",
+            "11.32",
+            "12"
+          ]
+        ]
+      },
+      "boundaries_en": "CPU reference simulation (local 480-max NVFP4 variant, not a vendor packed kernel). Error feedback requires extra residual memory (10–12 B/param) and neither 4-bit polar variant matches FP32 Polar (2.390 NLL).",
+      "boundaries_zh": "CPU 参考模拟（局部 480-max NVFP4 变体，非厂商打包内核）。误差反馈需要额外残差存储（10–12 字节/参数），且两种 4 位极步方案均未追平 FP32 Polar（2.390 NLL）。",
+      "quickstart_py": "import numpy as np\nfrom lattice_opt import LatticeSGD\n\nw = np.r_[6., np.zeros(31)]\nopt = LatticeSGD([w], lr=0.125, fmt=\"mxfp4\", mode=\"ef\")\nfor _ in range(3):\n    opt.step([-np.eye(32)[1]])\nprint(w[1])  # 0.5",
+      "verification_summary_en": "WikiText-2 byte LM (3 seeds) & two matrix tasks verified via verify_theory_d.py. Archived pytest: 1,479/1,479 passed; 3/3 blind Codex lock (9.3/9.2/9.3).",
+      "verification_summary_zh": "WikiText-2 字节模型（三测试种子）与两项矩阵任务经 verify_theory_d.py 核验。pytest 1,479/1,479 全过，三审 Codex 锁定（9.3/9.2/9.3）。",
+      "chart_site_path": "assets/charts/n04_lattice_opt_bench.svg",
+      "limit_en": "CPU simulator; error feedback adds state bytes and 4-bit polar still trails FP32 Polar.",
+      "limit_zh": "CPU 模拟器；误差反馈增加状态显存，4 位极步仍落后于 FP32 Polar。",
+      "tier": 2,
+      "tier_en": "Conditional Prototype",
+      "tier_zh": "特定条件见效的研究原型",
+      "replaces_en": "RTN and stochastic rounding on BF16, FP8 E4M3FN, MXFP4, and NVFP4 parameter grids.",
+      "replaces_zh": "BF16、FP8 E4M3FN、MXFP4 与 NVFP4 格点上的就近舍入（RTN）与随机舍入（SR）。",
+      "what_changed_en": "Adds virtual-iterate error feedback (EF32/EF16), Walsh-Hadamard crest control, and exact block-cliff auditing.",
+      "what_changed_zh": "加入虚拟迭代误差反馈（EF32/EF16）、Walsh-Hadamard 峰值因子控制与精确块悬崖审计。",
+      "tangible_gain_en": "Rescues NVFP4 RTN divergence (352.6 → 2.426 NLL, PPL 11.32) and cuts MXFP4 RTN perplexity from 12.80 to 11.36 (R-EF) on WikiText-2 byte LM.",
+      "tangible_gain_zh": "在 WikiText-2 字节模型上消除 NVFP4 RTN 发散（352.6 → 2.426 NLL，PPL 11.32），并将 MXFP4 RTN 困惑度从 12.80 降至 11.36（R-EF）。",
+      "gap_en": "CPU simulation without hardware 4-bit kernels; error feedback uses extra residual bytes and neither 4-bit polar variant matches FP32 Polar (10.92 PPL).",
+      "gap_zh": "无硬件 4 位内核加速；误差反馈增加残差存储开销，且 4 位极步仍未追平 FP32 Polar（10.92 PPL）。"
+    },
+    {
+      "id": "N05",
+      "package": "reff_geo_opt",
+      "version": "0.2.11",
+      "wheel_name": "reff_geo_opt-0.2.11-py3-none-any.whl",
+      "wheel_sha256": "d99f71e57ac589f5434feacb7806561e46c77c24742f42bff0ffc399f197a574",
+      "release_download_url": "https://github.com/yoyo-wu98/mathematical-monographs/releases/download/v4.0.0/reff_geo_opt-0.2.11-py3-none-any.whl",
+      "public_api": [
+        "stable_rank",
+        "effective_rank",
+        "lower_rank",
+        "gain_ceiling",
+        "gain_interval",
+        "audit",
+        "power_iteration",
+        "SpectralGate",
+        "peak",
+        "AdamWBaseline",
+        "PurePolarMuon",
+        "StreamingDampedBW",
+        "FrozenBW",
+        "ReffRoutedOptimizer",
+        "BWState",
+        "NormalizedGD",
+        "model_step",
+        "polar_ns"
+      ],
+      "purpose": "SVD-free two-sided stable-rank polar-skipping gates and streaming damped Bures–Wasserstein whitening.",
+      "purpose_zh": "免 SVD 双侧稳定秩极步跳过门控与流式阻尼 Bures–Wasserstein 白化。",
+      "repo": "https://github.com/yoyo-wu98/mathematical-monographs/tree/main/nonconvex_d7/N05_reff_routed_opt/reff_geo_opt",
+      "quickstart": "from reff_geo_opt import ReffRoutedOptimizer\nfrom importlib.metadata import version\n\nprint(version(\"reff_geo_opt\"))  # 0.2.11",
+      "short": "Stable-rank polar router",
+      "short_zh": "稳定秩极步路由器",
+      "abstract": "Certify when a rescaled gradient provably captures a target fraction of a polar step without an SVD, and keep streaming Kronecker whitening well-conditioned under sparse updates.",
+      "abstract_zh": "无需 SVD 即可认证重标度梯度何时能保底捕获极步下降，并在稀疏更新下保持流式 Kronecker 白化的条件数有界。",
+      "paper_code": "N05",
+      "paper_slug": "N05_reff_routed_opt",
+      "chart_repo_path": "mathematical-monographs/nonconvex_d7/N05_reff_routed_opt/benchmarks/reff_opt_chart.svg",
+      "chart_site_filename": "n05_reff_geo_opt_bench.svg",
+      "showcase_repo_url": "https://github.com/yoyo-wu98/mathematical-monographs/blob/main/nonconvex_d7/N05_reff_routed_opt/README.md",
+      "tagline_en": "Skip unnecessary polar steps using a certified two-sided stable-rank interval and stabilize streaming BW whitening.",
+      "tagline_zh": "用严格认证的双侧稳定秩区间跳过冗余极步，并稳定流式 BW 白化。",
+      "use_cases_en": [
+        "Bypass 100% of polar steps in near-rank-1 or near-flat gradient regimes with zero ceiling misses.",
+        "Replace FrozenBW with scale-independent StreamingDampedBW on sparse updates."
+      ],
+      "use_cases_zh": [
+        "在近秩 1 与平坦谱梯度区 100% 跳过极步且零漏判。",
+        "在稀疏更新下以尺度无关的 StreamingDampedBW 替代易发散的 FrozenBW。"
+      ],
+      "headline_metrics": [
+        {
+          "label_en": "Boundary Polar Skip",
+          "label_zh": "边界区极步跳过率",
+          "value": "100%",
+          "context_en": "0 misses vs 4 for point power",
+          "context_zh": "0 次漏判（单点幂迭代漏 4 次）"
+        },
+        {
+          "label_en": "Sparse Stress Failures",
+          "label_zh": "稀疏压力发散数",
+          "value": "0/3",
+          "context_en": "StreamingBW vs FrozenBW 3/3",
+          "context_zh": "StreamingBW 对 FrozenBW 3/3"
+        },
+        {
+          "label_en": "CPU Regression Suite",
+          "label_zh": "CPU 回归测试",
+          "value": "3,352/3,352",
+          "context_en": "3/3 Codex 10.0/10.0/10.0 lock",
+          "context_zh": "三审 Codex 全票 10.0 锁定"
+        }
+      ],
+      "benchmark_table": {
+        "columns_en": [
+          "Method",
+          "Step PPL ↓",
+          "Time PPL ↓",
+          "Train ms/step ↓",
+          "Skip (%)"
+        ],
+        "columns_zh": [
+          "方法",
+          "定步 PPL ↓",
+          "定时 PPL ↓",
+          "训练 ms/步 ↓",
+          "跳过率 (%)"
+        ],
+        "rows": [
+          [
+            "Adam",
+            "13.531",
+            "13.546",
+            "14.287",
+            "100.0"
+          ],
+          [
+            "Polar",
+            "14.053",
+            "14.282",
+            "14.868",
+            "0.0"
+          ],
+          [
+            "Stream BW",
+            "13.681",
+            "24.812",
+            "43.667",
+            "100.0"
+          ],
+          [
+            "Routed (interval)",
+            "14.735",
+            "24.195",
+            "59.218",
+            "7.1"
+          ],
+          [
+            "Point (power only)",
+            "14.742",
+            "47.005",
+            "172.705",
+            "7.4"
+          ],
+          [
+            "Frozen BW",
+            "24.309",
+            "50.830",
+            "19.570",
+            "100.0"
+          ]
+        ]
+      },
+      "boundaries_en": "CPU reference. On WikiText-2 byte LM, Python power-iteration gate overhead (59.2 ms/step) slows wall-clock training compared to direct Polar (14.9 ms/step) and Adam (14.3 ms/step); wall-clock speedup requires a fused low-level kernel or high-skip regime.",
+      "boundaries_zh": "CPU 参考实现。WikiText-2 字节模型上，Python 幂迭代门控开销（59.2 ms/步）使墙钟时间慢于直接 Polar（14.9 ms/步）和 Adam（14.3 ms/步）；实际墙钟提速需要融合底层内核或高跳过率场景。",
+      "quickstart_py": "import numpy as np\nfrom reff_geo_opt import ReffRoutedOptimizer, audit\n\nw = np.eye(4)\nopt = ReffRoutedOptimizer([w], lr=0.01, tau=1.25)\nprint(audit(w))\nopt.step([w.copy()])\nprint(opt.telemetry())",
+      "verification_summary_en": "All 153 table numbers verified via verify_theory_e.py. Archived pytest: 3,352/3,352 passed; 3/3 blind Codex 10.0/10.0/10.0 lock.",
+      "verification_summary_zh": "全部 153 项表格数值经 verify_theory_e.py 核验。pytest 3,352/3,352 全过，三审 Codex 全票 10.0/10.0/10.0 锁定。",
+      "chart_site_path": "assets/charts/n05_reff_geo_opt_bench.svg",
+      "limit_en": "Zero misses on controlled regimes, but Python gate overhead slows CPU LM wall-clock vs direct Polar.",
+      "limit_zh": "受控区间零漏判，但 Python 门控开销使 CPU 语言模型墙钟慢于直接 Polar。",
+      "tier": 2,
+      "tier_en": "Conditional Prototype",
+      "tier_zh": "特定条件见效的研究原型",
+      "replaces_en": "Always-on PolarMuon and frozen BW vs SVD-free stable-rank polar skipping and streaming damped BW.",
+      "replaces_zh": "全量 PolarMuon 与冻结 BW 对比免 SVD 稳定秩跳步门控与流式阻尼 BW。",
+      "what_changed_en": "Uses a certified two-sided stable-rank interval to decide when a rescaled gradient safely replaces polar orthogonalization, plus scale-independent damped streaming BW.",
+      "what_changed_zh": "以严格认证的双侧稳定秩区间决定何时用重标度梯度安全替代极分解，并提供尺度无关的流式阻尼 BW。",
+      "tangible_gain_en": "Skips 100% of polar steps in boundary regimes with 0 misses (vs 4 for point power) and cuts sparse-stress BW failures from 3/3 (FrozenBW) to 0/3 (StreamingDampedBW).",
+      "tangible_gain_zh": "边界区 100% 跳过极步且 0 次漏判（单点幂迭代漏 4 次），并将稀疏压力下的 BW 发散从 FrozenBW 的 3/3 降至 0/3。",
+      "gap_en": "On WikiText-2 CPU byte LM, power-iteration overhead slows wall-clock (59.2 vs 14.9 ms/step for Polar; Step PPL 14.735 vs 14.053).",
+      "gap_zh": "WikiText-2 CPU 字节模型上，幂迭代开销拖慢墙钟（59.2 对 Polar 14.9 ms/步；定步 PPL 14.735 对 14.053）。"
     }
   ],
 

@@ -263,6 +263,69 @@
         tag(key==="a01"?"V":"SSM",1,.99,red,"right");
         break;
       }
+      case "m01": {
+        // Unified triad: riverbed curve, polar ring, and discrete lattice points.
+        field((x,y)=>.55*bell((y-(.54+.22*sin(6*x+angle)))/.16)*cos(22*x-3*angle));
+        for(let i=0;i<7;i++) path(curve(x=>.54+(.08+.03*i)*sin(5*x+i*.4+angle)),ink,.24+.06*i,.8);
+        stroke(ring(.5,.5,.26,.28,.07*u,48));
+        for(let j=1;j<=7;j++) dot([j/8,.16+.68*((j*3)%7)/7],j===4?red:ink,2.1);
+        tag("A–G",0,.04);
+        tag("d≥7",1,.96,red,"right");
+        break;
+      }
+      case "n01": case "n06": case "n07": {
+        // Mesoscopic riverbed channel with finite leaf partitions (A, F, G).
+        const ch = x => .52+.24*sin(4.5*x+angle)+.07*cos(11*x-angle);
+        field((x,y)=>bell((y-ch(x))/.14)*(.75+.25*cos(36*x+angle)));
+        const leaves = key==="n06" ? 14 : key==="n07" ? 6 : 9;
+        for(let i=1;i<leaves;i++){
+          const x=i/leaves;
+          line([x,.08],[x,.92],.32);
+          dot([x,ch(x)],i===Math.floor(sweep*leaves)?red:ink,2.2);
+        }
+        trace(ch);
+        tag(key==="n01"?"d=4..6":key==="n06"?"d*=14":"R^6",0,.04);
+        tag(key==="n01"?"6/5":key==="n06"?"SGD":"L2",1,.96,red,"right");
+        break;
+      }
+      case "n02": case "n03": {
+        // Non-Euclidean Schatten 1/3 embedding and epoch-frozen spectral steps.
+        const count = key==="n02" ? 14 : 9;
+        for(let i=0;i<count;i++){
+          const s=i/(count-1);
+          path(ring(.5,.5,.12+.32*s,.38-.22*s,.12*u*s,40),ink,.18+.42*s,.85);
+        }
+        const pts = seq(8,i=>[.12+.76*i/7, .82-.68*(i/7)**(key==="n03"?1.75:1.15)+.05*sin(i*2+angle)]);
+        stroke(pts);
+        pts.forEach((p,i)=>dot(p,i%2===0?red:ink,2.6));
+        tag(key==="n02"?"1/3":"O(ε^-7/4)",0,.04);
+        tag(key==="n02"?"Sp":"HJ",1,.96,red,"right");
+        break;
+      }
+      case "n04": case "n05": {
+        // Discrete BFP dead zones / scale cliffs (N04) and stable-rank gate (N05).
+        if(key==="n04"){
+          for(let i=1;i<10;i++){
+            const x=i/10;
+            line([x,.1],[x,.9],.26);
+            const y = i<5 ? .72 : .28;
+            path([[x-.05,y],[x+.05,y]],i===5?red:ink,.9,2);
+          }
+          stroke([[.08,.72],[.48,.72],[.50,.28],[.92,.28]]);
+          dot([.50,.28],red,3.4);
+          tag("MXFP4",0,.04);
+          tag("cliff",1,.96,red,"right");
+        } else {
+          const upper = x => .88-.72*sin(PI*x)**1.2;
+          const lower = x => .88-.32*sin(PI*x)**1.6;
+          bands(9,i=>curve(x=>lower(x)+(upper(x)-lower(x))*i/8),4);
+          stroke(curve(upper));
+          dot([sweep,upper(sweep)],red,3.2);
+          tag("r_eff",0,.04);
+          tag("skip",1,.96,red,"right");
+        }
+        break;
+      }
     }
   }
 
@@ -330,7 +393,7 @@
       }
     };
 
-    if (/^[fta]\d{2}$/.test(key)) {
+    if (/^[ftamn]\d{2}$/.test(key)) {
       catalogStudy(key, t + phaseOffset, {path, dot, tag, field, ink, muted, red, aspect});
       return;
     }

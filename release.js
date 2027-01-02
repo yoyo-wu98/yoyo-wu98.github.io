@@ -10,13 +10,68 @@
   function installer(zh) {
     // The pinned installer resolves local files from the working directory when piped.
     return `<div class="install-head">
-        <h3>${zh ? "安装全部 11 个引擎" : "Install All 11 Engines"}</h3>
+        <h3>${zh ? "安装全部 15 个 CPU 引擎" : "Install All 15 CPU Engines"}</h3>
         <a class="external" href="${guide}">${zh ? "安装说明与校验值" : "Wheel guide & hashes"}</a>
       </div>
       <p>${zh ? "已下载全部 wheel 时，在存放这些文件的目录中运行：" : "With all wheels downloaded, run in the directory containing them:"}</p>
       <div class="install-line"><code>${script}</code>${copy(script, zh ? "复制命令" : "Copy command")}</div>
       <div class="release-choice">${zh ? "没有本地文件？发布后可从 GitHub 下载并校验。" : "No local files? Fetch and verify the wheels once the release is published."}
         ${copy(script + " -s -- --release", zh ? "复制发布版命令" : "Copy release command")}</div>`;
+  }
+
+  function m4Highlights(zh) {
+    const tr = (en, cn) => zh ? cn : en;
+    const rows = [
+      [
+        tr("W4A4 Flagship QDQ (bw_precond Track E)", "W4A4 整模量化旗舰评测（bw_precond Track E）"),
+        tr("48 runs · 336 tasks (Qwen2.5-0.5B/3B, Llama-3.2-3B)", "48 组运行 · 336 项任务（Qwen2.5-0.5B/3B、Llama-3.2-3B）"),
+        tr("bw_dkron leads quantized PPL in 10/12 cells with 0/6 explosions (3B MXFP4 WT2 9.07 vs QuaRot 12.12); bw_dlr64 wins Llama-3.2-3B NVFP4 WT2 (8.51) and 5-task avg (59.92%).",
+           "bw_dkron 在 10/12 困惑度单元居 4 位第一且 0/6 爆炸（3B MXFP4 WT2 9.07 对 QuaRot 12.12）；bw_dlr64 拿下 Llama-3.2-3B NVFP4 WT2（8.51）与五项均分（59.92%）。"),
+        tr("All 42 quantized runs trail BF16; cs_diag leads 5-task avg on 3B MXFP4/NVFP4 and Llama MXFP4; fisher_bw_shared, bw_shared_full and bw_dlr64 collapse on Qwen2.5-3B MXFP4.",
+           "全部 42 组量化均低于 BF16；cs_diag 在 3B MXFP4/NVFP4 与 Llama MXFP4 五项均分居首；fisher_bw_shared、bw_shared_full、bw_dlr64 在 Qwen2.5-3B MXFP4 上坍塌。")
+      ],
+      [
+        tr("Held-Out Calibration Gate (EntropyStabilityGateV2)", "留出集防爆校准门控（EntropyStabilityGateV2）"),
+        tr("38/38 tests + 16 real Qwen2.5-0.5B MXFP4 sites", "38/38 单元测试 + 16 个 Qwen2.5-0.5B 真实层位"),
+        tr("Eliminates bimodal MXFP4 collapse (5.617× → 1.000×), 31W/9T/0L synthetic vs identity, and lowers mean activation MSE by 35.04% across 16 real sites (15W/1T/0L vs identity).",
+           "彻底消除双峰 MXFP4 坍塌（5.617× → 1.000×），合成 31 胜/9 平/0 负，16 个真实激活层位平均 MSE 下降 35.04%（15 胜/1 平/0 负对比恒等映射）。"),
+        tr("Strict dominance over Hadamard-32 failed: trailed H32 on Layer 8 gate/up (+10.09%) and Layer 22 vo (+0.58%); Layer 22 weight-only down_proj degraded +10.02%.",
+           "未实现对 Hadamard-32 的严格支配：第 8 层 gate/up（+10.09%）和第 22 层 vo（+0.58%）弱于 H32，第 22 层纯权重 down_proj 退化 +10.02%，定位于离线诊断候选。")
+      ],
+      [
+        tr("Non-Normal Polar Training (Fast-FlashSpecMuon, Project #3 v4)", "非正规极分解训练加速（Fast-FlashSpecMuon，Project #3 v4）"),
+        tr("44/44 MPS trials · 64.3M Transformer, WT103 360 steps", "44/44 MPS 试验 · 64.3M Transformer，WT103 360 步"),
+        tr("1.89× rect / 1.77× square step speedup at d = 768; fastest Muon variant at T = 512..4096 (+52.3%..+9.0%); fastest to PPL 200 (1,364.6 s) and PPL 170 (1,802.9 s) at 6,543 tok/s, Test PPL 161.02.",
+           "d = 768 步长加速 1.89×（矩形）/ 1.77×（方阵）；全序列 T = 512..4096 吞吐领先全部 Muon 变体（+52.3%..+9.0%）；最快到达 PPL 200（1,364.6 秒）与 PPL 170（1,802.9 秒），6,543 tok/s，Test PPL 161.02。"),
+        tr("Muon + QK-Norm reaches lower final step-360 Test PPL (147.72) at slower throughput (4,808 tok/s, 1,921.7 s to PPL 170, 2.64 GB vs 2.43 GB peak memory).",
+           "Muon + QK-Norm 最终第 360 步 Test PPL 更低（147.72），但速度更慢（4,808 tok/s，达 PPL 170 需 1,921.7 秒，显存 2.64 GB 对 2.43 GB）。")
+      ],
+      [
+        tr("Fast-Weight Stability (CayleyDeltaNet, Project #4)", "快权重非正规稳定性（CayleyDeltaNet，Project #4）"),
+        tr("80 MPS trials (75 completed + 5 predicted divergences)", "80 组 MPS 试验（75 完成 + 5 理论预言发散，总计 103h19m）"),
+        tr("All 5/5 divergences occur exclusively on unconstrained AsymRank1; CayleyDeltaNet records 0/16 failures and leads stable baselines on MQAR1 (98.6% / 17.4% exact), MQAR100 (96.9% / 10.3% exact), Z5 (49.8%..24.1%) and short S3 (38.3%/35.6%).",
+           "全部 5/5 发散仅发生在无约束 AsymRank1；CayleyDeltaNet 保持 0/16 零失败，在稳定模型中领跑 MQAR1（T=256: 98.6% / 17.4% 精确匹配）、MQAR100（96.9% / 10.3%）、Z5（49.8%..24.1%）与短序列 S3（38.3%/35.6%）。"),
+        tr("GatedDeltaNet leads WT103 test PPL (352.20 vs 363.34), long Parity (T = 256/512: 92.6%/82.9% vs 87.5%/72.9%) and long S3 (34.4%/33.5% vs 32.8%/26.6%).",
+           "GatedDeltaNet 在 WT103 困惑度（352.20 对 363.34）、长序列 Parity（T=256/512: 92.6%/82.9% 对 87.5%/72.9%）与长 S3（34.4%/33.5% 对 32.8%/26.6%）上领先。")
+      ]
+    ];
+    const cols = [
+      tr("Apple M4 Pro Suite", "Apple M4 Pro 实测项目"),
+      tr("Scale", "规模"),
+      tr("Verified Gains", "实测收益"),
+      tr("Candid Tradeoffs & Negative Controls", "诚实取舍与负面对照")
+    ];
+    return `<section class="track-e" aria-label="${tr("Apple M4 Pro Hardware Benchmarks", "Apple M4 Pro 硬件实测总览")}">
+      <h4>${tr("Apple M4 Pro Companion Hardware Benchmarks (v4.0.0 · Outside Locked CPU Proofs)", "Apple M4 Pro 端到端硬件实测总览（v4.0.0 · 独立于锁定 CPU 证明）")}</h4>
+      <div class="tool-table-wrap" tabindex="0">
+        <table style="white-space:normal;font-variant-numeric:tabular-nums">
+          <caption>${tr("Four completed MPS / MLX / CPU empirical suites with full negative controls", "四组已完成的 MPS / MLX / CPU 实测，完整保留正反对照与失败案例")}</caption>
+          <thead><tr>${cols.map(c => `<th scope="col">${c}</th>`).join("")}</tr></thead>
+          <tbody>${rows.map(([name, scale, gain, neg]) =>
+            `<tr><th scope="row">${escape(name)}</th><td>${escape(scale)}</td><td>${escape(gain)}</td><td>${escape(neg)}</td></tr>`).join("")}</tbody>
+        </table>
+      </div>
+    </section>`;
   }
 
   function badge(e, zh) {
@@ -311,5 +366,5 @@ python3 -m bw_mlx generate --model qwen_nvfp4 --prompt "The river" --max-tokens 
     button.textContent = zh ? "已复制" : "Copied";
     timers.set(button, setTimeout(() => { button.textContent = button.dataset.label; }, 1800));
   });
-  window.Release = { engine, installer, badge };
+  window.Release = { engine, installer, badge, m4Highlights };
 })();

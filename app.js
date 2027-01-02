@@ -4,12 +4,13 @@
     en: {
       papers: "Papers", shortNav: "Short", shortPapers: "Short Papers", notes: "Notes", technical: "Technical Notes", language: "Essays in Chinese",
       read: "View papers", openTools: "Tools & Engines", core: "Core Monographs",
-      engines: "Engineering tools", toolsNav: "Tools", frontierNav: "Frontier",
+      nonconvexNav: "Nonconvex", nonconvex: "Nonconvex d ≥ 7 & Adaptive Geometry",
+      engines: "Engineering tools", toolsNav: "Tools", frontierNav: "Spectral",
       toolsIntro: "Choose a tool by the evidence behind it. Tier 1 means a measured gain on a specific task, not a guarantee for your workload.",
-      setup: "Install the 11 packages · Python 3.11+ / Original CPU charts",
-      overviewAlt: "Eleven engines with their baselines, results and limits",
+      setup: "Install all 15 CPU packages · Python 3.11+ / Original CPU charts",
+      overviewAlt: "CPU engines with their baselines, results and limits",
       overviewCaption: "Compare each engine with its own baseline. The tests use different tasks and units. Select any chart to open it at full size.",
-      frontier: "Frontier & Nonconvex Theory", theory: "Arithmetic Tensor Geometry: Theory",
+      frontier: "Quantization, Attention & Spectral Theory", theory: "Arithmetic Tensor Geometry: Theory",
       applied: "Arithmetic Tensor Geometry: Applied & Systems", seeApplied: "Applied & Systems", seeTheory: "Theory ↑",
       archive: "Research archive", back: "Back to top ↑", source: "GitHub Source", show: "Interactive Showcase →",
       hint: "Scroll to vary p",
@@ -17,12 +18,13 @@
     zh: {
       papers: "论文", shortNav: "短论文", shortPapers: "短论文", notes: "随笔", technical: "技术随笔", language: "中文原文",
       read: "浏览论文", openTools: "工程工具", core: "核心专著",
-      engines: "工程工具与引擎", toolsNav: "工具", frontierNav: "前沿",
-      toolsIntro: "一级工具在指定任务上有实测收益，换模型或数据仍需复测。",
-      setup: "安装 11 个工具包 · Python 3.11 及以上 / 原始 CPU 对照图",
-      overviewAlt: "11 个引擎的对照基线、实测结果与适用边界",
+      nonconvexNav: "非凸优化", nonconvex: "非凸优化与自适应几何（M01, N01–N07）",
+      engines: "工程工具与引擎", toolsNav: "工具", frontierNav: "量化与谱",
+      toolsIntro: "一级工具在指定任务上有实测收益，换模型或数据仍需复测。现含 15 个 CPU 参考包、Apple 芯片原生 bw_mlx v0.3.0 及四组 M4 Pro 实测。",
+      setup: "安装全部 15 个 CPU 工具包 · Python 3.11 及以上 / 原始 CPU 对照图",
+      overviewAlt: "CPU 引擎的对照基线、实测结果与适用边界",
       overviewCaption: "各引擎的任务与单位不同，请在同一任务内对照基线，不作跨引擎排名。点击任一图表可查看原图。",
-      frontier: "前沿与非凸理论", theory: "算术张量几何：理论",
+      frontier: "量化、注意力与谱理论", theory: "算术张量几何：理论",
       applied: "算术张量几何：应用与系统", seeApplied: "应用与系统", seeTheory: "理论 ↑",
       archive: "研究与核验代码仓库", back: "返回顶部 ↑", source: "GitHub 源码", show: "交互图解 →",
       hint: "滚动页面改变 p",
@@ -59,7 +61,13 @@
     document.querySelector("#name").textContent = zh ? "吴双" : author.name;
     byline.textContent = zh ? author.name + " · 中国银行" : "Bank of China";
     document.title = zh ? author.zh + " · 数学研究" : author.en + " · Mathematical Research";
-    const seriesName = { F: t.frontierNav, T: zh ? "ATG 理论" : "ATG Theory", A: zh ? "ATG 应用" : "ATG Applied" };
+    const seriesName = {
+      M: zh ? "非凸合集专著" : "Unified Monograph",
+      N: zh ? "非凸 d ≥ 7" : "Nonconvex d ≥ 7",
+      F: zh ? "量化与谱理论" : "Spectral & Quantization",
+      T: zh ? "ATG 理论" : "ATG Theory",
+      A: zh ? "ATG 应用" : "ATG Applied"
+    };
     const entry = paper => {
       const text = key => paper[zh ? key + "_zh" : key].replace(" — ", ": ");
       const engine = engines.find(e => e.id === paper.code);
@@ -88,6 +96,8 @@
       </article></li>`;
     };
     list.innerHTML = papers.filter(p => !p.shortPaper).map(entry).join("");
+    document.getElementById("nonconvex-list").innerHTML =
+      catalog.filter(p => p.series === "nonconvex_d7").map(entry).join("");
     document.getElementById("short-list").innerHTML = papers.filter(p => p.shortPaper).map(entry).join("");
     for (const [prefix, id] of [["F", "frontier"], ["T", "theory"], ["A", "applied"]]) {
       document.getElementById(id + "-list").innerHTML =
@@ -100,6 +110,8 @@
       return `<div class="tier-line">${Release.badge(group[0], zh)}<div>${links}</div></div>`;
     }).join("");
     document.getElementById("installer").innerHTML = Release.installer(zh);
+    const m4 = document.getElementById("m4-benchmarks");
+    if (m4 && Release.m4Highlights) m4.innerHTML = Release.m4Highlights(zh);
     document.querySelector(".tool-overview-fig img").alt = t.overviewAlt;
     const tools = document.getElementById("engine-list");
     // A language switch should not close the comparison someone is reading.
